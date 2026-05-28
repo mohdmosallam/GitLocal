@@ -1,0 +1,3688 @@
+{
+  "stage_note": "Stage 1 proof-of-concept only. No PT design has been performed.",
+  "run_mode": "MOCK_VERIFICATION_ONLY",
+  "safe_model_summary": {
+    "stage_note": "Stage 1 proof-of-concept only. No PT design has been performed.",
+    "read_at_utc": "2026-05-20T13:42:45.141116+00:00",
+    "model": {
+      "filename": "D:\\16 Codex\\02 PT PROJECT\\1565-25 MICBP Tower -TYPICAL ULS.FDB",
+      "name": "1565-25 MICBP Tower -TYPICAL ULS.FDB",
+      "present_units": [
+        6,
+        0
+      ],
+      "database_units": [
+        6,
+        0
+      ]
+    },
+    "materials": [
+      {
+        "name": "C40",
+        "GetTypeOAPI": [
+          2,
+          0
+        ],
+        "GetWeightAndMass": [
+          24.5,
+          2.5,
+          0
+        ],
+        "GetMPIsotropic": [
+          27810,
+          0.2,
+          1e-05,
+          0
+        ]
+      },
+      {
+        "name": "Rebar500",
+        "GetTypeOAPI": [
+          6,
+          0
+        ],
+        "GetWeightAndMass": [
+          24.5,
+          2.5,
+          0
+        ],
+        "GetMPIsotropic": [
+          27810,
+          0.2,
+          1e-05,
+          0
+        ]
+      }
+    ],
+    "slab_area_objects": [
+      {
+        "name": "A1",
+        "GetLabelFromName": [
+          "A1",
+          "Story1",
+          0
+        ],
+        "GetProperty": [
+          "SLAB200",
+          0
+        ],
+        "GetPoints": [
+          4,
+          [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ],
+          0
+        ]
+      },
+      {
+        "name": "A2",
+        "GetLabelFromName": [
+          "A2",
+          "Story1",
+          0
+        ],
+        "GetProperty": [
+          "SLAB200",
+          0
+        ],
+        "GetPoints": [
+          4,
+          [
+            "P2",
+            "P5",
+            "P6",
+            "P3"
+          ],
+          0
+        ]
+      }
+    ],
+    "point_objects": [
+      {
+        "name": "P1",
+        "GetCoordCartesian": [
+          1.0,
+          1.0,
+          0.0,
+          0
+        ]
+      },
+      {
+        "name": "P2",
+        "GetCoordCartesian": [
+          2.0,
+          2.0,
+          0.0,
+          0
+        ]
+      },
+      {
+        "name": "P3",
+        "GetCoordCartesian": [
+          3.0,
+          0.0,
+          0.0,
+          0
+        ]
+      },
+      {
+        "name": "P4",
+        "GetCoordCartesian": [
+          4.0,
+          1.0,
+          0.0,
+          0
+        ]
+      },
+      {
+        "name": "P5",
+        "GetCoordCartesian": [
+          5.0,
+          2.0,
+          0.0,
+          0
+        ]
+      },
+      {
+        "name": "P6",
+        "GetCoordCartesian": [
+          6.0,
+          0.0,
+          0.0,
+          0
+        ]
+      }
+    ],
+    "line_objects": [
+      {
+        "name": "L1",
+        "GetProperty": [
+          "EDGE",
+          0
+        ]
+      }
+    ],
+    "slab_properties": [
+      {
+        "name": "SLAB200",
+        "GetSlab": [
+          0,
+          "C40",
+          200.0,
+          0
+        ]
+      }
+    ],
+    "load_patterns": [
+      {
+        "name": "DEAD",
+        "GetLoadType": [
+          1,
+          0
+        ]
+      },
+      {
+        "name": "LIVE",
+        "GetLoadType": [
+          8,
+          0
+        ]
+      }
+    ],
+    "load_cases": [
+      {
+        "name": "DEAD",
+        "GetTypeOAPI": [
+          1,
+          0
+        ],
+        "GetLoads": [
+          1,
+          [
+            "Load"
+          ],
+          [
+            "DEAD"
+          ],
+          [
+            1.0
+          ],
+          0
+        ]
+      },
+      {
+        "name": "LIVE",
+        "GetTypeOAPI": [
+          1,
+          0
+        ],
+        "GetLoads": [
+          1,
+          [
+            "Load"
+          ],
+          [
+            "LIVE"
+          ],
+          [
+            1.0
+          ],
+          0
+        ]
+      }
+    ],
+    "load_combinations": [
+      {
+        "name": "SVC",
+        "GetCaseList": [
+          2,
+          [
+            0,
+            0
+          ],
+          [
+            "DEAD",
+            "LIVE"
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          0
+        ]
+      }
+    ],
+    "area_loads": [],
+    "point_loads": [],
+    "support_points": [
+      {
+        "point": "P1",
+        "restraint": [
+          [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          0
+        ]
+      },
+      {
+        "point": "P4",
+        "restraint": [
+          [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          0
+        ]
+      }
+    ],
+    "warnings": [],
+    "counts": {
+      "materials": 2,
+      "slab_area_objects": 2,
+      "point_objects": 6,
+      "line_objects": 1,
+      "slab_properties": 1,
+      "load_patterns": 2,
+      "load_cases": 2,
+      "load_combinations": 1,
+      "area_loads": 0,
+      "point_loads": 0,
+      "support_points": 2
+    },
+    "run_mode": "MOCK_VERIFICATION_ONLY"
+  },
+  "pt_input_workbook": {
+    "path": "D:\\16 Codex\\02 PT PROJECT\\AEB_PT_SLAB_PRELIMINARY_DESIGN_ASSISTANT\\input\\PT_INPUT_STAGE1_CCL_UPDATED.xlsx",
+    "exists": true,
+    "sheet_names": [
+      "README",
+      "PROJECT_INFO",
+      "SAFE_MODEL_FILES",
+      "UNITS",
+      "MATERIALS",
+      "STRAND_PROPERTIES",
+      "DUCT_SYSTEMS",
+      "ANCHOR_SYSTEMS",
+      "PT_CRITERIA",
+      "COVER_TOLERANCES",
+      "LOAD_PATTERNS_SAMPLE",
+      "LOAD_COMBINATIONS_SAMPLE",
+      "LOAD_BALANCING_TARGETS",
+      "TENDON_ZONES_SAMPLE",
+      "OUTPUT_SETTINGS",
+      "STAGE1_QAQC_CHECKS",
+      "SOURCE_MAP",
+      "CODEX_PROMPT_STAGE1",
+      "LISTS",
+      "TENDON_ZONES",
+      "TENDON_PROFILE_RULES",
+      "EQUIVALENT_LOAD_ASSUMPTIONS",
+      "STAGE2A_QAQC_CHECKS",
+      "ZONE_LOAD_TARGETS",
+      "STAGE2B_QAQC_CHECKS",
+      "REAL_TENDON_ZONES",
+      "REAL_TENDON_PROFILES",
+      "REAL_ZONE_LOAD_TARGETS",
+      "STAGE2C_QAQC_CHECKS",
+      "AUTO_ZONING_SETTINGS",
+      "AUTO_SUPPORT_LINES",
+      "AUTO_SPANS",
+      "AUTO_TENDON_ZONES",
+      "AUTO_TENDON_PROFILES",
+      "AUTO_ZONE_LOAD_TARGETS",
+      "STAGE2D_QAQC_CHECKS"
+    ],
+    "missing_required_sheets": [],
+    "tables": {
+      "README": [
+        {
+          "Workbook": "Purpose",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "Stage 1 SAFE OAPI proof-of-concept input workbook"
+        },
+        {
+          "Workbook": "Prepared from",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "Appendix V - PT Calculation Rev. C(2).pdf"
+        },
+        {
+          "Workbook": "Sample system",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "CCL bonded PT system"
+        },
+        {
+          "Workbook": "Main route",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "SAFE OAPI live automation"
+        },
+        {
+          "Workbook": "SAFE PT module required?",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "No"
+        },
+        {
+          "Workbook": "OAPI ProgID",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "CSI.SAFE.API.ETABSObject"
+        },
+        {
+          "Workbook": "Helper",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "CSiAPIv1.Helper or SAFEv1.Helper"
+        },
+        {
+          "Workbook": "Warning",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "This workbook does not approve PT design."
+        }
+      ],
+      "PROJECT_INFO": [
+        {
+          "Parameter": "Project Name",
+          "Value": "MIC Business Park",
+          "Unit/Format": "text",
+          "Source / Comment": "PDF report header / CCL sample",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "WCR No.",
+          "Value": "EPI025300249",
+          "Unit/Format": "text",
+          "Source / Comment": "PDF report header",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "Document No.",
+          "Value": "4677-MICBP-9-S12-0001",
+          "Unit/Format": "text",
+          "Source / Comment": "PDF report header",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "Revision",
+          "Value": "C",
+          "Unit/Format": "text",
+          "Source / Comment": "PDF report header",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "Classification",
+          "Value": "C1 - Controlled",
+          "Unit/Format": "text",
+          "Source / Comment": "PDF report header",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "PT Specialist / Sample Author",
+          "Value": "CCL / AEB",
+          "Unit/Format": "text",
+          "Source / Comment": "RAM Concept sample title pages",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "Floor / Area",
+          "Value": "Typical Floors (2 to 10)",
+          "Unit/Format": "text",
+          "Source / Comment": "RAM Concept sample",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "Sample Model Name",
+          "Value": "Typical floor (2 to 10).cpt",
+          "Unit/Format": "text",
+          "Source / Comment": "RAM Concept sample title / contents",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "Sample Software",
+          "Value": "RAM Concept 24.0.2",
+          "Unit/Format": "text",
+          "Source / Comment": "RAM Concept title page",
+          "Editable?": "No"
+        },
+        {
+          "Parameter": "SAFE Automation Route",
+          "Value": "SAFE OAPI Live Workflow",
+          "Unit/Format": "text",
+          "Source / Comment": "Project decision",
+          "Editable?": "No"
+        },
+        {
+          "Parameter": "Stage",
+          "Value": "Stage 1 - OAPI connector and model/data test only",
+          "Unit/Format": "text",
+          "Source / Comment": "Current scope",
+          "Editable?": "No"
+        },
+        {
+          "Parameter": "Primary Code Basis in Sample",
+          "Value": "ACI 318-14",
+          "Unit/Format": "text",
+          "Source / Comment": "CCL sample Section 2 / design rules",
+          "Editable?": "No"
+        },
+        {
+          "Parameter": "Target Office Code Basis",
+          "Value": "ACI 318M-25, with ACI 318M-19 compatibility if required",
+          "Unit/Format": "text",
+          "Source / Comment": "To be confirmed by AEB",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "Stage 2 reference editions",
+          "Value": "ACI 318-14 (CCL submittal), ACI 318M-19 (project brief route), ACI 318M-25 (office target)",
+          "Unit/Format": "text",
+          "Source / Comment": "All Stage 2 clause references in reports must cite the governing edition explicitly. ACI 318-14 is retained for CCL sample traceability only.",
+          "Editable?": "No"
+        },
+        {
+          "Parameter": "PT Reference",
+          "Value": "PTI / ACI-PTI project criteria",
+          "Unit/Format": "text",
+          "Source / Comment": "To be completed in Stage 2",
+          "Editable?": "Yes"
+        }
+      ],
+      "SAFE_MODEL_FILES": [
+        {
+          "Input_File_ID": "SAFE_MODEL_01",
+          "File_Name_or_Path": "1e4b2d81-b342-435d-8327-102432174725.FDB",
+          "File_Type": "SAFE native .FDB",
+          "Use_for_Stage1": "Yes",
+          "Comment": "Uploaded by user. Open this in SAFE before running Codex script if this is the target model.",
+          "Reference Stage 1 model": null,
+          "Purpose": null
+        },
+        {
+          "Input_File_ID": "SAFE_MODEL_02",
+          "File_Name_or_Path": "7d2c0347-313a-490e-a5f9-1b19429b1cc4.FDB",
+          "File_Type": "SAFE native .FDB",
+          "Use_for_Stage1": "Optional",
+          "Comment": "Second uploaded SAFE file. Use only if confirmed as the target model.",
+          "Reference Stage 1 model": null,
+          "Purpose": null
+        },
+        {
+          "Input_File_ID": "PT_SAMPLE",
+          "File_Name_or_Path": "Appendix V - PT Calculation Rev. C(2).pdf",
+          "File_Type": "PDF",
+          "Use_for_Stage1": "Reference only",
+          "Comment": "Used to populate PT system and sample design criteria.",
+          "Reference Stage 1 model": null,
+          "Purpose": null
+        },
+        {
+          "Input_File_ID": "SAFE_MODEL_STAGE1_REFERENCE",
+          "File_Name_or_Path": "1565-25 MICBP Tower -TYPICAL ULS.FDB",
+          "File_Type": "SAFE native .FDB",
+          "Use_for_Stage1": "Yes",
+          "Comment": "Accepted live Stage 1 reference model.",
+          "Reference Stage 1 model": "Yes",
+          "Purpose": "Clears S1-COMPAT warning for reference model."
+        }
+      ],
+      "UNITS": [
+        {
+          "Category": "Geometry",
+          "Item": "Plan dimensions",
+          "Unit": "m",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Geometry",
+          "Item": "Slab thickness",
+          "Unit": "mm",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Geometry",
+          "Item": "Support dimensions",
+          "Unit": "mm",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Geometry",
+          "Item": "Angles",
+          "Unit": "degrees",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Geometry",
+          "Item": "Elevations / Tendon profile",
+          "Unit": "mm",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Loading",
+          "Item": "Point force",
+          "Unit": "kN",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Loading",
+          "Item": "Line force",
+          "Unit": "kN/m",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Loading",
+          "Item": "Area force",
+          "Unit": "kN/m2",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Analysis",
+          "Item": "Moment",
+          "Unit": "kN-m",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Analysis",
+          "Item": "Concrete stress",
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Analysis",
+          "Item": "Deflection",
+          "Unit": "mm",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "PT",
+          "Item": "Tendon force",
+          "Unit": "kN",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "PT",
+          "Item": "Tendon force per width",
+          "Unit": "kN/m",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "PT",
+          "Item": "Cover",
+          "Unit": "mm",
+          "Source / Comment": "RAM Concept Units page"
+        }
+      ],
+      "MATERIALS": [
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "Density",
+          "Value": 2500,
+          "Unit": "kg/m3",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Yes"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "Density for loads",
+          "Value": 2500,
+          "Unit": "kg/m3",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Yes"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "fci",
+          "Value": 25,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Yes"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "fc",
+          "Value": 40,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept Materials table and narrative",
+          "Use_in_Stage1": "Yes"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "fcui",
+          "Value": 30,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Reference"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "fcu",
+          "Value": 50,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept Materials table / narrative cube strength",
+          "Use_in_Stage1": "Reference"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "Poisson ratio",
+          "Value": 0.2,
+          "Unit": "-",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Reference"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "Thermal expansion coefficient",
+          "Value": 1e-05,
+          "Unit": "per deg C",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Reference"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "User Eci",
+          "Value": 23500,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Reference"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "User Ec",
+          "Value": 27810,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Reference"
+        },
+        {
+          "Material_Type": "Rebar",
+          "Name": "Project reinforcement",
+          "Parameter": "Yield strength per narrative",
+          "Value": 500,
+          "Unit": "N/mm2",
+          "Source / Comment": "Narrative Section 5.1 states 500 N/mm2",
+          "Use_in_Stage1": "Yes \u2014 governing for Stage 2"
+        },
+        {
+          "Material_Type": "Rebar",
+          "Name": "RAM T-bars",
+          "Parameter": "Fy in RAM material table",
+          "Value": 420,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept table lists T8 to T32 Fy=420. Verify conflict with narrative 500 MPa.  Project narrative Fy = 500 MPa governs all flexural and minimum bonded reinforcement checks. Reference only \u2014 non-governing. Project narrative Fy = 500 MPa governs all flexural and minimum bonded reinforcement checks.",
+          "Use_in_Stage1": "Reference only"
+        }
+      ],
+      "STRAND_PROPERTIES": [
+        {
+          "System_Name": "XF10-12.7mm Bonded",
+          "Tendon_Type": "Bonded",
+          "Strand_Dia_mm": 12.7,
+          "Aps_mm2": 98.7,
+          "Eps_N_mm2": 195000,
+          "fpy_N_mm2": 1680,
+          "fpu_N_mm2": 1860,
+          "GUTS_kN": 184,
+          "Jacking_Stress_N_mm2": 1450,
+          "Jacking_Force_kN": 146,
+          "fse_N_mm2": 1100,
+          "Long_Term_Loss_N_mm2": 110,
+          "Min_Radius_m": 1.5,
+          "Source": "RAM Concept Materials table + narrative"
+        },
+        {
+          "System_Name": "XF20-12.7mm Bonded",
+          "Tendon_Type": "Bonded",
+          "Strand_Dia_mm": 12.7,
+          "Aps_mm2": 98.7,
+          "Eps_N_mm2": 195000,
+          "fpy_N_mm2": 1680,
+          "fpu_N_mm2": 1860,
+          "GUTS_kN": 184,
+          "Jacking_Stress_N_mm2": 1450,
+          "Jacking_Force_kN": 146,
+          "fse_N_mm2": 1100,
+          "Long_Term_Loss_N_mm2": 110,
+          "Min_Radius_m": 1.5,
+          "Source": "RAM Concept Materials table + narrative"
+        }
+      ],
+      "DUCT_SYSTEMS": [
+        {
+          "Duct_Name": "XF10-12.7mm Bonded",
+          "Type": "bonded",
+          "Shape": "Oval",
+          "Material": "Corrugated Steel",
+          "Height_mm": 20,
+          "Width_mm": 45,
+          "Max_Strands_Per_Duct": 3,
+          "Wobble_K_1_per_m": 0.0017,
+          "Angular_Friction_mu": 0.2,
+          "Source": "RAM Concept Materials table / CCL losses section"
+        },
+        {
+          "Duct_Name": "XF20-12.7mm Bonded",
+          "Type": "bonded",
+          "Shape": "Oval",
+          "Material": "Corrugated Steel",
+          "Height_mm": 20,
+          "Width_mm": 70,
+          "Max_Strands_Per_Duct": 5,
+          "Wobble_K_1_per_m": 0.0017,
+          "Angular_Friction_mu": 0.2,
+          "Source": "RAM Concept Materials table / CCL losses section"
+        }
+      ],
+      "ANCHOR_SYSTEMS": [
+        {
+          "Anchor_Name": "XF10-12.7mm Bonded",
+          "Type": "Monostrand",
+          "Jacking_Stress_N_mm2": 1450,
+          "Anchor_Friction": 0.02,
+          "Seating_Distance_mm": 6,
+          "Wedge_Draw_In_mm": 6,
+          "Source": "RAM Concept Materials table and losses section",
+          "AEB Classification / Comment": "AEB classification: CCL bonded multistrand PT system. RAM Concept anchor type retained as original sample reference."
+        },
+        {
+          "Anchor_Name": "XF20-12.7mm Bonded",
+          "Type": "Monostrand",
+          "Jacking_Stress_N_mm2": 1450,
+          "Anchor_Friction": 0.02,
+          "Seating_Distance_mm": 6,
+          "Wedge_Draw_In_mm": 6,
+          "Source": "RAM Concept Materials table and losses section",
+          "AEB Classification / Comment": "AEB classification: CCL bonded multistrand PT system. RAM Concept anchor type retained as original sample reference."
+        }
+      ],
+      "PT_CRITERIA": [
+        {
+          "Criteria_Group": "Design Class",
+          "Parameter": "Two-way PT slabs",
+          "Value": "Class U",
+          "Unit": "-",
+          "Source / Comment": "Sample Section 2",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Design Class",
+          "Parameter": "One-way slabs and beams",
+          "Value": "Class U, T or C",
+          "Unit": "-",
+          "Source / Comment": "Sample Section 2",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "FE Modeling",
+          "Parameter": "Primary design method",
+          "Value": "Finite element based design and analysis",
+          "Unit": "-",
+          "Source / Comment": "RAM Concept description in sample",
+          "Editable": "No"
+        },
+        {
+          "Criteria_Group": "FE Modeling",
+          "Parameter": "General mesh size",
+          "Value": 0.8,
+          "Unit": "m x m",
+          "Source / Comment": "Sample states mesh generally 0.8 x 0.8 m",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Stress Checks",
+          "Parameter": "Approach",
+          "Value": "Average stresses from FE model compared with ACI 318-14 Table R24.5.2.1",
+          "Unit": "-",
+          "Source / Comment": "Sample Section 13",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Long-term deflection",
+          "Parameter": "Reference",
+          "Value": "ACI 318-14 Table 24.2.2(b)",
+          "Unit": "-",
+          "Source / Comment": "Sample Section 14",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Losses",
+          "Parameter": "Long-term loss input \u2014 selected",
+          "Value": 110,
+          "Unit": "N/mm2",
+          "Source / Comment": "CCL Project 1565 precedent. Default benchmark selection from sample.",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Losses",
+          "Parameter": "Long-term loss option ACI 318-14 / CCL precedent",
+          "Value": 110,
+          "Unit": "N/mm2",
+          "Source / Comment": "CCL PT sample states 110 N/mm2 is suitable for most PT slabs in Gulf region.",
+          "Editable": "No"
+        },
+        {
+          "Criteria_Group": "Losses",
+          "Parameter": "Long-term loss option ACI 318M-19",
+          "Value": 120,
+          "Unit": "N/mm2",
+          "Source / Comment": "Engineering placeholder pending formal verification. Do not use as final without user confirmation.",
+          "Editable": "No"
+        },
+        {
+          "Criteria_Group": "Losses",
+          "Parameter": "Long-term loss option ACI 318M-25",
+          "Value": 125,
+          "Unit": "N/mm2",
+          "Source / Comment": "Engineering placeholder pending formal verification. Do not use as final without user confirmation.",
+          "Editable": "No"
+        },
+        {
+          "Criteria_Group": "Losses",
+          "Parameter": "Long-term loss computation mode",
+          "Value": "Computed per governing edition; selected option is benchmark only",
+          "Unit": "-",
+          "Source / Comment": "Stage 2 analytical loss method required.",
+          "Editable": "No"
+        },
+        {
+          "Criteria_Group": "Losses",
+          "Parameter": "Wobble coefficient K",
+          "Value": 0.0017,
+          "Unit": "1/m",
+          "Source / Comment": "Sample Section 6",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Losses",
+          "Parameter": "Angular friction coefficient mu",
+          "Value": 0.2,
+          "Unit": "1/radian",
+          "Source / Comment": "Sample Section 6",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Losses",
+          "Parameter": "Anchor friction",
+          "Value": 0.02,
+          "Unit": "-",
+          "Source / Comment": "Sample Section 6",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Losses",
+          "Parameter": "Wedge draw-in",
+          "Value": 6,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 6",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Balanced Load",
+          "Parameter": "Target balanced load ratio",
+          "Value": "70%\u201390% provisional",
+          "Unit": "% of slab self-weight + sustained dead load",
+          "Source / Comment": "See LOAD_BALANCING_TARGETS. No explicit CCL target percentage found in PDF search.",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Output Warning",
+          "Parameter": "Stage 1 limitation",
+          "Value": "No PT design calculations performed",
+          "Unit": "-",
+          "Source / Comment": "Current Stage 1 scope only",
+          "Editable": "No"
+        }
+      ],
+      "COVER_TOLERANCES": [
+        {
+          "Item": "PT strand cover - slab bottom",
+          "Value": 30,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 7",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "PT strand cover - slab top",
+          "Value": 30,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 7",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "PT strand cover - beam bottom",
+          "Value": 40,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 7",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "PT strand cover - beam top",
+          "Value": 40,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 7",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "Minimum cover to duct",
+          "Value": 30,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 8",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "Vertical tolerance at high and low points",
+          "Value": "+/- 5",
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 8",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "Vertical tolerance at intermediate points",
+          "Value": "+/- 10",
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 8",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "Horizontal tolerance",
+          "Value": "+/- 200",
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 8",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "Minimum clearance between tendons and openings",
+          "Value": 100,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 8 and 15",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "Maximum slab opening without design check",
+          "Value": 300,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 15, if at least 10h away from column supports",
+          "Use": "QA"
+        },
+        {
+          "Item": "Opening minimum distance from column supports",
+          "Value": "10h",
+          "Unit": "-",
+          "Source / Comment": "Sample Section 15",
+          "Use": "QA"
+        },
+        {
+          "Item": "Stressing elongation tolerance",
+          "Value": "+/- 7",
+          "Unit": "%",
+          "Source / Comment": "Sample Section 9",
+          "Use": "Stage 4"
+        },
+        {
+          "Item": "Short tendon elongation tolerance for tendons < 8m",
+          "Value": 6.5,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 9",
+          "Use": "Stage 4"
+        }
+      ],
+      "LOAD_PATTERNS_SAMPLE": [
+        {
+          "Loading_Name": "Self-Dead Loading",
+          "Type": "Self-Weight",
+          "Analysis": "Normal",
+          "On_Pattern_Factor": 1,
+          "Off_Pattern_Factor": 1,
+          "Source": "RAM Concept Loadings page"
+        },
+        {
+          "Loading_Name": "Balance Loading",
+          "Type": "Balance",
+          "Analysis": "Normal",
+          "On_Pattern_Factor": 1,
+          "Off_Pattern_Factor": 1,
+          "Source": "RAM Concept Loadings page"
+        },
+        {
+          "Loading_Name": "Hyperstatic Loading",
+          "Type": "Hyperstatic",
+          "Analysis": "Hyperstatic",
+          "On_Pattern_Factor": 1,
+          "Off_Pattern_Factor": 1,
+          "Source": "RAM Concept Loadings page"
+        },
+        {
+          "Loading_Name": "Other Dead Loading",
+          "Type": "Dead",
+          "Analysis": "Normal",
+          "On_Pattern_Factor": 1,
+          "Off_Pattern_Factor": 1,
+          "Source": "RAM Concept Loadings page"
+        },
+        {
+          "Loading_Name": "Live Loading",
+          "Type": "Live (Unreducible)",
+          "Analysis": "Normal",
+          "On_Pattern_Factor": 1,
+          "Off_Pattern_Factor": 0,
+          "Source": "RAM Concept Loadings page"
+        },
+        {
+          "Loading_Name": "Temporary Construction (At Stressing) Loading",
+          "Type": "Other",
+          "Analysis": "Normal",
+          "On_Pattern_Factor": 1,
+          "Off_Pattern_Factor": 1,
+          "Source": "RAM Concept Loadings page"
+        }
+      ],
+      "LOAD_COMBINATIONS_SAMPLE": [
+        {
+          "Combo_Name": "All Dead LC",
+          "Active_Design_Criteria": "none",
+          "Analysis": "Linear",
+          "Self_Dead": 1,
+          "Balance": null,
+          "Hyperstatic": null,
+          "Other_Dead": 1,
+          "Live": null,
+          "Temporary": null,
+          "Source": "RAM Concept Load Combinations page"
+        },
+        {
+          "Combo_Name": "Dead + Balance LC",
+          "Active_Design_Criteria": "none",
+          "Analysis": "Linear",
+          "Self_Dead": 1,
+          "Balance": 1,
+          "Hyperstatic": null,
+          "Other_Dead": 1,
+          "Live": null,
+          "Temporary": null,
+          "Source": "RAM Concept Load Combinations page"
+        },
+        {
+          "Combo_Name": "Initial Service LC",
+          "Active_Design_Criteria": "Initial Service Design",
+          "Analysis": "Linear",
+          "Self_Dead": 1,
+          "Balance": 1.13,
+          "Hyperstatic": null,
+          "Other_Dead": null,
+          "Live": null,
+          "Temporary": 1,
+          "Source": "RAM Concept Load Combinations page"
+        },
+        {
+          "Combo_Name": "Service LC: D + L",
+          "Active_Design_Criteria": "Service Design",
+          "Analysis": "Linear",
+          "Self_Dead": 1,
+          "Balance": 1,
+          "Hyperstatic": null,
+          "Other_Dead": 1,
+          "Live": 1,
+          "Temporary": null,
+          "Source": "RAM Concept Load Combinations page"
+        },
+        {
+          "Combo_Name": "Sustained Service LC",
+          "Active_Design_Criteria": "Sustained Service Design",
+          "Analysis": "Linear",
+          "Self_Dead": 1,
+          "Balance": 1,
+          "Hyperstatic": null,
+          "Other_Dead": 1,
+          "Live": 0.5,
+          "Temporary": null,
+          "Source": "RAM Concept Load Combinations page"
+        },
+        {
+          "Combo_Name": "Factored LC: 1.4D",
+          "Active_Design_Criteria": "Strength/User Minimum/Code Minimum/Ductility",
+          "Analysis": "Linear",
+          "Self_Dead": 1.4,
+          "Balance": null,
+          "Hyperstatic": 1,
+          "Other_Dead": 1.4,
+          "Live": null,
+          "Temporary": null,
+          "Source": "Alt envelope 0.9 for D components"
+        },
+        {
+          "Combo_Name": "Factored LC: 1.2D + 1.6L",
+          "Active_Design_Criteria": "Strength/User Minimum/Code Minimum/Ductility",
+          "Analysis": "Linear",
+          "Self_Dead": 1.2,
+          "Balance": null,
+          "Hyperstatic": 1,
+          "Other_Dead": 1.2,
+          "Live": 1.6,
+          "Temporary": null,
+          "Source": "Alt envelope 0.9 for D components"
+        },
+        {
+          "Combo_Name": "LT Uncracked Deflection LC total",
+          "Active_Design_Criteria": "User Minimum Design",
+          "Analysis": "Linear",
+          "Self_Dead": 2.85,
+          "Balance": 2.85,
+          "Hyperstatic": null,
+          "Other_Dead": 2.85,
+          "Live": 1.5,
+          "Temporary": null,
+          "Source": "RAM Concept Load Combinations page"
+        },
+        {
+          "Combo_Name": "LT Uncracked Deflection Incremental",
+          "Active_Design_Criteria": "User Minimum Design",
+          "Analysis": "Linear",
+          "Self_Dead": 1.85,
+          "Balance": 1.85,
+          "Hyperstatic": null,
+          "Other_Dead": 2.5,
+          "Live": 1.25,
+          "Temporary": null,
+          "Source": "RAM Concept Load Combinations page"
+        }
+      ],
+      "LOAD_BALANCING_TARGETS": [
+        {
+          "Parameter": "PT_EQ test load pattern name",
+          "Default / Sample Value": "PT_EQ_STAGE1_TEST",
+          "Unit": "text",
+          "Source / Comment": "Stage 1 test only",
+          "Required for Stage 1": "Yes",
+          "Editable": "No"
+        },
+        {
+          "Parameter": "Dummy uniform load magnitude",
+          "Default / Sample Value": 0.1,
+          "Unit": "kN/m2 upward",
+          "Source / Comment": "Small test load only; Codex may change sign convention",
+          "Required for Stage 1": "Yes",
+          "Editable": "Yes"
+        },
+        {
+          "Parameter": "Dummy load target slab areas",
+          "Default / Sample Value": "ALL_SLAB_AREAS",
+          "Unit": "text",
+          "Source / Comment": "Stage 1 proof-of-concept",
+          "Required for Stage 1": "Yes",
+          "Editable": "Yes"
+        },
+        {
+          "Parameter": "Target balanced load ratio minimum",
+          "Default / Sample Value": 70,
+          "Unit": "% of (slab self-weight + sustained dead load)",
+          "Source / Comment": "Default preliminary target range pending extracted CCL value. CCL sample includes Balance Loading but no explicit target percentage was found.",
+          "Required for Stage 1": "No",
+          "Editable": "Yes"
+        },
+        {
+          "Parameter": "Target balanced load ratio maximum",
+          "Default / Sample Value": 90,
+          "Unit": "% of (slab self-weight + sustained dead load)",
+          "Source / Comment": "Default preliminary target range pending extracted CCL value. CCL sample includes Balance Loading but no explicit target percentage was found.",
+          "Required for Stage 1": "No",
+          "Editable": "Yes"
+        },
+        {
+          "Parameter": "Service combination for later PT checks",
+          "Default / Sample Value": "Service LC: D + L",
+          "Unit": "text",
+          "Source / Comment": "From sample RAM Concept load combinations",
+          "Required for Stage 1": "No",
+          "Editable": "Yes"
+        },
+        {
+          "Parameter": "Initial service combination for later PT checks",
+          "Default / Sample Value": "Initial Service LC",
+          "Unit": "text",
+          "Source / Comment": "Balance factor 1.13 in sample",
+          "Required for Stage 1": "No",
+          "Editable": "Yes"
+        },
+        {
+          "Parameter": "Balanced-load QA/QC note",
+          "Default / Sample Value": "Balanced-load target percentage not found in CCL PDF; using provisional 70%\u201390% range pending engineer confirmation.",
+          "Unit": "note",
+          "Source / Comment": "PDF search pages with Balance Loading: 17-19. No explicit balanced-load percentage target found.",
+          "Required for Stage 1": "No",
+          "Editable": "No"
+        }
+      ],
+      "TENDON_ZONES_SAMPLE": [
+        {
+          "Zone_ID": "LATITUDE_TENDONS",
+          "Direction": "Latitude",
+          "Arrangement_From_Sample": "Distributed / banded tendons shown in plan",
+          "Sample_Page": "Manual Latitude Tendon: Standard Plan - 22",
+          "Stage_1_Use": "Reference only",
+          "Stage_2_Use": "Use as visual benchmark",
+          "Comment": "Horizontal tendon pattern shown in red; detailed coordinates not extractable from PDF alone."
+        },
+        {
+          "Zone_ID": "LONGITUDE_TENDONS",
+          "Direction": "Longitude",
+          "Arrangement_From_Sample": "Distributed / banded tendons shown in plan",
+          "Sample_Page": "Manual Longitude Tendon: Standard Plan - 23",
+          "Stage_1_Use": "Reference only",
+          "Stage_2_Use": "Use as visual benchmark",
+          "Comment": "Vertical tendon pattern shown in red; detailed coordinates should later come from DXF/manual zoning/OAPI geometry."
+        },
+        {
+          "Zone_ID": "OPENING_AVOIDANCE",
+          "Direction": "Both",
+          "Arrangement_From_Sample": "Avoid cores/openings and maintain 100 mm clearance",
+          "Sample_Page": "Sections 8 and 15",
+          "Stage_1_Use": "Reference only",
+          "Stage_2_Use": "QA/QC rule",
+          "Comment": "MEP opening clearance rules to be converted to validators later."
+        }
+      ],
+      "OUTPUT_SETTINGS": [
+        {
+          "Output_Item": "Model summary Excel",
+          "File_Name": "safe_model_summary.xlsx",
+          "Stage_1": "Yes",
+          "Later_Stage": "Yes",
+          "Comment": "Model data read by SAFE OAPI"
+        },
+        {
+          "Output_Item": "Model summary JSON",
+          "File_Name": "safe_model_summary.json",
+          "Stage_1": "Yes",
+          "Later_Stage": "Yes",
+          "Comment": "Machine-readable model data"
+        },
+        {
+          "Output_Item": "Stage 1 QA/QC log",
+          "File_Name": "stage1_qaqc_log.xlsx",
+          "Stage_1": "Yes",
+          "Later_Stage": "Yes",
+          "Comment": "PASS/WARN/FAIL for OAPI connector and dummy load test"
+        },
+        {
+          "Output_Item": "Stage 1 test results",
+          "File_Name": "stage1_test_results.xlsx",
+          "Stage_1": "Yes",
+          "Later_Stage": "Yes",
+          "Comment": "Displacements, reactions and slab force extraction if available"
+        },
+        {
+          "Output_Item": "Design workbook",
+          "File_Name": "PT_DESIGN_OUTPUT.xlsx",
+          "Stage_1": "No",
+          "Later_Stage": "Yes",
+          "Comment": "Stage 2+ after equivalent PT load and checks"
+        },
+        {
+          "Output_Item": "Calculation report",
+          "File_Name": "PT_CALC_REPORT.docx/pdf",
+          "Stage_1": "No",
+          "Later_Stage": "Yes",
+          "Comment": "Stage 6+ after checks"
+        },
+        {
+          "Output_Item": "Tendon plan DXF",
+          "File_Name": "PT_TENDON_PLAN.dxf",
+          "Stage_1": "No",
+          "Later_Stage": "Yes",
+          "Comment": "Stage 5+"
+        },
+        {
+          "Output_Item": "Tendon profile DXF",
+          "File_Name": "PT_TENDON_PROFILE.dxf",
+          "Stage_1": "No",
+          "Later_Stage": "Yes",
+          "Comment": "Stage 5+"
+        }
+      ],
+      "STAGE1_QAQC_CHECKS": [
+        {
+          "Check_ID": "S1-01",
+          "Check_Description": "SAFE OAPI connection successful",
+          "Expected_Result": "PASS if Python attaches to running SAFE model",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-02",
+          "Check_Description": "SAFE model file name detected",
+          "Expected_Result": "PASS if SapModel.GetModelFilename returns path",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-03",
+          "Check_Description": "Units detected",
+          "Expected_Result": "PASS if units can be read or inferred",
+          "Severity": "WARN",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-04",
+          "Check_Description": "Materials detected",
+          "Expected_Result": "PASS if concrete material and slab properties are read",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-05",
+          "Check_Description": "Slab/area objects detected",
+          "Expected_Result": "PASS if area objects count > 0",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-06",
+          "Check_Description": "Point/support objects detected",
+          "Expected_Result": "PASS if supports/points count > 0",
+          "Severity": "WARN",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-07",
+          "Check_Description": "Load patterns detected",
+          "Expected_Result": "PASS if existing SAFE load patterns are listed",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-08",
+          "Check_Description": "Load combinations detected",
+          "Expected_Result": "PASS if existing SAFE combinations are listed",
+          "Severity": "WARN",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-09",
+          "Check_Description": "PT_INPUT workbook read",
+          "Expected_Result": "PASS if all required sheets are found",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-10",
+          "Check_Description": "PT_EQ_STAGE1_TEST created safely",
+          "Expected_Result": "PASS if new test pattern created without editing existing project loads",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-11",
+          "Check_Description": "Dummy load applied",
+          "Expected_Result": "PASS if small upward load assigned to test areas",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-12",
+          "Check_Description": "Analysis run completed",
+          "Expected_Result": "PASS if SAFE analysis returns success",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-13",
+          "Check_Description": "Results extracted",
+          "Expected_Result": "PASS if displacements/reactions/area forces exported",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-14",
+          "Check_Description": "Outputs created",
+          "Expected_Result": "PASS if Excel + JSON + QA/QC log are saved",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-15",
+          "Check_Description": "No PT design performed",
+          "Expected_Result": "PASS if output clearly states Stage 1 only",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-16",
+          "Check_Description": "Rebar Fy discrepancy flagged",
+          "Expected_Result": "WARN if sample narrative 500 MPa conflicts with RAM table 420 MPa",
+          "Severity": "WARN",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-CLOSE-BALANCE",
+          "Check_Description": "Balanced-load target percentage not found in CCL PDF; using provisional 70%\u201390% range pending engineer confirmation.",
+          "Expected_Result": "WARN until engineer confirms or CCL target percentage is extracted.",
+          "Severity": "WARN",
+          "Stage": "Stage 1 close-out / Stage 2 preparation",
+          "Status_Default": "WARN"
+        }
+      ],
+      "SOURCE_MAP": [
+        {
+          "Workbook_Sheet": "PROJECT_INFO",
+          "Data_Extracted": "Project, WCR, doc no., rev, classification",
+          "PDF Location / Source": "PDF header pages 1-4",
+          "Comment": "Report identifiers"
+        },
+        {
+          "Workbook_Sheet": "UNITS",
+          "Data_Extracted": "Units",
+          "PDF Location / Source": "Units page 3",
+          "Comment": "Geometry/loading/analysis/material/PT units"
+        },
+        {
+          "Workbook_Sheet": "MATERIALS",
+          "Data_Extracted": "Concrete 40MPa and E values",
+          "PDF Location / Source": "Materials page 5",
+          "Comment": "RAM Concept material table"
+        },
+        {
+          "Workbook_Sheet": "STRAND_PROPERTIES",
+          "Data_Extracted": "12.7mm, Aps, Eps, fpy, fpu, fse, long-term loss",
+          "PDF Location / Source": "Materials page 5",
+          "Comment": "XF10/XF20 bonded systems"
+        },
+        {
+          "Workbook_Sheet": "DUCT_SYSTEMS",
+          "Data_Extracted": "Duct 45x20 / 70x20, friction coefficients",
+          "PDF Location / Source": "Materials page 5 and losses section",
+          "Comment": "CCL bonded duct data"
+        },
+        {
+          "Workbook_Sheet": "ANCHOR_SYSTEMS",
+          "Data_Extracted": "Jacking stress, anchor friction, seating/wedge draw-in",
+          "PDF Location / Source": "Materials page 5 and losses section",
+          "Comment": "CCL anchor data"
+        },
+        {
+          "Workbook_Sheet": "PT_CRITERIA",
+          "Data_Extracted": "Class U for two-way PT slab; ACI318-14",
+          "PDF Location / Source": "Sections 2 and 13 / Design Rules page 10",
+          "Comment": "Stage 2+ criteria"
+        },
+        {
+          "Workbook_Sheet": "COVER_TOLERANCES",
+          "Data_Extracted": "Cover and tendon tolerances",
+          "PDF Location / Source": "Sections 7, 8, 9 and 15",
+          "Comment": "Stage 2+ profile/QA rules"
+        },
+        {
+          "Workbook_Sheet": "LOAD_PATTERNS_SAMPLE",
+          "Data_Extracted": "Self-Dead, Balance, Hyperstatic, Other Dead, Live, Temporary",
+          "PDF Location / Source": "Loadings page 7",
+          "Comment": "For mapping/reference only"
+        },
+        {
+          "Workbook_Sheet": "LOAD_COMBINATIONS_SAMPLE",
+          "Data_Extracted": "Service, initial, strength, LT deflection combinations",
+          "PDF Location / Source": "Load Combinations pages 8-9",
+          "Comment": "For mapping/reference only"
+        },
+        {
+          "Workbook_Sheet": "TENDON_ZONES_SAMPLE",
+          "Data_Extracted": "Latitude and longitude tendon plans",
+          "PDF Location / Source": "Manual Latitude/Longitude Tendon pages 22-23",
+          "Comment": "Visual benchmark only"
+        }
+      ],
+      "CODEX_PROMPT_STAGE1": [
+        {
+          "Line_No": 1,
+          "Codex Prompt Text": "Create Stage 1 of the project named AEB_PT_SLAB_PRELIMINARY_DESIGN_ASSISTANT."
+        },
+        {
+          "Line_No": 2,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 3,
+          "Codex Prompt Text": "Context:"
+        },
+        {
+          "Line_No": 4,
+          "Codex Prompt Text": "Our office SAFE license does not include the SAFE PT design module. The tool shall NOT use SAFE tendon objects, SAFE PT design, or SAFE PT reports."
+        },
+        {
+          "Line_No": 5,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 6,
+          "Codex Prompt Text": "SAFE OAPI route:"
+        },
+        {
+          "Line_No": 7,
+          "Codex Prompt Text": "Use Python/comtypes to attach to a running SAFE model. The SAFE ProgID confirmed for this office route is:"
+        },
+        {
+          "Line_No": 8,
+          "Codex Prompt Text": "CSI.SAFE.API.ETABSObject"
+        },
+        {
+          "Line_No": 9,
+          "Codex Prompt Text": "Preferred helper:"
+        },
+        {
+          "Line_No": 10,
+          "Codex Prompt Text": "CSiAPIv1.Helper"
+        },
+        {
+          "Line_No": 11,
+          "Codex Prompt Text": "Fallback helper:"
+        },
+        {
+          "Line_No": 12,
+          "Codex Prompt Text": "SAFEv1.Helper"
+        },
+        {
+          "Line_No": 13,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 14,
+          "Codex Prompt Text": "This task is Stage 1 only. Do not perform PT design, tendon layout, tendon quantities, stress, deflection, punching, or flexural design yet."
+        },
+        {
+          "Line_No": 15,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 16,
+          "Codex Prompt Text": "Use PT_INPUT_STAGE1_CCL_UPDATED.xlsx as the input/control workbook."
+        },
+        {
+          "Line_No": 17,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 18,
+          "Codex Prompt Text": "Stage 1 objective:"
+        },
+        {
+          "Line_No": 19,
+          "Codex Prompt Text": "Build a proof-of-concept automation tool proving the live SAFE OAPI workflow:"
+        },
+        {
+          "Line_No": 20,
+          "Codex Prompt Text": "1. Attach to the currently running SAFE model."
+        },
+        {
+          "Line_No": 21,
+          "Codex Prompt Text": "2. Read SAFE model filename."
+        },
+        {
+          "Line_No": 22,
+          "Codex Prompt Text": "3. Read units, materials, slab/area objects, point objects, slab properties, load patterns, load cases, load combinations, area loads, point loads and support points."
+        },
+        {
+          "Line_No": 23,
+          "Codex Prompt Text": "4. Read PT_INPUT_STAGE1_CCL_UPDATED.xlsx."
+        },
+        {
+          "Line_No": 24,
+          "Codex Prompt Text": "5. Validate required sheets and fields."
+        },
+        {
+          "Line_No": 25,
+          "Codex Prompt Text": "6. Create a test-only load pattern named PT_EQ_STAGE1_TEST."
+        },
+        {
+          "Line_No": 26,
+          "Codex Prompt Text": "7. Apply a small dummy upward area load to selected slab areas or all slab areas for test purposes only."
+        },
+        {
+          "Line_No": 27,
+          "Codex Prompt Text": "8. Run SAFE analysis through OAPI."
+        },
+        {
+          "Line_No": 28,
+          "Codex Prompt Text": "9. Extract basic results: joint displacements, support reactions and slab/area forces where available."
+        },
+        {
+          "Line_No": 29,
+          "Codex Prompt Text": "10. Export Excel and JSON outputs."
+        },
+        {
+          "Line_No": 30,
+          "Codex Prompt Text": "11. Create a QA/QC log showing PASS/WARN/FAIL checks."
+        },
+        {
+          "Line_No": 31,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 32,
+          "Codex Prompt Text": "Required Python stack:"
+        },
+        {
+          "Line_No": 33,
+          "Codex Prompt Text": "Python 3.12, comtypes, pandas, openpyxl, numpy. Do not require new packages for Stage 1."
+        },
+        {
+          "Line_No": 34,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 35,
+          "Codex Prompt Text": "Safety rules:"
+        },
+        {
+          "Line_No": 36,
+          "Codex Prompt Text": "- Do not modify existing project loads, combinations, materials or geometry."
+        },
+        {
+          "Line_No": 37,
+          "Codex Prompt Text": "- Before adding PT_EQ_STAGE1_TEST, check if it already exists."
+        },
+        {
+          "Line_No": 38,
+          "Codex Prompt Text": "- If it exists, delete/overwrite only that test pattern and its assignments."
+        },
+        {
+          "Line_No": 39,
+          "Codex Prompt Text": "- Save a copy of the SAFE model before writing the test load if possible."
+        },
+        {
+          "Line_No": 40,
+          "Codex Prompt Text": "- Clearly mark Stage 1 loads as TEST ONLY."
+        },
+        {
+          "Line_No": 41,
+          "Codex Prompt Text": "- Output must clearly state that no PT design has been performed."
+        },
+        {
+          "Line_No": 42,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 43,
+          "Codex Prompt Text": "Stage 1 pass criteria:"
+        },
+        {
+          "Line_No": 44,
+          "Codex Prompt Text": "SAFE model open -> Python connects -> model data read -> PT input workbook read -> PT_EQ_STAGE1_TEST created -> dummy load applied -> SAFE analysis run -> results extracted -> Excel/JSON/QAQC outputs created."
+        }
+      ],
+      "LISTS": [
+        {
+          "List_Name": "Status",
+          "Value": "Pending"
+        },
+        {
+          "List_Name": "Status",
+          "Value": "PASS"
+        },
+        {
+          "List_Name": "Status",
+          "Value": "WARN"
+        },
+        {
+          "List_Name": "Status",
+          "Value": "FAIL"
+        },
+        {
+          "List_Name": "YesNo",
+          "Value": "Yes"
+        },
+        {
+          "List_Name": "YesNo",
+          "Value": "No"
+        },
+        {
+          "List_Name": "TendonType",
+          "Value": "Bonded"
+        },
+        {
+          "List_Name": "TendonType",
+          "Value": "Unbonded"
+        }
+      ],
+      "TENDON_ZONES": [
+        {
+          "Zone_ID": "MICBP_TF_LAT_XF10_Z01",
+          "Floor_ID": "Typical Floors 2 to 10",
+          "Zone_Name": "MICBP typical floor latitude draft zone 01",
+          "Direction": "Latitude",
+          "Tendon_System": "XF10-12.7mm Bonded",
+          "Duct_Type": "CCL bonded oval duct",
+          "Strands_Per_Duct": 3,
+          "Zone_Type": "Distributed",
+          "Zone_Width_m": 1,
+          "Tributary_Width_m": 1,
+          "Start_X_m": 0,
+          "Start_Y_m": 0,
+          "End_X_m": 8,
+          "End_Y_m": 0,
+          "Band_Count": 1,
+          "Ducts_Per_Band": 1,
+          "Strands_Total": 3,
+          "Span_Count": 1,
+          "Design_Status": "ENGINEER_DRAFT_REVIEW",
+          "Notes": "Stage 2B seed row for engineer-defined zoning workflow only; not final tendon layout."
+        },
+        {
+          "Zone_ID": "MICBP_TF_LONG_XF20_Z01",
+          "Floor_ID": "Typical Floors 2 to 10",
+          "Zone_Name": "MICBP typical floor longitude draft zone 01",
+          "Direction": "Longitude",
+          "Tendon_System": "XF20-12.7mm Bonded",
+          "Duct_Type": "CCL bonded oval duct",
+          "Strands_Per_Duct": 5,
+          "Zone_Type": "Banded",
+          "Zone_Width_m": 1,
+          "Tributary_Width_m": 1,
+          "Start_X_m": 0,
+          "Start_Y_m": 0,
+          "End_X_m": 0,
+          "End_Y_m": 8,
+          "Band_Count": 1,
+          "Ducts_Per_Band": 1,
+          "Strands_Total": 5,
+          "Span_Count": 1,
+          "Design_Status": "ENGINEER_DRAFT_REVIEW",
+          "Notes": "Stage 2B seed row for engineer-defined zoning workflow only; not final tendon layout."
+        }
+      ],
+      "TENDON_PROFILE_RULES": [
+        {
+          "Profile_ID": "MICBP_TF_LAT_XF10_PR01",
+          "Zone_ID": "MICBP_TF_LAT_XF10_Z01",
+          "Span_ID": "SPAN-01",
+          "Span_Length_L_m": 8,
+          "High_Point_Left_e_mm": 30,
+          "Low_Point_Mid_e_mm": 130,
+          "High_Point_Right_e_mm": 30,
+          "Drape_a_mm": 100,
+          "End_Eccentricity_e_end_mm": 30,
+          "Inflection_Ratio_Left": 0.1,
+          "Inflection_Ratio_Right": 0.1,
+          "Minimum_Radius_m": 1.5,
+          "Cover_Top_mm": 30,
+          "Cover_Bottom_mm": 30,
+          "Cover_Check_Status": "PASS_TEMPLATE",
+          "Profile_Status": "ENGINEER_DRAFT_REVIEW",
+          "Notes": "Stage 2B profile seed for review-table generation only; engineer to confirm final profile."
+        },
+        {
+          "Profile_ID": "MICBP_TF_LONG_XF20_PR01",
+          "Zone_ID": "MICBP_TF_LONG_XF20_Z01",
+          "Span_ID": "SPAN-01",
+          "Span_Length_L_m": 8,
+          "High_Point_Left_e_mm": 30,
+          "Low_Point_Mid_e_mm": 130,
+          "High_Point_Right_e_mm": 30,
+          "Drape_a_mm": 100,
+          "End_Eccentricity_e_end_mm": 30,
+          "Inflection_Ratio_Left": 0.1,
+          "Inflection_Ratio_Right": 0.1,
+          "Minimum_Radius_m": 1.5,
+          "Cover_Top_mm": 30,
+          "Cover_Bottom_mm": 30,
+          "Cover_Check_Status": "PASS_TEMPLATE",
+          "Profile_Status": "ENGINEER_DRAFT_REVIEW",
+          "Notes": "Stage 2B profile seed for review-table generation only; engineer to confirm final profile."
+        }
+      ],
+      "EQUIVALENT_LOAD_ASSUMPTIONS": [
+        {
+          "Parameter": "Stage note",
+          "Value": "Stage 2A preparation only. No PT design acceptance has been performed.",
+          "Unit": "-",
+          "Source": "Stage 2A boundary",
+          "Editable": "No",
+          "Notes": "Preparation tables only; no SAFE write."
+        },
+        {
+          "Parameter": "Equivalent load formula",
+          "Value": "wp = 8 * Pe * a / L^2",
+          "Unit": "kN/m",
+          "Source": "Stage 2A architecture lock",
+          "Editable": "No",
+          "Notes": "Pe in kN, a and L in m."
+        },
+        {
+          "Parameter": "Pe source",
+          "Value": "fse * Aps * number of strands",
+          "Unit": "kN",
+          "Source": "STRAND_PROPERTIES",
+          "Editable": "No",
+          "Notes": "fse in N/mm2, Aps in mm2, divide by 1000 for kN per strand."
+        },
+        {
+          "Parameter": "Anchor axial force",
+          "Value": "Pe",
+          "Unit": "kN",
+          "Source": "Stage 2A architecture lock",
+          "Editable": "No",
+          "Notes": "Table magnitude only; not applied to SAFE."
+        },
+        {
+          "Parameter": "Anchor moment",
+          "Value": "Pe * e_end",
+          "Unit": "kN-m",
+          "Source": "Stage 2A architecture lock",
+          "Editable": "No",
+          "Notes": "e_end taken from high-point eccentricity input for preparation table."
+        },
+        {
+          "Parameter": "Load application route",
+          "Value": "SAFE area loads + joint forces + joint moments",
+          "Unit": "text",
+          "Source": "Stage 2 architecture lock",
+          "Editable": "No",
+          "Notes": "Reserved for later stage; no OAPI write in Stage 2A."
+        },
+        {
+          "Parameter": "SAFE load pattern reserved",
+          "Value": "PT_EQ_STAGE2",
+          "Unit": "text",
+          "Source": "Stage 2 architecture lock",
+          "Editable": "No",
+          "Notes": "Reserved only; not created or applied in Stage 2A."
+        },
+        {
+          "Parameter": "Do not apply to SAFE in Stage 2A",
+          "Value": "Yes",
+          "Unit": "Yes/No",
+          "Source": "Stage 2A boundary",
+          "Editable": "No",
+          "Notes": "No SAFE .FDB modification permitted."
+        },
+        {
+          "Parameter": "Balanced load target range",
+          "Value": "70%-90%",
+          "Unit": "% of slab self-weight + sustained dead load",
+          "Source": "LOAD_BALANCING_TARGETS",
+          "Editable": "Yes",
+          "Notes": "Provisional; no deterministic CCL percentage found."
+        },
+        {
+          "Parameter": "Long-term loss benchmark",
+          "Value": 110,
+          "Unit": "N/mm2",
+          "Source": "PT_CRITERIA",
+          "Editable": "No",
+          "Notes": "Benchmark only; losses to be computed analytically in Stage 2."
+        },
+        {
+          "Parameter": "Stage 2B note",
+          "Value": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed.",
+          "Unit": "-",
+          "Source": "Stage 2B boundary",
+          "Editable": "No",
+          "Notes": "Real zoning input system and review tables only."
+        },
+        {
+          "Parameter": "Stage 2B SAFE OAPI use",
+          "Value": "No",
+          "Unit": "Yes/No",
+          "Source": "Stage 2B boundary",
+          "Editable": "No",
+          "Notes": "No SAFE OAPI call is allowed in Stage 2B."
+        },
+        {
+          "Parameter": "Stage 2B PT_EQ_STAGE2 applied",
+          "Value": "No",
+          "Unit": "Yes/No",
+          "Source": "Stage 2B boundary",
+          "Editable": "No",
+          "Notes": "PT_EQ_STAGE2 remains reserved only."
+        }
+      ],
+      "STAGE2A_QAQC_CHECKS": [
+        {
+          "Check_ID": "S2A-01",
+          "Check_Name": "PT input workbook readable",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Workbook opens and required sheets can be read.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-02",
+          "Check_Name": "TENDON_ZONES sheet exists",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "TENDON_ZONES sheet is present.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-03",
+          "Check_Name": "TENDON_PROFILE_RULES sheet exists",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "TENDON_PROFILE_RULES sheet is present.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-04",
+          "Check_Name": "EQUIVALENT_LOAD_ASSUMPTIONS sheet exists",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "EQUIVALENT_LOAD_ASSUMPTIONS sheet is present.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-05",
+          "Check_Name": "Tendon system names match CCL XF10/XF20",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Only accepted CCL system names are used.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-06",
+          "Check_Name": "Strand count per duct valid",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "XF10 = 3 and XF20 = 5.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-07",
+          "Check_Name": "fse, fpu, Aps, jacking force are available",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Required strand values are readable.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-08",
+          "Check_Name": "Span length L > 0",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Each profile has positive L.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-09",
+          "Check_Name": "Drape a > 0",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Each profile has positive drape.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-10",
+          "Check_Name": "Minimum radius >= 1.5 m",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Each profile minimum radius is at least 1.5 m.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-11",
+          "Check_Name": "Cover check status is not FAIL",
+          "Status": "Pending",
+          "Severity": "Medium",
+          "Requirement": "Profile cover status is not FAIL.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-12",
+          "Check_Name": "Equivalent uplift wp calculated",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Equivalent uplift table contains calculated wp.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-13",
+          "Check_Name": "Anchor force P calculated",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Equivalent load table contains Pe/anchor P.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-14",
+          "Check_Name": "Anchor moment P.e calculated",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Equivalent load table contains anchor moment.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-15",
+          "Check_Name": "No PT_EQ_STAGE2 load applied to SAFE",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2A does not connect to SAFE or write PT_EQ_STAGE2.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-16",
+          "Check_Name": "No SAFE .FDB file modified",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "No SAFE model file is touched by Stage 2A.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-17",
+          "Check_Name": "No PT design acceptance checks executed",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "No stress, punching, flexural, or final acceptance checks run.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-18",
+          "Check_Name": "Excel outputs created",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2A Excel outputs are created.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2A-19",
+          "Check_Name": "JSON metadata created",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2A metadata JSON is created.",
+          "Result": null,
+          "Notes": "Stage 2A preparation only. No PT design acceptance has been performed."
+        }
+      ],
+      "ZONE_LOAD_TARGETS": [
+        {
+          "Zone_ID": "MICBP_TF_LAT_XF10_Z01",
+          "Target_Load_Source": "Engineer input required - provisional percentage only",
+          "Self_Weight_kPa": null,
+          "SDL_kPa": null,
+          "Sustained_Load_kPa": null,
+          "Balance_Target_Min_Percent": 70,
+          "Balance_Target_Max_Percent": 90,
+          "Balance_Target_Selected_Percent": 80,
+          "Target_Balance_Load_kPa": null,
+          "Notes": "Enter self-weight and SDL before using balance ratio for engineering judgment. This is not a CCL target."
+        },
+        {
+          "Zone_ID": "MICBP_TF_LONG_XF20_Z01",
+          "Target_Load_Source": "Engineer input required - provisional percentage only",
+          "Self_Weight_kPa": null,
+          "SDL_kPa": null,
+          "Sustained_Load_kPa": null,
+          "Balance_Target_Min_Percent": 70,
+          "Balance_Target_Max_Percent": 90,
+          "Balance_Target_Selected_Percent": 80,
+          "Target_Balance_Load_kPa": null,
+          "Notes": "Enter self-weight and SDL before using balance ratio for engineering judgment. This is not a CCL target."
+        }
+      ],
+      "STAGE2B_QAQC_CHECKS": [
+        {
+          "Check_ID": "S2B-01",
+          "Check_Name": "TENDON_ZONES sheet exists",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "TENDON_ZONES sheet is present.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-02",
+          "Check_Name": "TENDON_PROFILE_RULES sheet exists",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "TENDON_PROFILE_RULES sheet is present.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-03",
+          "Check_Name": "ZONE_LOAD_TARGETS sheet exists",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "ZONE_LOAD_TARGETS sheet is present.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-04",
+          "Check_Name": "Every Zone_ID has at least one profile row",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Each tendon zone is represented in TENDON_PROFILE_RULES.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-05",
+          "Check_Name": "Every profile Zone_ID exists in TENDON_ZONES",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Profile rows reference known zones.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-06",
+          "Check_Name": "Every load target Zone_ID exists in TENDON_ZONES",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Load target rows reference known zones.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-07",
+          "Check_Name": "Direction value is valid",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Direction is X, Y, Latitude, or Longitude.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-08",
+          "Check_Name": "Tendon system value is valid",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Tendon system is XF10/XF20 CCL bonded.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-09",
+          "Check_Name": "XF10 uses 3 strands per duct",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "XF10 rows use 3 strands per duct.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-10",
+          "Check_Name": "XF20 uses 5 strands per duct",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "XF20 rows use 5 strands per duct.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-11",
+          "Check_Name": "Span length L > 0",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Each span length is positive.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-12",
+          "Check_Name": "Drape a > 0",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Each profile drape is positive.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-13",
+          "Check_Name": "Minimum radius >= 1.5 m",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Minimum radius is at least 1.5 m.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-14",
+          "Check_Name": "Cover status is not FAIL",
+          "Status": "Pending",
+          "Severity": "Medium",
+          "Requirement": "Cover check status is not FAIL.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-15",
+          "Check_Name": "Balance selected percentage is between min and max",
+          "Status": "Pending",
+          "Severity": "Medium",
+          "Requirement": "Selected percentage lies within min/max. WARN if sustained loads are missing, placeholder, provisional, or pending engineer confirmation.",
+          "Result": "WARN expected until engineer-confirmed sustained loads are entered.",
+          "Notes": "Balance-ratio judgment completeness is not accepted until sustained load basis is confirmed."
+        },
+        {
+          "Check_ID": "S2B-16",
+          "Check_Name": "Equivalent wp calculated for all spans",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Equivalent uplift is calculated for all profile spans.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-17",
+          "Check_Name": "Anchor P calculated for all zones",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Anchor force is calculated for all zones.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-18",
+          "Check_Name": "Anchor P.e calculated for all profiles",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Anchor moment is calculated for all profile rows.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-19",
+          "Check_Name": "No SAFE OAPI used",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2B does not connect to SAFE.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-20",
+          "Check_Name": "No SAFE .FDB modified",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2B does not touch SAFE model files.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-21",
+          "Check_Name": "No PT_EQ_STAGE2 applied",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2B does not create/apply PT_EQ_STAGE2.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-22",
+          "Check_Name": "No PT design acceptance checks performed",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "No service stress, transfer, punching, flexural, or deflection acceptance checks run.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-23",
+          "Check_Name": "Excel outputs created",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2B Excel outputs are created.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2B-24",
+          "Check_Name": "JSON metadata created",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2B metadata JSON is created.",
+          "Result": null,
+          "Notes": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed."
+        }
+      ],
+      "REAL_TENDON_ZONES": [
+        {
+          "Zone_ID": "MICBP_TF_REAL_LAT_XF10_Z01",
+          "Floor_ID": "Typical Floors 2 to 10",
+          "Zone_Name": "MICBP typical floor latitude real input zone 01",
+          "Direction": "Latitude",
+          "Zone_Type": "Distributed",
+          "Tendon_System": "XF10-12.7mm Bonded",
+          "Duct_Type": "CCL bonded oval duct",
+          "Strands_Per_Duct": 3,
+          "Band_Count": 1,
+          "Ducts_Per_Band": 1,
+          "Strands_Total": 3,
+          "Zone_Width_m": 1,
+          "Tributary_Width_m": 1,
+          "Start_X_m": 0,
+          "Start_Y_m": 0,
+          "End_X_m": 8,
+          "End_Y_m": 0,
+          "Span_Count": 1,
+          "Sustained_Load_kPa": null,
+          "Balance_Target_Selected_Percent": 80,
+          "Engineer_Confirmed": "NO",
+          "Source": "Stage 2C workbook-driven real-zone input row based on accepted MICBP typical-floor workflow; engineer confirmation required.",
+          "Notes": "Replace or confirm coordinates, tributary width, duct count, and sustained load before SAFE write."
+        },
+        {
+          "Zone_ID": "MICBP_TF_REAL_LONG_XF20_Z01",
+          "Floor_ID": "Typical Floors 2 to 10",
+          "Zone_Name": "MICBP typical floor longitude real input zone 01",
+          "Direction": "Longitude",
+          "Zone_Type": "Banded",
+          "Tendon_System": "XF20-12.7mm Bonded",
+          "Duct_Type": "CCL bonded oval duct",
+          "Strands_Per_Duct": 5,
+          "Band_Count": 1,
+          "Ducts_Per_Band": 1,
+          "Strands_Total": 5,
+          "Zone_Width_m": 1,
+          "Tributary_Width_m": 1,
+          "Start_X_m": 0,
+          "Start_Y_m": 0,
+          "End_X_m": 0,
+          "End_Y_m": 8,
+          "Span_Count": 1,
+          "Sustained_Load_kPa": null,
+          "Balance_Target_Selected_Percent": 80,
+          "Engineer_Confirmed": "NO",
+          "Source": "Stage 2C workbook-driven real-zone input row based on accepted MICBP typical-floor workflow; engineer confirmation required.",
+          "Notes": "Replace or confirm coordinates, tributary width, duct count, and sustained load before SAFE write."
+        }
+      ],
+      "REAL_TENDON_PROFILES": [
+        {
+          "Profile_ID": "MICBP_TF_REAL_LAT_XF10_PR01",
+          "Zone_ID": "MICBP_TF_REAL_LAT_XF10_Z01",
+          "Span_ID": "SPAN-01",
+          "Span_Length_L_m": 8,
+          "High_Point_Left_e_mm": 30,
+          "Low_Point_Mid_e_mm": 130,
+          "High_Point_Right_e_mm": 30,
+          "Drape_a_mm": 100,
+          "End_Eccentricity_e_end_mm": 30,
+          "Inflection_Ratio_Left": 0.1,
+          "Inflection_Ratio_Right": 0.1,
+          "Minimum_Radius_m": 1.5,
+          "Cover_Top_mm": 30,
+          "Cover_Bottom_mm": 30,
+          "Profile_Source": "Stage 2C real profile input starter row; engineer confirmation required.",
+          "Engineer_Confirmed": "NO",
+          "Notes": "Review-only profile geometry. Not a final tendon profile and not an acceptance check."
+        },
+        {
+          "Profile_ID": "MICBP_TF_REAL_LONG_XF20_PR01",
+          "Zone_ID": "MICBP_TF_REAL_LONG_XF20_Z01",
+          "Span_ID": "SPAN-01",
+          "Span_Length_L_m": 8,
+          "High_Point_Left_e_mm": 30,
+          "Low_Point_Mid_e_mm": 130,
+          "High_Point_Right_e_mm": 30,
+          "Drape_a_mm": 100,
+          "End_Eccentricity_e_end_mm": 30,
+          "Inflection_Ratio_Left": 0.1,
+          "Inflection_Ratio_Right": 0.1,
+          "Minimum_Radius_m": 1.5,
+          "Cover_Top_mm": 30,
+          "Cover_Bottom_mm": 30,
+          "Profile_Source": "Stage 2C real profile input starter row; engineer confirmation required.",
+          "Engineer_Confirmed": "NO",
+          "Notes": "Review-only profile geometry. Not a final tendon profile and not an acceptance check."
+        }
+      ],
+      "REAL_ZONE_LOAD_TARGETS": [
+        {
+          "Zone_ID": "MICBP_TF_REAL_LAT_XF10_Z01",
+          "Self_Weight_kPa": null,
+          "SDL_kPa": null,
+          "Sustained_Load_kPa": null,
+          "Balance_Target_Min_Percent": 70,
+          "Balance_Target_Max_Percent": 90,
+          "Balance_Target_Selected_Percent": 80,
+          "Target_Balance_Load_kPa": null,
+          "Engineer_Confirmed": "NO",
+          "Source": "Engineer input required - provisional percentage only",
+          "Notes": "No deterministic CCL balanced-load percentage is claimed. Enter sustained load before engineering judgment."
+        },
+        {
+          "Zone_ID": "MICBP_TF_REAL_LONG_XF20_Z01",
+          "Self_Weight_kPa": null,
+          "SDL_kPa": null,
+          "Sustained_Load_kPa": null,
+          "Balance_Target_Min_Percent": 70,
+          "Balance_Target_Max_Percent": 90,
+          "Balance_Target_Selected_Percent": 80,
+          "Target_Balance_Load_kPa": null,
+          "Engineer_Confirmed": "NO",
+          "Source": "Engineer input required - provisional percentage only",
+          "Notes": "No deterministic CCL balanced-load percentage is claimed. Enter sustained load before engineering judgment."
+        }
+      ],
+      "STAGE2C_QAQC_CHECKS": [
+        {
+          "Check_ID": "S2C-01",
+          "Check_Name": "REAL_TENDON_ZONES sheet exists",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "REAL_TENDON_ZONES sheet is present.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-02",
+          "Check_Name": "REAL_TENDON_PROFILES sheet exists",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "REAL_TENDON_PROFILES sheet is present.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-03",
+          "Check_Name": "REAL_ZONE_LOAD_TARGETS sheet exists",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "REAL_ZONE_LOAD_TARGETS sheet is present.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-04",
+          "Check_Name": "Every real zone has at least one profile",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Each real zone has at least one profile row.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-05",
+          "Check_Name": "Every profile Zone_ID exists in real zones",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Profile rows reference known real zones.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-06",
+          "Check_Name": "Every load target Zone_ID exists in real zones",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Load target rows reference known real zones.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-07",
+          "Check_Name": "Direction value is valid",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Direction is X, Y, Latitude, or Longitude.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-08",
+          "Check_Name": "Zone_Type value is valid",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Zone type is allowed.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-09",
+          "Check_Name": "Tendon_System value is valid",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "System is XF10 or XF20 CCL bonded.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-10",
+          "Check_Name": "XF10 uses 3 strands per duct",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "XF10 rows use 3 strands per duct.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-11",
+          "Check_Name": "XF20 uses 5 strands per duct",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "XF20 rows use 5 strands per duct.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-12",
+          "Check_Name": "Strands_Total is correctly calculated",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Strands_Total equals Strands_Per_Duct x Ducts_Per_Band x Band_Count.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-13",
+          "Check_Name": "Span length L > 0",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Each span length is positive.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-14",
+          "Check_Name": "Drape a > 0",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Each drape is positive.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-15",
+          "Check_Name": "Minimum radius >= 1.5 m",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Minimum radius is at least 1.5 m.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-16",
+          "Check_Name": "Tributary width is provided",
+          "Status": "Pending",
+          "Severity": "Medium",
+          "Requirement": "Tributary width is required for kPa balance comparison.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-17",
+          "Check_Name": "Sustained load is provided",
+          "Status": "Pending",
+          "Severity": "Medium",
+          "Requirement": "Sustained load is required before balance-ratio judgment.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-18",
+          "Check_Name": "Engineer confirmation provided",
+          "Status": "Pending",
+          "Severity": "Medium",
+          "Requirement": "Engineer confirmation is required before SAFE write.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-19",
+          "Check_Name": "Balance selected percentage is between min and max",
+          "Status": "Pending",
+          "Severity": "Medium",
+          "Requirement": "Selected percentage lies within min/max.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-20",
+          "Check_Name": "Equivalent wp calculated for all confirmed rows",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Equivalent uplift is calculated for generated review rows.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-21",
+          "Check_Name": "Anchor P calculated for all confirmed rows",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Anchor force is calculated for generated review rows.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-22",
+          "Check_Name": "Anchor P.e calculated for all confirmed rows",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Anchor moment is calculated for generated review rows.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-23",
+          "Check_Name": "No SAFE OAPI used",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2C does not connect to SAFE.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-24",
+          "Check_Name": "No SAFE .FDB modified",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2C does not touch SAFE model files.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-25",
+          "Check_Name": "No PT_EQ_STAGE2 applied",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2C does not create/apply PT_EQ_STAGE2.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-26",
+          "Check_Name": "No PT design acceptance checks performed",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "No service stress, transfer, punching, flexural, deflection, or final acceptance checks run.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-27",
+          "Check_Name": "Excel outputs created",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2C Excel outputs are created.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        },
+        {
+          "Check_ID": "S2C-28",
+          "Check_Name": "JSON metadata created",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2C metadata JSON is created.",
+          "Result": null,
+          "Notes": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed."
+        }
+      ],
+      "AUTO_ZONING_SETTINGS": [
+        {
+          "Parameter": "support_grouping_tolerance_m",
+          "Value": 0.5,
+          "Unit": "m",
+          "Editable": "Yes",
+          "Notes": "Coordinate clustering tolerance for support-line detection."
+        },
+        {
+          "Parameter": "minimum_zone_width_m",
+          "Value": 1,
+          "Unit": "m",
+          "Editable": "Yes",
+          "Notes": "Minimum generated zone/span width."
+        },
+        {
+          "Parameter": "maximum_zone_width_m",
+          "Value": 12,
+          "Unit": "m",
+          "Editable": "Yes",
+          "Notes": "Maximum generated zone/span width before low-confidence flag."
+        },
+        {
+          "Parameter": "default_distributed_system",
+          "Value": "XF10-12.7mm Bonded",
+          "Unit": "-",
+          "Editable": "Yes",
+          "Notes": "Default system for distributed zones."
+        },
+        {
+          "Parameter": "default_banded_system",
+          "Value": "XF20-12.7mm Bonded",
+          "Unit": "-",
+          "Editable": "Yes",
+          "Notes": "Default system for banded zones."
+        },
+        {
+          "Parameter": "default_balance_target_percent",
+          "Value": 80,
+          "Unit": "%",
+          "Editable": "Yes",
+          "Notes": "Provisional selected balance target pending engineer confirmation."
+        },
+        {
+          "Parameter": "default_inflection_ratio_left",
+          "Value": 0.1,
+          "Unit": "L",
+          "Editable": "Yes",
+          "Notes": "Preliminary profile inflection ratio."
+        },
+        {
+          "Parameter": "default_inflection_ratio_right",
+          "Value": 0.1,
+          "Unit": "L",
+          "Editable": "Yes",
+          "Notes": "Preliminary profile inflection ratio."
+        },
+        {
+          "Parameter": "default_minimum_radius_m",
+          "Value": 1.5,
+          "Unit": "m",
+          "Editable": "No",
+          "Notes": "Locked minimum tendon radius."
+        },
+        {
+          "Parameter": "default_slab_top_cover_mm",
+          "Value": 30,
+          "Unit": "mm",
+          "Editable": "No",
+          "Notes": "Locked slab PT top cover."
+        },
+        {
+          "Parameter": "default_slab_bottom_cover_mm",
+          "Value": 30,
+          "Unit": "mm",
+          "Editable": "No",
+          "Notes": "Locked slab PT bottom cover."
+        },
+        {
+          "Parameter": "concrete_density_kN_m3",
+          "Value": 25,
+          "Unit": "kN/m3",
+          "Editable": "Yes",
+          "Notes": "Used for self-weight if SAFE material density is unavailable."
+        },
+        {
+          "Parameter": "auto_overwrite_unconfirmed_rows",
+          "Value": "YES",
+          "Unit": "-",
+          "Editable": "Yes",
+          "Notes": "Auto rows may be regenerated until engineer confirmed."
+        },
+        {
+          "Parameter": "auto_overwrite_confirmed_rows",
+          "Value": "NO",
+          "Unit": "-",
+          "Editable": "No",
+          "Notes": "Engineer-confirmed rows must not be overwritten automatically."
+        },
+        {
+          "Parameter": "support_line_merge_tolerance_m",
+          "Value": 1,
+          "Unit": "m",
+          "Editable": "Yes",
+          "Notes": "Merge close support-line clusters before span generation."
+        },
+        {
+          "Parameter": "support_line_min_support_count",
+          "Value": 3,
+          "Unit": "count",
+          "Editable": "Yes",
+          "Notes": "Minimum supports required for a structural support line."
+        },
+        {
+          "Parameter": "minimum_valid_span_m",
+          "Value": 2,
+          "Unit": "m",
+          "Editable": "Yes",
+          "Notes": "Reject spans shorter than this as non-PT structural spans."
+        },
+        {
+          "Parameter": "preferred_min_span_m",
+          "Value": 4,
+          "Unit": "m",
+          "Editable": "Yes",
+          "Notes": "Preferred lower span bound; shorter valid spans are WARN."
+        },
+        {
+          "Parameter": "preferred_max_span_m",
+          "Value": 12,
+          "Unit": "m",
+          "Editable": "Yes",
+          "Notes": "Preferred upper span bound; longer valid spans are WARN."
+        },
+        {
+          "Parameter": "nominal_duct_height_mm",
+          "Value": 20,
+          "Unit": "mm",
+          "Editable": "Yes",
+          "Notes": "Used to cap realistic tendon drape within slab thickness."
+        },
+        {
+          "Parameter": "max_preferred_drape_mm",
+          "Value": 300,
+          "Unit": "mm",
+          "Editable": "Yes",
+          "Notes": "Drape above this is WARN unless explicitly confirmed later."
+        },
+        {
+          "Parameter": "fallback_slab_thickness_mm",
+          "Value": 200,
+          "Unit": "mm",
+          "Editable": "Yes",
+          "Notes": "Workbook fallback used only when SAFE thickness is invalid or unavailable; QA/QC shall WARN."
+        }
+      ],
+      "AUTO_SUPPORT_LINES": [],
+      "AUTO_SPANS": [],
+      "AUTO_TENDON_ZONES": [],
+      "AUTO_TENDON_PROFILES": [],
+      "AUTO_ZONE_LOAD_TARGETS": [],
+      "STAGE2D_QAQC_CHECKS": [
+        {
+          "Check_ID": "S2D-01",
+          "Check_Name": "SAFE OAPI connection read-only successful",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "SAFE model can be read without write calls.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-02",
+          "Check_Name": "SAFE model filename detected",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "SAFE model filename is readable.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-03",
+          "Check_Name": "Area/slab objects detected",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "SAFE slab/area objects are detected.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-04",
+          "Check_Name": "Point/support objects detected",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "SAFE support points are detected.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-05",
+          "Check_Name": "Slab thickness detected",
+          "Status": "Pending",
+          "Severity": "Medium",
+          "Requirement": "Slab thickness is detected from slab properties.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-06",
+          "Check_Name": "Dominant directions detected",
+          "Status": "Pending",
+          "Severity": "Medium",
+          "Requirement": "Dominant X/Y support alignment is detected.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-07",
+          "Check_Name": "Support lines generated",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Support lines are grouped by coordinate.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-08",
+          "Check_Name": "Spans generated",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Spans are generated between support lines.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-09",
+          "Check_Name": "Auto tendon zones generated",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Automatic tendon zones are generated.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-10",
+          "Check_Name": "Auto tendon profiles generated",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Automatic tendon profiles are generated.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-11",
+          "Check_Name": "Auto load targets generated",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Automatic load target rows are generated.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-12",
+          "Check_Name": "Self-weight calculated",
+          "Status": "Pending",
+          "Severity": "Medium",
+          "Requirement": "Self-weight is calculated from slab thickness and concrete density.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-13",
+          "Check_Name": "SDL detected or warning issued",
+          "Status": "Pending",
+          "Severity": "Medium",
+          "Requirement": "SDL is detected from SAFE area loads, or warning is issued.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-14",
+          "Check_Name": "Sustained load calculated or warning issued",
+          "Status": "Pending",
+          "Severity": "Medium",
+          "Requirement": "Sustained load is calculated when self-weight and SDL are available, or warning is issued.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-15",
+          "Check_Name": "Equivalent wp calculated for generated zones where inputs are complete",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Equivalent uplift is calculated for generated zones.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-16",
+          "Check_Name": "Anchor P calculated",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Anchor force is calculated.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-17",
+          "Check_Name": "Anchor P.e calculated",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Anchor moment is calculated.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-18",
+          "Check_Name": "No SAFE model modification",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2D does not write/save/update SAFE.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-19",
+          "Check_Name": "No PT_EQ_STAGE2 load applied",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2D does not create/apply PT_EQ_STAGE2.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-20",
+          "Check_Name": "No PT design acceptance checks performed",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "No service, transfer, punching, flexural, or deflection acceptance checks run.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-21",
+          "Check_Name": "Excel outputs created",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2D Excel outputs are created.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-22",
+          "Check_Name": "JSON metadata created",
+          "Status": "Pending",
+          "Severity": "High",
+          "Requirement": "Stage 2D metadata JSON is created.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-23",
+          "Check_Name": "Confidence score assigned to each zone",
+          "Status": "Pending",
+          "Severity": "Medium",
+          "Requirement": "Each auto zone has HIGH/MEDIUM/LOW confidence.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        },
+        {
+          "Check_ID": "S2D-24",
+          "Check_Name": "Manual review required for low-confidence zones",
+          "Status": "Pending",
+          "Severity": "Medium",
+          "Requirement": "Low-confidence zones are flagged for manual review.",
+          "Result": null,
+          "Notes": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed."
+        }
+      ]
+    },
+    "stage1_inputs": {
+      "test_load_pattern_name": "PT_EQ_STAGE1_TEST",
+      "dummy_uniform_load_kn_m2_upward": 0.1,
+      "dummy_load_target_slab_areas": "ALL_SLAB_AREAS"
+    },
+    "source_values": {
+      "strand_12_7_bonded": {
+        "System_Name": "XF10-12.7mm Bonded",
+        "Tendon_Type": "Bonded",
+        "Strand_Dia_mm": 12.7,
+        "Aps_mm2": 98.7,
+        "Eps_N_mm2": 195000,
+        "fpy_N_mm2": 1680,
+        "fpu_N_mm2": 1860,
+        "GUTS_kN": 184,
+        "Jacking_Stress_N_mm2": 1450,
+        "Jacking_Force_kN": 146,
+        "fse_N_mm2": 1100,
+        "Long_Term_Loss_N_mm2": 110,
+        "Min_Radius_m": 1.5,
+        "Source": "RAM Concept Materials table + narrative"
+      },
+      "duct_bonded": {
+        "Duct_Name": "XF10-12.7mm Bonded",
+        "Type": "bonded",
+        "Shape": "Oval",
+        "Material": "Corrugated Steel",
+        "Height_mm": 20,
+        "Width_mm": 45,
+        "Max_Strands_Per_Duct": 3,
+        "Wobble_K_1_per_m": 0.0017,
+        "Angular_Friction_mu": 0.2,
+        "Source": "RAM Concept Materials table / CCL losses section"
+      },
+      "anchor": {
+        "Anchor_Name": "XF10-12.7mm Bonded",
+        "Type": "Monostrand",
+        "Jacking_Stress_N_mm2": 1450,
+        "Anchor_Friction": 0.02,
+        "Seating_Distance_mm": 6,
+        "Wedge_Draw_In_mm": 6,
+        "Source": "RAM Concept Materials table and losses section",
+        "AEB Classification / Comment": "AEB classification: CCL bonded multistrand PT system. RAM Concept anchor type retained as original sample reference."
+      },
+      "long_term_loss": 110,
+      "wobble_k": 0.0017,
+      "angular_friction_mu": 0.2,
+      "anchor_friction": 0.02,
+      "wedge_draw_in_mm": 6,
+      "slab_cover_top_mm": 30,
+      "slab_cover_bottom_mm": 30,
+      "beam_cover_top_mm": 40,
+      "beam_cover_bottom_mm": 40,
+      "opening_clearance_mm": 100,
+      "project_fy_rows": [
+        {
+          "Material_Type": "Rebar",
+          "Name": "Project reinforcement",
+          "Parameter": "Yield strength per narrative",
+          "Value": 500,
+          "Unit": "N/mm2",
+          "Source / Comment": "Narrative Section 5.1 states 500 N/mm2",
+          "Use_in_Stage1": "Yes \u2014 governing for Stage 2"
+        }
+      ],
+      "fy_420_reference_rows": [
+        {
+          "Material_Type": "Rebar",
+          "Name": "RAM T-bars",
+          "Parameter": "Fy in RAM material table",
+          "Value": 420,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept table lists T8 to T32 Fy=420. Verify conflict with narrative 500 MPa.  Project narrative Fy = 500 MPa governs all flexural and minimum bonded reinforcement checks. Reference only \u2014 non-governing. Project narrative Fy = 500 MPa governs all flexural and minimum bonded reinforcement checks.",
+          "Use_in_Stage1": "Reference only"
+        }
+      ],
+      "safe_model_files": [
+        {
+          "Input_File_ID": "SAFE_MODEL_01",
+          "File_Name_or_Path": "1e4b2d81-b342-435d-8327-102432174725.FDB",
+          "File_Type": "SAFE native .FDB",
+          "Use_for_Stage1": "Yes",
+          "Comment": "Uploaded by user. Open this in SAFE before running Codex script if this is the target model.",
+          "Reference Stage 1 model": null,
+          "Purpose": null
+        },
+        {
+          "Input_File_ID": "SAFE_MODEL_02",
+          "File_Name_or_Path": "7d2c0347-313a-490e-a5f9-1b19429b1cc4.FDB",
+          "File_Type": "SAFE native .FDB",
+          "Use_for_Stage1": "Optional",
+          "Comment": "Second uploaded SAFE file. Use only if confirmed as the target model.",
+          "Reference Stage 1 model": null,
+          "Purpose": null
+        },
+        {
+          "Input_File_ID": "PT_SAMPLE",
+          "File_Name_or_Path": "Appendix V - PT Calculation Rev. C(2).pdf",
+          "File_Type": "PDF",
+          "Use_for_Stage1": "Reference only",
+          "Comment": "Used to populate PT system and sample design criteria.",
+          "Reference Stage 1 model": null,
+          "Purpose": null
+        },
+        {
+          "Input_File_ID": "SAFE_MODEL_STAGE1_REFERENCE",
+          "File_Name_or_Path": "1565-25 MICBP Tower -TYPICAL ULS.FDB",
+          "File_Type": "SAFE native .FDB",
+          "Use_for_Stage1": "Yes",
+          "Comment": "Accepted live Stage 1 reference model.",
+          "Reference Stage 1 model": "Yes",
+          "Purpose": "Clears S1-COMPAT warning for reference model."
+        }
+      ]
+    }
+  },
+  "stage1_test_load": {
+    "pattern_name": "PT_EQ_STAGE1_TEST",
+    "dummy_upward_kn_m2": 0.1,
+    "safe_action": "Only Stage 1 test data named PT_EQ_STAGE1_TEST was targeted: test load pattern, same-named static load case, and test area loads.",
+    "test_only": true,
+    "model_unlocked_for_stage1_write": true,
+    "created_or_reused_pattern": true,
+    "pattern_action": "created_new_pattern",
+    "analysis_case_created_or_updated": true,
+    "cleared_existing_stage1_loads": true,
+    "target_selection_mode": "all valid slab/area objects",
+    "candidate_area_count": 2,
+    "target_area_count": 2,
+    "target_areas": [
+      "A1",
+      "A2"
+    ],
+    "applied_load_count": 2,
+    "confirmed_load_count": 2,
+    "applied_loads": [
+      {
+        "ok": true,
+        "verified": true,
+        "area": "A1",
+        "pattern": "PT_EQ_STAGE1_TEST",
+        "value": -0.1,
+        "unit": "kN/m2 expected from project input",
+        "direction_note": "Gravity direction, negative value intended upward",
+        "signature": "SapModel.AreaObj.SetLoadUniform(Name, LoadPat, Value=-0.1, Dir=10 Gravity, Replace=True, CSys=Global, ItemType=0 Object)",
+        "api_attempts": [
+          {
+            "signature": "SapModel.AreaObj.SetLoadUniform(Name, LoadPat, Value=-0.1, Dir=10 Gravity, Replace=True, CSys=Global, ItemType=0 Object)",
+            "args": [
+              "A1",
+              "PT_EQ_STAGE1_TEST",
+              -0.1,
+              10,
+              true,
+              "Global",
+              0
+            ],
+            "return_code": 0,
+            "ok": true,
+            "error": null
+          }
+        ],
+        "verification": {
+          "ok": true,
+          "call": "SapModel.AreaObj.GetLoadUniform(Name)",
+          "return_code": 0,
+          "error": null,
+          "pattern_found": true
+        },
+        "test_only": true
+      },
+      {
+        "ok": true,
+        "verified": true,
+        "area": "A2",
+        "pattern": "PT_EQ_STAGE1_TEST",
+        "value": -0.1,
+        "unit": "kN/m2 expected from project input",
+        "direction_note": "Gravity direction, negative value intended upward",
+        "signature": "SapModel.AreaObj.SetLoadUniform(Name, LoadPat, Value=-0.1, Dir=10 Gravity, Replace=True, CSys=Global, ItemType=0 Object)",
+        "api_attempts": [
+          {
+            "signature": "SapModel.AreaObj.SetLoadUniform(Name, LoadPat, Value=-0.1, Dir=10 Gravity, Replace=True, CSys=Global, ItemType=0 Object)",
+            "args": [
+              "A2",
+              "PT_EQ_STAGE1_TEST",
+              -0.1,
+              10,
+              true,
+              "Global",
+              0
+            ],
+            "return_code": 0,
+            "ok": true,
+            "error": null
+          }
+        ],
+        "verification": {
+          "ok": true,
+          "call": "SapModel.AreaObj.GetLoadUniform(Name)",
+          "return_code": 0,
+          "error": null,
+          "pattern_found": true
+        },
+        "test_only": true
+      }
+    ],
+    "area_assignment_diagnostics": [],
+    "api_calls": [
+      {
+        "action": "unlock_model",
+        "signature": "SapModel.SetModelIsLocked(False)",
+        "args": [],
+        "ok": true,
+        "return_code": 0,
+        "error": null,
+        "result": 0
+      },
+      {
+        "action": "add_load_pattern",
+        "signature": "SapModel.LoadPatterns.Add(Name, eLoadPatternType.Other=8, SelfWTMultiplier=0.0, AddAnalysisCase=True)",
+        "args": [
+          "PT_EQ_STAGE1_TEST",
+          8,
+          0.0,
+          true
+        ],
+        "ok": true,
+        "return_code": 0,
+        "error": null,
+        "result": 0
+      },
+      {
+        "action": "create_or_update_test_case",
+        "signature": "SapModel.LoadCases.StaticLinear.SetCase(PT_EQ_STAGE1_TEST)",
+        "args": [
+          "PT_EQ_STAGE1_TEST"
+        ],
+        "ok": true,
+        "return_code": 0,
+        "error": null,
+        "result": 0
+      },
+      {
+        "action": "create_or_update_test_case",
+        "signature": "SapModel.LoadCases.StaticLinear.SetLoads(Name, NumberLoads, LoadType[], LoadName[], SF[])",
+        "args": [
+          "PT_EQ_STAGE1_TEST",
+          1,
+          [
+            "Load"
+          ],
+          [
+            "PT_EQ_STAGE1_TEST"
+          ],
+          [
+            1.0
+          ]
+        ],
+        "ok": true,
+        "return_code": 0,
+        "error": null,
+        "result": 0
+      },
+      {
+        "action": "read_selected_objects",
+        "signature": "SapModel.SelectObj.GetSelected()",
+        "args": [],
+        "ok": true,
+        "return_code": 0,
+        "error": null,
+        "result": [
+          0,
+          [],
+          [],
+          0
+        ]
+      },
+      {
+        "action": "clear_existing_stage1_area_loads",
+        "signature": "SapModel.AreaObj.DeleteLoadUniform/DeleteLoadSurfacePressure(Name, PT_EQ_STAGE1_TEST)",
+        "args": [
+          "<each candidate area>",
+          "PT_EQ_STAGE1_TEST"
+        ],
+        "ok": true,
+        "return_code": 0,
+        "error": null,
+        "result": "cleared_any=True"
+      }
+    ],
+    "warnings": [],
+    "written_at_utc": "2026-05-20T13:42:45.141116+00:00"
+  },
+  "analysis": {
+    "started_at_utc": "2026-05-20T13:42:45.141116+00:00",
+    "finished_at_utc": "2026-05-20T13:42:45.141116+00:00",
+    "ok": true,
+    "return_code": 0,
+    "error": null,
+    "api_calls": [
+      {
+        "action": "select_stage1_case_for_analysis",
+        "signature": "SapModel.Analyze.SetRunCaseFlag(PT_EQ_STAGE1_TEST, True)",
+        "ok": true,
+        "return_code": 0,
+        "error": null
+      },
+      {
+        "action": "run_analysis",
+        "signature": "SapModel.Analyze.RunAnalysis()",
+        "ok": true,
+        "return_code": 0,
+        "error": null
+      }
+    ],
+    "stage_note": "Stage 1 proof-of-concept only. No PT design has been performed."
+  },
+  "results_summary": {
+    "selected_case": "PT_EQ_STAGE1_TEST",
+    "selected_output_type": "case",
+    "joint_displacement_rows": 2,
+    "support_reaction_rows": 1,
+    "slab_force_rows": 1,
+    "api_calls": [
+      {
+        "action": "select_output",
+        "signature": "SapModel.Results.Setup.DeselectAllCasesAndCombosForOutput()",
+        "args": [],
+        "ok": true,
+        "return_code": 0,
+        "error": null
+      },
+      {
+        "action": "select_output",
+        "signature": "SapModel.Results.Setup.SetCaseSelectedForOutput(Name)",
+        "args": [
+          "PT_EQ_STAGE1_TEST"
+        ],
+        "ok": true,
+        "return_code": 0,
+        "error": null
+      },
+      {
+        "action": "extract_results",
+        "signature": "SapModel.Results.JointDispl(Name='ALL', ItemTypeElm=2 GroupElm)",
+        "args": [
+          "ALL",
+          2
+        ],
+        "ok": true,
+        "return_code": 0,
+        "error": null,
+        "row_count": 2,
+        "number_results": 2
+      },
+      {
+        "action": "extract_results",
+        "signature": "SapModel.Results.JointReact(Name='ALL', ItemTypeElm=2 GroupElm)",
+        "args": [
+          "ALL",
+          2
+        ],
+        "ok": true,
+        "return_code": 0,
+        "error": null,
+        "row_count": 1,
+        "number_results": 1
+      },
+      {
+        "action": "extract_results",
+        "signature": "SapModel.Results.AreaForceShell(Name='ALL', ItemTypeElm=2 GroupElm)",
+        "args": [
+          "ALL",
+          2
+        ],
+        "ok": true,
+        "return_code": 0,
+        "error": null,
+        "row_count": 1,
+        "number_results": 1
+      }
+    ]
+  },
+  "qaqc_log": [
+    {
+      "Check_ID": "S1-08",
+      "Check_Description": "PT input workbook found",
+      "Status": "PASS",
+      "Severity": "High",
+      "Detail": "Workbook path: D:\\16 Codex\\02 PT PROJECT\\AEB_PT_SLAB_PRELIMINARY_DESIGN_ASSISTANT\\input\\PT_INPUT_STAGE1_CCL_UPDATED.xlsx",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-09",
+      "Check_Description": "Required workbook sheets found",
+      "Status": "PASS",
+      "Severity": "High",
+      "Detail": "All required sheets found.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-10",
+      "Check_Description": "Required input fields found",
+      "Status": "PASS",
+      "Severity": "High",
+      "Detail": "All key Stage 1 input fields found.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-11",
+      "Check_Description": "CCL PT sample reference data read from workbook",
+      "Status": "PASS",
+      "Severity": "High",
+      "Detail": "CCL bonded 12.7 mm strand, friction, loss, cover and clearance data read.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-12",
+      "Check_Description": "Reinforcement Fy set to 500 MPa",
+      "Status": "PASS",
+      "Severity": "High",
+      "Detail": "Project-controlled AEB/Qatar reinforcement Fy = 500 MPa is governing.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-13",
+      "Check_Description": "420 MPa sample reference flagged as non-governing discrepancy",
+      "Status": "WARN",
+      "Severity": "Low",
+      "Detail": "RAM Concept sample table includes 420 MPa rebar reference; flagged as non-governing. The governing value remains 500 MPa.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-01",
+      "Check_Description": "SAFE model connection successful",
+      "Status": "PASS",
+      "Severity": "High",
+      "Detail": "Connected to running SAFE model.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-02",
+      "Check_Description": "SAFE model file name detected",
+      "Status": "PASS",
+      "Severity": "High",
+      "Detail": "Model filename: D:\\16 Codex\\02 PT PROJECT\\1565-25 MICBP Tower -TYPICAL ULS.FDB",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-03",
+      "Check_Description": "Units detected",
+      "Status": "PASS",
+      "Severity": "Medium",
+      "Detail": "Present units: [6, 0]",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-04",
+      "Check_Description": "Materials detected",
+      "Status": "PASS",
+      "Severity": "High",
+      "Detail": "Materials detected: 2",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-05",
+      "Check_Description": "Slab / area objects detected",
+      "Status": "PASS",
+      "Severity": "High",
+      "Detail": "Area objects detected: 2",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-06",
+      "Check_Description": "Load patterns detected",
+      "Status": "PASS",
+      "Severity": "High",
+      "Detail": "Load patterns detected: 2",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-07",
+      "Check_Description": "Load combinations detected",
+      "Status": "PASS",
+      "Severity": "Medium",
+      "Detail": "Load combinations detected: 1",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-COMPAT",
+      "Check_Description": "S1-COMPAT",
+      "Status": "PASS",
+      "Severity": "Low",
+      "Detail": "Live SAFE model name 1565-25 MICBP Tower -TYPICAL ULS.FDB is listed in workbook SAFE_MODEL_FILES.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-14",
+      "Check_Description": "PT_EQ_STAGE1_TEST load pattern created or reused",
+      "Status": "PASS",
+      "Severity": "High",
+      "Detail": "Pattern PT_EQ_STAGE1_TEST action=created_new_pattern; case_updated=True; calls=[{'signature': 'SapModel.LoadPatterns.Add(Name, eLoadPatternType.Other=8, SelfWTMultiplier=0.0, AddAnalysisCase=True)', 'ok': True, 'return_code': 0, 'error': None, 'row_count': None}]; warnings=[]",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-15",
+      "Check_Description": "Dummy test load applied",
+      "Status": "PASS",
+      "Severity": "High",
+      "Detail": "Dummy test loads applied: 2; confirmed by GetLoadUniform: 2; target mode: all valid slab/area objects; target areas: 2; area call sample: [{'area': 'A1', 'signature': 'SapModel.AreaObj.SetLoadUniform(Name, LoadPat, Value=-0.1, Dir=10 Gravity, Replace=True, CSys=Global, ItemType=0 Object)', 'ok': True, 'return_code': 0, 'error': None}, {'area': 'A2', 'signature': 'SapModel.AreaObj.SetLoadUniform(Name, LoadPat, Value=-0.1, Dir=10 Gravity, Replace=True, CSys=Global, ItemType=0 Object)', 'ok': True, 'return_code': 0, 'error': None}]",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-20",
+      "Check_Description": "No real project data overwritten",
+      "Status": "PASS",
+      "Severity": "High",
+      "Detail": "Only Stage 1 test data named PT_EQ_STAGE1_TEST was targeted: test load pattern, same-named static load case, and test area loads.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-16",
+      "Check_Description": "SAFE analysis run completed",
+      "Status": "PASS",
+      "Severity": "High",
+      "Detail": "SAFE analysis run completed.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    },
+    {
+      "Check_ID": "S1-17",
+      "Check_Description": "Basic results extracted",
+      "Status": "PASS",
+      "Severity": "Medium",
+      "Detail": "Basic result rows extracted: 4; selected case: PT_EQ_STAGE1_TEST; calls=[{'signature': \"SapModel.Results.JointDispl(Name='ALL', ItemTypeElm=2 GroupElm)\", 'ok': True, 'return_code': 0, 'error': None, 'row_count': 2}, {'signature': \"SapModel.Results.JointReact(Name='ALL', ItemTypeElm=2 GroupElm)\", 'ok': True, 'return_code': 0, 'error': None, 'row_count': 1}, {'signature': \"SapModel.Results.AreaForceShell(Name='ALL', ItemTypeElm=2 GroupElm)\", 'ok': True, 'return_code': 0, 'error': None, 'row_count': 1}]; warnings=[]",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-20T13:42:45.141116+00:00"
+    }
+  ]
+}

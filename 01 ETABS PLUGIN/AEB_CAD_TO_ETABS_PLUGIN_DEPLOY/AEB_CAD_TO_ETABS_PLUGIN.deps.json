@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v8.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v8.0": {
+      "AEB_CAD_TO_ETABS_PLUGIN/1.0.0": {
+        "runtime": {
+          "AEB_CAD_TO_ETABS_PLUGIN.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "AEB_CAD_TO_ETABS_PLUGIN/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

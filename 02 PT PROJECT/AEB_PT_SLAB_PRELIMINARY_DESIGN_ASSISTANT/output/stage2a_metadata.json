@@ -1,0 +1,38 @@
+{
+  "stage_note": "Stage 2A preparation only. No PT design acceptance has been performed.",
+  "generated_at_utc": "2026-05-21T07:25:53.576452+00:00",
+  "input_workbook": "input\\PT_INPUT_STAGE1_CCL_UPDATED.xlsx",
+  "required_sheets": [
+    "PROJECT_INFO",
+    "MATERIALS",
+    "STRAND_PROPERTIES",
+    "PT_CRITERIA",
+    "LOAD_BALANCING_TARGETS",
+    "ANCHOR_SYSTEMS",
+    "DUCT_SYSTEMS",
+    "SAFE_MODEL_FILES",
+    "TENDON_ZONES",
+    "TENDON_PROFILE_RULES",
+    "EQUIVALENT_LOAD_ASSUMPTIONS",
+    "STAGE2A_QAQC_CHECKS"
+  ],
+  "missing_sheets": [],
+  "missing_columns": {
+    "TENDON_PROFILE_RULES": [
+      "High_Point_e_mm",
+      "Low_Point_e_mm"
+    ]
+  },
+  "zone_summary_rows": 2,
+  "equivalent_load_rows": 2,
+  "qaqc_status_counts": {
+    "PASS": 19,
+    "WARN": 0,
+    "FAIL": 0,
+    "Pending": 0
+  },
+  "safe_oapi_used": false,
+  "pt_eq_stage2_applied": false,
+  "safe_fdb_modified": false,
+  "pt_design_acceptance_performed": false
+}

@@ -1,0 +1,33 @@
+{
+  "stage_note": "Stage 2C real tendon zoning input preparation only. No SAFE write and no PT design acceptance has been performed.",
+  "generated_at_utc": "2026-05-21T07:26:08.443502+00:00",
+  "input_workbook": "input\\PT_INPUT_STAGE1_CCL_UPDATED.xlsx",
+  "required_sheets": [
+    "PROJECT_INFO",
+    "MATERIALS",
+    "STRAND_PROPERTIES",
+    "PT_CRITERIA",
+    "ANCHOR_SYSTEMS",
+    "DUCT_SYSTEMS",
+    "REAL_TENDON_ZONES",
+    "REAL_TENDON_PROFILES",
+    "REAL_ZONE_LOAD_TARGETS",
+    "STAGE2C_QAQC_CHECKS"
+  ],
+  "missing_sheets": [],
+  "missing_columns": {},
+  "real_zone_count": 2,
+  "real_profile_count": 2,
+  "equivalent_load_row_count": 2,
+  "qaqc_status_counts": {
+    "PASS": 25,
+    "WARN": 3,
+    "FAIL": 0,
+    "Pending": 0
+  },
+  "safe_oapi_used": false,
+  "pt_eq_stage2_applied": false,
+  "safe_fdb_modified": false,
+  "pt_design_acceptance_performed": false,
+  "stage2c_ready_for_safe_write": false
+}

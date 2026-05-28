@@ -1,0 +1,34 @@
+{
+  "stage_note": "Stage 2B real tendon zoning preparation only. No PT design acceptance has been performed.",
+  "generated_at_utc": "2026-05-20T13:43:10.164294+00:00",
+  "input_workbook": "input\\PT_INPUT_STAGE1_CCL_UPDATED.xlsx",
+  "required_sheets": [
+    "PROJECT_INFO",
+    "MATERIALS",
+    "STRAND_PROPERTIES",
+    "PT_CRITERIA",
+    "LOAD_BALANCING_TARGETS",
+    "ANCHOR_SYSTEMS",
+    "DUCT_SYSTEMS",
+    "SAFE_MODEL_FILES",
+    "TENDON_ZONES",
+    "TENDON_PROFILE_RULES",
+    "ZONE_LOAD_TARGETS",
+    "STAGE2B_QAQC_CHECKS"
+  ],
+  "missing_sheets": [],
+  "missing_columns": {},
+  "zone_count": 2,
+  "profile_count": 2,
+  "equivalent_load_row_count": 2,
+  "qaqc_status_counts": {
+    "PASS": 23,
+    "WARN": 1,
+    "FAIL": 0,
+    "Pending": 0
+  },
+  "safe_oapi_used": false,
+  "pt_eq_stage2_applied": false,
+  "safe_fdb_modified": false,
+  "pt_design_acceptance_performed": false
+}

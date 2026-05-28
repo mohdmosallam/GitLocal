@@ -1,0 +1,2006 @@
+{
+  "stage_note": "Stage 1 proof-of-concept only. No PT design has been performed.",
+  "run_mode": "MOCK_VERIFICATION_ONLY",
+  "safe_model_summary": {
+    "stage_note": "Stage 1 proof-of-concept only. No PT design has been performed.",
+    "read_at_utc": "2026-05-19T10:19:09.235221+00:00",
+    "model": {
+      "filename": "D:\\16 Codex\\02 PT PROJECT\\1565-25 MICBP Tower -TYPICAL ULS.FDB",
+      "name": "1565-25 MICBP Tower -TYPICAL ULS.FDB",
+      "present_units": [
+        6,
+        0
+      ],
+      "database_units": [
+        6,
+        0
+      ]
+    },
+    "materials": [
+      {
+        "name": "C40",
+        "GetTypeOAPI": [
+          2,
+          0
+        ],
+        "GetWeightAndMass": [
+          24.5,
+          2.5,
+          0
+        ],
+        "GetMPIsotropic": [
+          27810,
+          0.2,
+          1e-05,
+          0
+        ]
+      },
+      {
+        "name": "Rebar500",
+        "GetTypeOAPI": [
+          6,
+          0
+        ],
+        "GetWeightAndMass": [
+          24.5,
+          2.5,
+          0
+        ],
+        "GetMPIsotropic": [
+          27810,
+          0.2,
+          1e-05,
+          0
+        ]
+      }
+    ],
+    "slab_area_objects": [
+      {
+        "name": "A1",
+        "GetLabelFromName": [
+          "A1",
+          "Story1",
+          0
+        ],
+        "GetProperty": [
+          "SLAB200",
+          0
+        ],
+        "GetPoints": [
+          4,
+          [
+            "P1",
+            "P2",
+            "P3",
+            "P4"
+          ],
+          0
+        ]
+      },
+      {
+        "name": "A2",
+        "GetLabelFromName": [
+          "A2",
+          "Story1",
+          0
+        ],
+        "GetProperty": [
+          "SLAB200",
+          0
+        ],
+        "GetPoints": [
+          4,
+          [
+            "P2",
+            "P5",
+            "P6",
+            "P3"
+          ],
+          0
+        ]
+      }
+    ],
+    "point_objects": [
+      {
+        "name": "P1",
+        "GetCoordCartesian": [
+          1.0,
+          1.0,
+          0.0,
+          0
+        ]
+      },
+      {
+        "name": "P2",
+        "GetCoordCartesian": [
+          2.0,
+          2.0,
+          0.0,
+          0
+        ]
+      },
+      {
+        "name": "P3",
+        "GetCoordCartesian": [
+          3.0,
+          0.0,
+          0.0,
+          0
+        ]
+      },
+      {
+        "name": "P4",
+        "GetCoordCartesian": [
+          4.0,
+          1.0,
+          0.0,
+          0
+        ]
+      },
+      {
+        "name": "P5",
+        "GetCoordCartesian": [
+          5.0,
+          2.0,
+          0.0,
+          0
+        ]
+      },
+      {
+        "name": "P6",
+        "GetCoordCartesian": [
+          6.0,
+          0.0,
+          0.0,
+          0
+        ]
+      }
+    ],
+    "line_objects": [
+      {
+        "name": "L1",
+        "GetProperty": [
+          "EDGE",
+          0
+        ]
+      }
+    ],
+    "slab_properties": [
+      {
+        "name": "SLAB200",
+        "GetSlab": [
+          0,
+          "C40",
+          200.0,
+          0
+        ]
+      }
+    ],
+    "load_patterns": [
+      {
+        "name": "DEAD",
+        "GetLoadType": [
+          1,
+          0
+        ]
+      },
+      {
+        "name": "LIVE",
+        "GetLoadType": [
+          8,
+          0
+        ]
+      }
+    ],
+    "load_cases": [
+      {
+        "name": "DEAD",
+        "GetTypeOAPI": [
+          1,
+          0
+        ],
+        "GetLoads": [
+          1,
+          [
+            "Load"
+          ],
+          [
+            "DEAD"
+          ],
+          [
+            1.0
+          ],
+          0
+        ]
+      },
+      {
+        "name": "LIVE",
+        "GetTypeOAPI": [
+          1,
+          0
+        ],
+        "GetLoads": [
+          1,
+          [
+            "Load"
+          ],
+          [
+            "LIVE"
+          ],
+          [
+            1.0
+          ],
+          0
+        ]
+      }
+    ],
+    "load_combinations": [
+      {
+        "name": "SVC",
+        "GetCaseList": [
+          2,
+          [
+            0,
+            0
+          ],
+          [
+            "DEAD",
+            "LIVE"
+          ],
+          [
+            1.0,
+            1.0
+          ],
+          0
+        ]
+      }
+    ],
+    "area_loads": [],
+    "point_loads": [],
+    "support_points": [
+      {
+        "point": "P1",
+        "restraint": [
+          [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          0
+        ]
+      },
+      {
+        "point": "P4",
+        "restraint": [
+          [
+            true,
+            true,
+            true,
+            false,
+            false,
+            false
+          ],
+          0
+        ]
+      }
+    ],
+    "warnings": [],
+    "counts": {
+      "materials": 2,
+      "slab_area_objects": 2,
+      "point_objects": 6,
+      "line_objects": 1,
+      "slab_properties": 1,
+      "load_patterns": 2,
+      "load_cases": 2,
+      "load_combinations": 1,
+      "area_loads": 0,
+      "point_loads": 0,
+      "support_points": 2
+    },
+    "run_mode": "MOCK_VERIFICATION_ONLY"
+  },
+  "pt_input_workbook": {
+    "path": "D:\\16 Codex\\02 PT PROJECT\\AEB_PT_SLAB_PRELIMINARY_DESIGN_ASSISTANT\\input\\PT_INPUT_STAGE1_CCL_UPDATED.xlsx",
+    "exists": true,
+    "sheet_names": [
+      "README",
+      "PROJECT_INFO",
+      "SAFE_MODEL_FILES",
+      "UNITS",
+      "MATERIALS",
+      "STRAND_PROPERTIES",
+      "DUCT_SYSTEMS",
+      "ANCHOR_SYSTEMS",
+      "PT_CRITERIA",
+      "COVER_TOLERANCES",
+      "LOAD_PATTERNS_SAMPLE",
+      "LOAD_COMBINATIONS_SAMPLE",
+      "LOAD_BALANCING_TARGETS",
+      "TENDON_ZONES_SAMPLE",
+      "OUTPUT_SETTINGS",
+      "STAGE1_QAQC_CHECKS",
+      "SOURCE_MAP",
+      "CODEX_PROMPT_STAGE1",
+      "LISTS"
+    ],
+    "missing_required_sheets": [],
+    "tables": {
+      "README": [
+        {
+          "Workbook": "Purpose",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "Stage 1 SAFE OAPI proof-of-concept input workbook"
+        },
+        {
+          "Workbook": "Prepared from",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "Appendix V - PT Calculation Rev. C(2).pdf"
+        },
+        {
+          "Workbook": "Sample system",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "CCL bonded PT system"
+        },
+        {
+          "Workbook": "Main route",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "SAFE OAPI live automation"
+        },
+        {
+          "Workbook": "SAFE PT module required?",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "No"
+        },
+        {
+          "Workbook": "OAPI ProgID",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "CSI.SAFE.API.ETABSObject"
+        },
+        {
+          "Workbook": "Helper",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "CSiAPIv1.Helper or SAFEv1.Helper"
+        },
+        {
+          "Workbook": "Warning",
+          "PT_INPUT_STAGE1_CCL_UPDATED.xlsx": "This workbook does not approve PT design."
+        }
+      ],
+      "PROJECT_INFO": [
+        {
+          "Parameter": "Project Name",
+          "Value": "MIC Business Park",
+          "Unit/Format": "text",
+          "Source / Comment": "PDF report header / CCL sample",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "WCR No.",
+          "Value": "EPI025300249",
+          "Unit/Format": "text",
+          "Source / Comment": "PDF report header",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "Document No.",
+          "Value": "4677-MICBP-9-S12-0001",
+          "Unit/Format": "text",
+          "Source / Comment": "PDF report header",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "Revision",
+          "Value": "C",
+          "Unit/Format": "text",
+          "Source / Comment": "PDF report header",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "Classification",
+          "Value": "C1 - Controlled",
+          "Unit/Format": "text",
+          "Source / Comment": "PDF report header",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "PT Specialist / Sample Author",
+          "Value": "CCL / AEB",
+          "Unit/Format": "text",
+          "Source / Comment": "RAM Concept sample title pages",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "Floor / Area",
+          "Value": "Typical Floors (2 to 10)",
+          "Unit/Format": "text",
+          "Source / Comment": "RAM Concept sample",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "Sample Model Name",
+          "Value": "Typical floor (2 to 10).cpt",
+          "Unit/Format": "text",
+          "Source / Comment": "RAM Concept sample title / contents",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "Sample Software",
+          "Value": "RAM Concept 24.0.2",
+          "Unit/Format": "text",
+          "Source / Comment": "RAM Concept title page",
+          "Editable?": "No"
+        },
+        {
+          "Parameter": "SAFE Automation Route",
+          "Value": "SAFE OAPI Live Workflow",
+          "Unit/Format": "text",
+          "Source / Comment": "Project decision",
+          "Editable?": "No"
+        },
+        {
+          "Parameter": "Stage",
+          "Value": "Stage 1 - OAPI connector and model/data test only",
+          "Unit/Format": "text",
+          "Source / Comment": "Current scope",
+          "Editable?": "No"
+        },
+        {
+          "Parameter": "Primary Code Basis in Sample",
+          "Value": "ACI 318-14",
+          "Unit/Format": "text",
+          "Source / Comment": "CCL sample Section 2 / design rules",
+          "Editable?": "No"
+        },
+        {
+          "Parameter": "Target Office Code Basis",
+          "Value": "ACI 318M-25, with ACI 318M-19 compatibility if required",
+          "Unit/Format": "text",
+          "Source / Comment": "To be confirmed by AEB",
+          "Editable?": "Yes"
+        },
+        {
+          "Parameter": "PT Reference",
+          "Value": "PTI / ACI-PTI project criteria",
+          "Unit/Format": "text",
+          "Source / Comment": "To be completed in Stage 2",
+          "Editable?": "Yes"
+        }
+      ],
+      "SAFE_MODEL_FILES": [
+        {
+          "Input_File_ID": "SAFE_MODEL_01",
+          "File_Name_or_Path": "1e4b2d81-b342-435d-8327-102432174725.FDB",
+          "File_Type": "SAFE native .FDB",
+          "Use_for_Stage1": "Yes",
+          "Comment": "Uploaded by user. Open this in SAFE before running Codex script if this is the target model."
+        },
+        {
+          "Input_File_ID": "SAFE_MODEL_02",
+          "File_Name_or_Path": "7d2c0347-313a-490e-a5f9-1b19429b1cc4.FDB",
+          "File_Type": "SAFE native .FDB",
+          "Use_for_Stage1": "Optional",
+          "Comment": "Second uploaded SAFE file. Use only if confirmed as the target model."
+        },
+        {
+          "Input_File_ID": "PT_SAMPLE",
+          "File_Name_or_Path": "Appendix V - PT Calculation Rev. C(2).pdf",
+          "File_Type": "PDF",
+          "Use_for_Stage1": "Reference only",
+          "Comment": "Used to populate PT system and sample design criteria."
+        }
+      ],
+      "UNITS": [
+        {
+          "Category": "Geometry",
+          "Item": "Plan dimensions",
+          "Unit": "m",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Geometry",
+          "Item": "Slab thickness",
+          "Unit": "mm",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Geometry",
+          "Item": "Support dimensions",
+          "Unit": "mm",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Geometry",
+          "Item": "Angles",
+          "Unit": "degrees",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Geometry",
+          "Item": "Elevations / Tendon profile",
+          "Unit": "mm",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Loading",
+          "Item": "Point force",
+          "Unit": "kN",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Loading",
+          "Item": "Line force",
+          "Unit": "kN/m",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Loading",
+          "Item": "Area force",
+          "Unit": "kN/m2",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Analysis",
+          "Item": "Moment",
+          "Unit": "kN-m",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Analysis",
+          "Item": "Concrete stress",
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "Analysis",
+          "Item": "Deflection",
+          "Unit": "mm",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "PT",
+          "Item": "Tendon force",
+          "Unit": "kN",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "PT",
+          "Item": "Tendon force per width",
+          "Unit": "kN/m",
+          "Source / Comment": "RAM Concept Units page"
+        },
+        {
+          "Category": "PT",
+          "Item": "Cover",
+          "Unit": "mm",
+          "Source / Comment": "RAM Concept Units page"
+        }
+      ],
+      "MATERIALS": [
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "Density",
+          "Value": 2500,
+          "Unit": "kg/m3",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Yes"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "Density for loads",
+          "Value": 2500,
+          "Unit": "kg/m3",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Yes"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "fci",
+          "Value": 25,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Yes"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "fc",
+          "Value": 40,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept Materials table and narrative",
+          "Use_in_Stage1": "Yes"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "fcui",
+          "Value": 30,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Reference"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "fcu",
+          "Value": 50,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept Materials table / narrative cube strength",
+          "Use_in_Stage1": "Reference"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "Poisson ratio",
+          "Value": 0.2,
+          "Unit": "-",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Reference"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "Thermal expansion coefficient",
+          "Value": 1e-05,
+          "Unit": "per deg C",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Reference"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "User Eci",
+          "Value": 23500,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Reference"
+        },
+        {
+          "Material_Type": "Concrete",
+          "Name": "40MPa",
+          "Parameter": "User Ec",
+          "Value": 27810,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept Materials table",
+          "Use_in_Stage1": "Reference"
+        },
+        {
+          "Material_Type": "Rebar",
+          "Name": "Project reinforcement",
+          "Parameter": "Yield strength per narrative",
+          "Value": 500,
+          "Unit": "N/mm2",
+          "Source / Comment": "Narrative Section 5.1 states 500 N/mm2",
+          "Use_in_Stage1": "Later"
+        },
+        {
+          "Material_Type": "Rebar",
+          "Name": "RAM T-bars",
+          "Parameter": "Fy in RAM material table",
+          "Value": 420,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept table lists T8 to T32 Fy=420. Verify conflict with narrative 500 MPa.",
+          "Use_in_Stage1": "Later"
+        }
+      ],
+      "STRAND_PROPERTIES": [
+        {
+          "System_Name": "XF10-12.7mm Bonded",
+          "Tendon_Type": "Bonded",
+          "Strand_Dia_mm": 12.7,
+          "Aps_mm2": 98.7,
+          "Eps_N_mm2": 195000,
+          "fpy_N_mm2": 1680,
+          "fpu_N_mm2": 1860,
+          "GUTS_kN": 184,
+          "Jacking_Stress_N_mm2": 1450,
+          "Jacking_Force_kN": 146,
+          "fse_N_mm2": 1100,
+          "Long_Term_Loss_N_mm2": 110,
+          "Min_Radius_m": 1.5,
+          "Source": "RAM Concept Materials table + narrative"
+        },
+        {
+          "System_Name": "XF20-12.7mm Bonded",
+          "Tendon_Type": "Bonded",
+          "Strand_Dia_mm": 12.7,
+          "Aps_mm2": 98.7,
+          "Eps_N_mm2": 195000,
+          "fpy_N_mm2": 1680,
+          "fpu_N_mm2": 1860,
+          "GUTS_kN": 184,
+          "Jacking_Stress_N_mm2": 1450,
+          "Jacking_Force_kN": 146,
+          "fse_N_mm2": 1100,
+          "Long_Term_Loss_N_mm2": 110,
+          "Min_Radius_m": 1.5,
+          "Source": "RAM Concept Materials table + narrative"
+        }
+      ],
+      "DUCT_SYSTEMS": [
+        {
+          "Duct_Name": "XF10-12.7mm Bonded",
+          "Type": "bonded",
+          "Shape": "Oval",
+          "Material": "Corrugated Steel",
+          "Height_mm": 20,
+          "Width_mm": 45,
+          "Max_Strands_Per_Duct": 3,
+          "Wobble_K_1_per_m": 0.0017,
+          "Angular_Friction_mu": 0.2,
+          "Source": "RAM Concept Materials table / CCL losses section"
+        },
+        {
+          "Duct_Name": "XF20-12.7mm Bonded",
+          "Type": "bonded",
+          "Shape": "Oval",
+          "Material": "Corrugated Steel",
+          "Height_mm": 20,
+          "Width_mm": 70,
+          "Max_Strands_Per_Duct": 5,
+          "Wobble_K_1_per_m": 0.0017,
+          "Angular_Friction_mu": 0.2,
+          "Source": "RAM Concept Materials table / CCL losses section"
+        }
+      ],
+      "ANCHOR_SYSTEMS": [
+        {
+          "Anchor_Name": "XF10-12.7mm Bonded",
+          "Type": "Monostrand",
+          "Jacking_Stress_N_mm2": 1450,
+          "Anchor_Friction": 0.02,
+          "Seating_Distance_mm": 6,
+          "Wedge_Draw_In_mm": 6,
+          "Source": "RAM Concept Materials table and losses section"
+        },
+        {
+          "Anchor_Name": "XF20-12.7mm Bonded",
+          "Type": "Monostrand",
+          "Jacking_Stress_N_mm2": 1450,
+          "Anchor_Friction": 0.02,
+          "Seating_Distance_mm": 6,
+          "Wedge_Draw_In_mm": 6,
+          "Source": "RAM Concept Materials table and losses section"
+        }
+      ],
+      "PT_CRITERIA": [
+        {
+          "Criteria_Group": "Design Class",
+          "Parameter": "Two-way PT slabs",
+          "Value": "Class U",
+          "Unit": "-",
+          "Source / Comment": "Sample Section 2",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Design Class",
+          "Parameter": "One-way slabs and beams",
+          "Value": "Class U, T or C",
+          "Unit": "-",
+          "Source / Comment": "Sample Section 2",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "FE Modeling",
+          "Parameter": "Primary design method",
+          "Value": "Finite element based design and analysis",
+          "Unit": "-",
+          "Source / Comment": "RAM Concept description in sample",
+          "Editable": "No"
+        },
+        {
+          "Criteria_Group": "FE Modeling",
+          "Parameter": "General mesh size",
+          "Value": 0.8,
+          "Unit": "m x m",
+          "Source / Comment": "Sample states mesh generally 0.8 x 0.8 m",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Stress Checks",
+          "Parameter": "Approach",
+          "Value": "Average stresses from FE model compared with ACI 318-14 Table R24.5.2.1",
+          "Unit": "-",
+          "Source / Comment": "Sample Section 13",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Long-term deflection",
+          "Parameter": "Reference",
+          "Value": "ACI 318-14 Table 24.2.2(b)",
+          "Unit": "-",
+          "Source / Comment": "Sample Section 14",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Losses",
+          "Parameter": "Long-term loss input",
+          "Value": 110,
+          "Unit": "N/mm2",
+          "Source / Comment": "Sample Section 6",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Losses",
+          "Parameter": "Wobble coefficient K",
+          "Value": 0.0017,
+          "Unit": "1/m",
+          "Source / Comment": "Sample Section 6",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Losses",
+          "Parameter": "Angular friction coefficient mu",
+          "Value": 0.2,
+          "Unit": "1/radian",
+          "Source / Comment": "Sample Section 6",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Losses",
+          "Parameter": "Anchor friction",
+          "Value": 0.02,
+          "Unit": "-",
+          "Source / Comment": "Sample Section 6",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Losses",
+          "Parameter": "Wedge draw-in",
+          "Value": 6,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 6",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Balanced Load",
+          "Parameter": "Target balanced load ratio",
+          "Value": "TO BE CONFIRMED",
+          "Unit": "%",
+          "Source / Comment": "Not explicitly stated in sample PDF. Required for Stage 2.",
+          "Editable": "Yes"
+        },
+        {
+          "Criteria_Group": "Output Warning",
+          "Parameter": "Stage 1 limitation",
+          "Value": "No PT design calculations performed",
+          "Unit": "-",
+          "Source / Comment": "Current Stage 1 scope only",
+          "Editable": "No"
+        }
+      ],
+      "COVER_TOLERANCES": [
+        {
+          "Item": "PT strand cover - slab bottom",
+          "Value": 30,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 7",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "PT strand cover - slab top",
+          "Value": 30,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 7",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "PT strand cover - beam bottom",
+          "Value": 40,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 7",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "PT strand cover - beam top",
+          "Value": 40,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 7",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "Minimum cover to duct",
+          "Value": 30,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 8",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "Vertical tolerance at high and low points",
+          "Value": "+/- 5",
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 8",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "Vertical tolerance at intermediate points",
+          "Value": "+/- 10",
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 8",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "Horizontal tolerance",
+          "Value": "+/- 200",
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 8",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "Minimum clearance between tendons and openings",
+          "Value": 100,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 8 and 15",
+          "Use": "Stage 2"
+        },
+        {
+          "Item": "Maximum slab opening without design check",
+          "Value": 300,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 15, if at least 10h away from column supports",
+          "Use": "QA"
+        },
+        {
+          "Item": "Opening minimum distance from column supports",
+          "Value": "10h",
+          "Unit": "-",
+          "Source / Comment": "Sample Section 15",
+          "Use": "QA"
+        },
+        {
+          "Item": "Stressing elongation tolerance",
+          "Value": "+/- 7",
+          "Unit": "%",
+          "Source / Comment": "Sample Section 9",
+          "Use": "Stage 4"
+        },
+        {
+          "Item": "Short tendon elongation tolerance for tendons < 8m",
+          "Value": 6.5,
+          "Unit": "mm",
+          "Source / Comment": "Sample Section 9",
+          "Use": "Stage 4"
+        }
+      ],
+      "LOAD_PATTERNS_SAMPLE": [
+        {
+          "Loading_Name": "Self-Dead Loading",
+          "Type": "Self-Weight",
+          "Analysis": "Normal",
+          "On_Pattern_Factor": 1,
+          "Off_Pattern_Factor": 1,
+          "Source": "RAM Concept Loadings page"
+        },
+        {
+          "Loading_Name": "Balance Loading",
+          "Type": "Balance",
+          "Analysis": "Normal",
+          "On_Pattern_Factor": 1,
+          "Off_Pattern_Factor": 1,
+          "Source": "RAM Concept Loadings page"
+        },
+        {
+          "Loading_Name": "Hyperstatic Loading",
+          "Type": "Hyperstatic",
+          "Analysis": "Hyperstatic",
+          "On_Pattern_Factor": 1,
+          "Off_Pattern_Factor": 1,
+          "Source": "RAM Concept Loadings page"
+        },
+        {
+          "Loading_Name": "Other Dead Loading",
+          "Type": "Dead",
+          "Analysis": "Normal",
+          "On_Pattern_Factor": 1,
+          "Off_Pattern_Factor": 1,
+          "Source": "RAM Concept Loadings page"
+        },
+        {
+          "Loading_Name": "Live Loading",
+          "Type": "Live (Unreducible)",
+          "Analysis": "Normal",
+          "On_Pattern_Factor": 1,
+          "Off_Pattern_Factor": 0,
+          "Source": "RAM Concept Loadings page"
+        },
+        {
+          "Loading_Name": "Temporary Construction (At Stressing) Loading",
+          "Type": "Other",
+          "Analysis": "Normal",
+          "On_Pattern_Factor": 1,
+          "Off_Pattern_Factor": 1,
+          "Source": "RAM Concept Loadings page"
+        }
+      ],
+      "LOAD_COMBINATIONS_SAMPLE": [
+        {
+          "Combo_Name": "All Dead LC",
+          "Active_Design_Criteria": "none",
+          "Analysis": "Linear",
+          "Self_Dead": 1,
+          "Balance": null,
+          "Hyperstatic": null,
+          "Other_Dead": 1,
+          "Live": null,
+          "Temporary": null,
+          "Source": "RAM Concept Load Combinations page"
+        },
+        {
+          "Combo_Name": "Dead + Balance LC",
+          "Active_Design_Criteria": "none",
+          "Analysis": "Linear",
+          "Self_Dead": 1,
+          "Balance": 1,
+          "Hyperstatic": null,
+          "Other_Dead": 1,
+          "Live": null,
+          "Temporary": null,
+          "Source": "RAM Concept Load Combinations page"
+        },
+        {
+          "Combo_Name": "Initial Service LC",
+          "Active_Design_Criteria": "Initial Service Design",
+          "Analysis": "Linear",
+          "Self_Dead": 1,
+          "Balance": 1.13,
+          "Hyperstatic": null,
+          "Other_Dead": null,
+          "Live": null,
+          "Temporary": 1,
+          "Source": "RAM Concept Load Combinations page"
+        },
+        {
+          "Combo_Name": "Service LC: D + L",
+          "Active_Design_Criteria": "Service Design",
+          "Analysis": "Linear",
+          "Self_Dead": 1,
+          "Balance": 1,
+          "Hyperstatic": null,
+          "Other_Dead": 1,
+          "Live": 1,
+          "Temporary": null,
+          "Source": "RAM Concept Load Combinations page"
+        },
+        {
+          "Combo_Name": "Sustained Service LC",
+          "Active_Design_Criteria": "Sustained Service Design",
+          "Analysis": "Linear",
+          "Self_Dead": 1,
+          "Balance": 1,
+          "Hyperstatic": null,
+          "Other_Dead": 1,
+          "Live": 0.5,
+          "Temporary": null,
+          "Source": "RAM Concept Load Combinations page"
+        },
+        {
+          "Combo_Name": "Factored LC: 1.4D",
+          "Active_Design_Criteria": "Strength/User Minimum/Code Minimum/Ductility",
+          "Analysis": "Linear",
+          "Self_Dead": 1.4,
+          "Balance": null,
+          "Hyperstatic": 1,
+          "Other_Dead": 1.4,
+          "Live": null,
+          "Temporary": null,
+          "Source": "Alt envelope 0.9 for D components"
+        },
+        {
+          "Combo_Name": "Factored LC: 1.2D + 1.6L",
+          "Active_Design_Criteria": "Strength/User Minimum/Code Minimum/Ductility",
+          "Analysis": "Linear",
+          "Self_Dead": 1.2,
+          "Balance": null,
+          "Hyperstatic": 1,
+          "Other_Dead": 1.2,
+          "Live": 1.6,
+          "Temporary": null,
+          "Source": "Alt envelope 0.9 for D components"
+        },
+        {
+          "Combo_Name": "LT Uncracked Deflection LC total",
+          "Active_Design_Criteria": "User Minimum Design",
+          "Analysis": "Linear",
+          "Self_Dead": 2.85,
+          "Balance": 2.85,
+          "Hyperstatic": null,
+          "Other_Dead": 2.85,
+          "Live": 1.5,
+          "Temporary": null,
+          "Source": "RAM Concept Load Combinations page"
+        },
+        {
+          "Combo_Name": "LT Uncracked Deflection Incremental",
+          "Active_Design_Criteria": "User Minimum Design",
+          "Analysis": "Linear",
+          "Self_Dead": 1.85,
+          "Balance": 1.85,
+          "Hyperstatic": null,
+          "Other_Dead": 2.5,
+          "Live": 1.25,
+          "Temporary": null,
+          "Source": "RAM Concept Load Combinations page"
+        }
+      ],
+      "LOAD_BALANCING_TARGETS": [
+        {
+          "Parameter": "PT_EQ test load pattern name",
+          "Default / Sample Value": "PT_EQ_STAGE1_TEST",
+          "Unit": "text",
+          "Source / Comment": "Stage 1 test only",
+          "Required for Stage 1": "Yes",
+          "Editable": "No"
+        },
+        {
+          "Parameter": "Dummy uniform load magnitude",
+          "Default / Sample Value": 0.1,
+          "Unit": "kN/m2 upward",
+          "Source / Comment": "Small test load only; Codex may change sign convention",
+          "Required for Stage 1": "Yes",
+          "Editable": "Yes"
+        },
+        {
+          "Parameter": "Dummy load target slab areas",
+          "Default / Sample Value": "ALL_SLAB_AREAS",
+          "Unit": "text",
+          "Source / Comment": "Stage 1 proof-of-concept",
+          "Required for Stage 1": "Yes",
+          "Editable": "Yes"
+        },
+        {
+          "Parameter": "Target balanced load ratio minimum",
+          "Default / Sample Value": "TO BE CONFIRMED",
+          "Unit": "%",
+          "Source / Comment": "Not found explicitly in sample PDF",
+          "Required for Stage 1": "No",
+          "Editable": "Yes"
+        },
+        {
+          "Parameter": "Target balanced load ratio maximum",
+          "Default / Sample Value": "TO BE CONFIRMED",
+          "Unit": "%",
+          "Source / Comment": "Not found explicitly in sample PDF",
+          "Required for Stage 1": "No",
+          "Editable": "Yes"
+        },
+        {
+          "Parameter": "Service combination for later PT checks",
+          "Default / Sample Value": "Service LC: D + L",
+          "Unit": "text",
+          "Source / Comment": "From sample RAM Concept load combinations",
+          "Required for Stage 1": "No",
+          "Editable": "Yes"
+        },
+        {
+          "Parameter": "Initial service combination for later PT checks",
+          "Default / Sample Value": "Initial Service LC",
+          "Unit": "text",
+          "Source / Comment": "Balance factor 1.13 in sample",
+          "Required for Stage 1": "No",
+          "Editable": "Yes"
+        }
+      ],
+      "TENDON_ZONES_SAMPLE": [
+        {
+          "Zone_ID": "LATITUDE_TENDONS",
+          "Direction": "Latitude",
+          "Arrangement_From_Sample": "Distributed / banded tendons shown in plan",
+          "Sample_Page": "Manual Latitude Tendon: Standard Plan - 22",
+          "Stage_1_Use": "Reference only",
+          "Stage_2_Use": "Use as visual benchmark",
+          "Comment": "Horizontal tendon pattern shown in red; detailed coordinates not extractable from PDF alone."
+        },
+        {
+          "Zone_ID": "LONGITUDE_TENDONS",
+          "Direction": "Longitude",
+          "Arrangement_From_Sample": "Distributed / banded tendons shown in plan",
+          "Sample_Page": "Manual Longitude Tendon: Standard Plan - 23",
+          "Stage_1_Use": "Reference only",
+          "Stage_2_Use": "Use as visual benchmark",
+          "Comment": "Vertical tendon pattern shown in red; detailed coordinates should later come from DXF/manual zoning/OAPI geometry."
+        },
+        {
+          "Zone_ID": "OPENING_AVOIDANCE",
+          "Direction": "Both",
+          "Arrangement_From_Sample": "Avoid cores/openings and maintain 100 mm clearance",
+          "Sample_Page": "Sections 8 and 15",
+          "Stage_1_Use": "Reference only",
+          "Stage_2_Use": "QA/QC rule",
+          "Comment": "MEP opening clearance rules to be converted to validators later."
+        }
+      ],
+      "OUTPUT_SETTINGS": [
+        {
+          "Output_Item": "Model summary Excel",
+          "File_Name": "safe_model_summary.xlsx",
+          "Stage_1": "Yes",
+          "Later_Stage": "Yes",
+          "Comment": "Model data read by SAFE OAPI"
+        },
+        {
+          "Output_Item": "Model summary JSON",
+          "File_Name": "safe_model_summary.json",
+          "Stage_1": "Yes",
+          "Later_Stage": "Yes",
+          "Comment": "Machine-readable model data"
+        },
+        {
+          "Output_Item": "Stage 1 QA/QC log",
+          "File_Name": "stage1_qaqc_log.xlsx",
+          "Stage_1": "Yes",
+          "Later_Stage": "Yes",
+          "Comment": "PASS/WARN/FAIL for OAPI connector and dummy load test"
+        },
+        {
+          "Output_Item": "Stage 1 test results",
+          "File_Name": "stage1_test_results.xlsx",
+          "Stage_1": "Yes",
+          "Later_Stage": "Yes",
+          "Comment": "Displacements, reactions and slab force extraction if available"
+        },
+        {
+          "Output_Item": "Design workbook",
+          "File_Name": "PT_DESIGN_OUTPUT.xlsx",
+          "Stage_1": "No",
+          "Later_Stage": "Yes",
+          "Comment": "Stage 2+ after equivalent PT load and checks"
+        },
+        {
+          "Output_Item": "Calculation report",
+          "File_Name": "PT_CALC_REPORT.docx/pdf",
+          "Stage_1": "No",
+          "Later_Stage": "Yes",
+          "Comment": "Stage 6+ after checks"
+        },
+        {
+          "Output_Item": "Tendon plan DXF",
+          "File_Name": "PT_TENDON_PLAN.dxf",
+          "Stage_1": "No",
+          "Later_Stage": "Yes",
+          "Comment": "Stage 5+"
+        },
+        {
+          "Output_Item": "Tendon profile DXF",
+          "File_Name": "PT_TENDON_PROFILE.dxf",
+          "Stage_1": "No",
+          "Later_Stage": "Yes",
+          "Comment": "Stage 5+"
+        }
+      ],
+      "STAGE1_QAQC_CHECKS": [
+        {
+          "Check_ID": "S1-01",
+          "Check_Description": "SAFE OAPI connection successful",
+          "Expected_Result": "PASS if Python attaches to running SAFE model",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-02",
+          "Check_Description": "SAFE model file name detected",
+          "Expected_Result": "PASS if SapModel.GetModelFilename returns path",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-03",
+          "Check_Description": "Units detected",
+          "Expected_Result": "PASS if units can be read or inferred",
+          "Severity": "WARN",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-04",
+          "Check_Description": "Materials detected",
+          "Expected_Result": "PASS if concrete material and slab properties are read",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-05",
+          "Check_Description": "Slab/area objects detected",
+          "Expected_Result": "PASS if area objects count > 0",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-06",
+          "Check_Description": "Point/support objects detected",
+          "Expected_Result": "PASS if supports/points count > 0",
+          "Severity": "WARN",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-07",
+          "Check_Description": "Load patterns detected",
+          "Expected_Result": "PASS if existing SAFE load patterns are listed",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-08",
+          "Check_Description": "Load combinations detected",
+          "Expected_Result": "PASS if existing SAFE combinations are listed",
+          "Severity": "WARN",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-09",
+          "Check_Description": "PT_INPUT workbook read",
+          "Expected_Result": "PASS if all required sheets are found",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-10",
+          "Check_Description": "PT_EQ_STAGE1_TEST created safely",
+          "Expected_Result": "PASS if new test pattern created without editing existing project loads",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-11",
+          "Check_Description": "Dummy load applied",
+          "Expected_Result": "PASS if small upward load assigned to test areas",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-12",
+          "Check_Description": "Analysis run completed",
+          "Expected_Result": "PASS if SAFE analysis returns success",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-13",
+          "Check_Description": "Results extracted",
+          "Expected_Result": "PASS if displacements/reactions/area forces exported",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-14",
+          "Check_Description": "Outputs created",
+          "Expected_Result": "PASS if Excel + JSON + QA/QC log are saved",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-15",
+          "Check_Description": "No PT design performed",
+          "Expected_Result": "PASS if output clearly states Stage 1 only",
+          "Severity": "FAIL",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        },
+        {
+          "Check_ID": "S1-16",
+          "Check_Description": "Rebar Fy discrepancy flagged",
+          "Expected_Result": "WARN if sample narrative 500 MPa conflicts with RAM table 420 MPa",
+          "Severity": "WARN",
+          "Stage": "Stage 1",
+          "Status_Default": "Pending"
+        }
+      ],
+      "SOURCE_MAP": [
+        {
+          "Workbook_Sheet": "PROJECT_INFO",
+          "Data_Extracted": "Project, WCR, doc no., rev, classification",
+          "PDF Location / Source": "PDF header pages 1-4",
+          "Comment": "Report identifiers"
+        },
+        {
+          "Workbook_Sheet": "UNITS",
+          "Data_Extracted": "Units",
+          "PDF Location / Source": "Units page 3",
+          "Comment": "Geometry/loading/analysis/material/PT units"
+        },
+        {
+          "Workbook_Sheet": "MATERIALS",
+          "Data_Extracted": "Concrete 40MPa and E values",
+          "PDF Location / Source": "Materials page 5",
+          "Comment": "RAM Concept material table"
+        },
+        {
+          "Workbook_Sheet": "STRAND_PROPERTIES",
+          "Data_Extracted": "12.7mm, Aps, Eps, fpy, fpu, fse, long-term loss",
+          "PDF Location / Source": "Materials page 5",
+          "Comment": "XF10/XF20 bonded systems"
+        },
+        {
+          "Workbook_Sheet": "DUCT_SYSTEMS",
+          "Data_Extracted": "Duct 45x20 / 70x20, friction coefficients",
+          "PDF Location / Source": "Materials page 5 and losses section",
+          "Comment": "CCL bonded duct data"
+        },
+        {
+          "Workbook_Sheet": "ANCHOR_SYSTEMS",
+          "Data_Extracted": "Jacking stress, anchor friction, seating/wedge draw-in",
+          "PDF Location / Source": "Materials page 5 and losses section",
+          "Comment": "CCL anchor data"
+        },
+        {
+          "Workbook_Sheet": "PT_CRITERIA",
+          "Data_Extracted": "Class U for two-way PT slab; ACI318-14",
+          "PDF Location / Source": "Sections 2 and 13 / Design Rules page 10",
+          "Comment": "Stage 2+ criteria"
+        },
+        {
+          "Workbook_Sheet": "COVER_TOLERANCES",
+          "Data_Extracted": "Cover and tendon tolerances",
+          "PDF Location / Source": "Sections 7, 8, 9 and 15",
+          "Comment": "Stage 2+ profile/QA rules"
+        },
+        {
+          "Workbook_Sheet": "LOAD_PATTERNS_SAMPLE",
+          "Data_Extracted": "Self-Dead, Balance, Hyperstatic, Other Dead, Live, Temporary",
+          "PDF Location / Source": "Loadings page 7",
+          "Comment": "For mapping/reference only"
+        },
+        {
+          "Workbook_Sheet": "LOAD_COMBINATIONS_SAMPLE",
+          "Data_Extracted": "Service, initial, strength, LT deflection combinations",
+          "PDF Location / Source": "Load Combinations pages 8-9",
+          "Comment": "For mapping/reference only"
+        },
+        {
+          "Workbook_Sheet": "TENDON_ZONES_SAMPLE",
+          "Data_Extracted": "Latitude and longitude tendon plans",
+          "PDF Location / Source": "Manual Latitude/Longitude Tendon pages 22-23",
+          "Comment": "Visual benchmark only"
+        }
+      ],
+      "CODEX_PROMPT_STAGE1": [
+        {
+          "Line_No": 1,
+          "Codex Prompt Text": "Create Stage 1 of the project named AEB_PT_SLAB_PRELIMINARY_DESIGN_ASSISTANT."
+        },
+        {
+          "Line_No": 2,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 3,
+          "Codex Prompt Text": "Context:"
+        },
+        {
+          "Line_No": 4,
+          "Codex Prompt Text": "Our office SAFE license does not include the SAFE PT design module. The tool shall NOT use SAFE tendon objects, SAFE PT design, or SAFE PT reports."
+        },
+        {
+          "Line_No": 5,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 6,
+          "Codex Prompt Text": "SAFE OAPI route:"
+        },
+        {
+          "Line_No": 7,
+          "Codex Prompt Text": "Use Python/comtypes to attach to a running SAFE model. The SAFE ProgID confirmed for this office route is:"
+        },
+        {
+          "Line_No": 8,
+          "Codex Prompt Text": "CSI.SAFE.API.ETABSObject"
+        },
+        {
+          "Line_No": 9,
+          "Codex Prompt Text": "Preferred helper:"
+        },
+        {
+          "Line_No": 10,
+          "Codex Prompt Text": "CSiAPIv1.Helper"
+        },
+        {
+          "Line_No": 11,
+          "Codex Prompt Text": "Fallback helper:"
+        },
+        {
+          "Line_No": 12,
+          "Codex Prompt Text": "SAFEv1.Helper"
+        },
+        {
+          "Line_No": 13,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 14,
+          "Codex Prompt Text": "This task is Stage 1 only. Do not perform PT design, tendon layout, tendon quantities, stress, deflection, punching, or flexural design yet."
+        },
+        {
+          "Line_No": 15,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 16,
+          "Codex Prompt Text": "Use PT_INPUT_STAGE1_CCL_UPDATED.xlsx as the input/control workbook."
+        },
+        {
+          "Line_No": 17,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 18,
+          "Codex Prompt Text": "Stage 1 objective:"
+        },
+        {
+          "Line_No": 19,
+          "Codex Prompt Text": "Build a proof-of-concept automation tool proving the live SAFE OAPI workflow:"
+        },
+        {
+          "Line_No": 20,
+          "Codex Prompt Text": "1. Attach to the currently running SAFE model."
+        },
+        {
+          "Line_No": 21,
+          "Codex Prompt Text": "2. Read SAFE model filename."
+        },
+        {
+          "Line_No": 22,
+          "Codex Prompt Text": "3. Read units, materials, slab/area objects, point objects, slab properties, load patterns, load cases, load combinations, area loads, point loads and support points."
+        },
+        {
+          "Line_No": 23,
+          "Codex Prompt Text": "4. Read PT_INPUT_STAGE1_CCL_UPDATED.xlsx."
+        },
+        {
+          "Line_No": 24,
+          "Codex Prompt Text": "5. Validate required sheets and fields."
+        },
+        {
+          "Line_No": 25,
+          "Codex Prompt Text": "6. Create a test-only load pattern named PT_EQ_STAGE1_TEST."
+        },
+        {
+          "Line_No": 26,
+          "Codex Prompt Text": "7. Apply a small dummy upward area load to selected slab areas or all slab areas for test purposes only."
+        },
+        {
+          "Line_No": 27,
+          "Codex Prompt Text": "8. Run SAFE analysis through OAPI."
+        },
+        {
+          "Line_No": 28,
+          "Codex Prompt Text": "9. Extract basic results: joint displacements, support reactions and slab/area forces where available."
+        },
+        {
+          "Line_No": 29,
+          "Codex Prompt Text": "10. Export Excel and JSON outputs."
+        },
+        {
+          "Line_No": 30,
+          "Codex Prompt Text": "11. Create a QA/QC log showing PASS/WARN/FAIL checks."
+        },
+        {
+          "Line_No": 31,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 32,
+          "Codex Prompt Text": "Required Python stack:"
+        },
+        {
+          "Line_No": 33,
+          "Codex Prompt Text": "Python 3.12, comtypes, pandas, openpyxl, numpy. Do not require new packages for Stage 1."
+        },
+        {
+          "Line_No": 34,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 35,
+          "Codex Prompt Text": "Safety rules:"
+        },
+        {
+          "Line_No": 36,
+          "Codex Prompt Text": "- Do not modify existing project loads, combinations, materials or geometry."
+        },
+        {
+          "Line_No": 37,
+          "Codex Prompt Text": "- Before adding PT_EQ_STAGE1_TEST, check if it already exists."
+        },
+        {
+          "Line_No": 38,
+          "Codex Prompt Text": "- If it exists, delete/overwrite only that test pattern and its assignments."
+        },
+        {
+          "Line_No": 39,
+          "Codex Prompt Text": "- Save a copy of the SAFE model before writing the test load if possible."
+        },
+        {
+          "Line_No": 40,
+          "Codex Prompt Text": "- Clearly mark Stage 1 loads as TEST ONLY."
+        },
+        {
+          "Line_No": 41,
+          "Codex Prompt Text": "- Output must clearly state that no PT design has been performed."
+        },
+        {
+          "Line_No": 42,
+          "Codex Prompt Text": null
+        },
+        {
+          "Line_No": 43,
+          "Codex Prompt Text": "Stage 1 pass criteria:"
+        },
+        {
+          "Line_No": 44,
+          "Codex Prompt Text": "SAFE model open -> Python connects -> model data read -> PT input workbook read -> PT_EQ_STAGE1_TEST created -> dummy load applied -> SAFE analysis run -> results extracted -> Excel/JSON/QAQC outputs created."
+        }
+      ],
+      "LISTS": [
+        {
+          "List_Name": "Status",
+          "Value": "Pending"
+        },
+        {
+          "List_Name": "Status",
+          "Value": "PASS"
+        },
+        {
+          "List_Name": "Status",
+          "Value": "WARN"
+        },
+        {
+          "List_Name": "Status",
+          "Value": "FAIL"
+        },
+        {
+          "List_Name": "YesNo",
+          "Value": "Yes"
+        },
+        {
+          "List_Name": "YesNo",
+          "Value": "No"
+        },
+        {
+          "List_Name": "TendonType",
+          "Value": "Bonded"
+        },
+        {
+          "List_Name": "TendonType",
+          "Value": "Unbonded"
+        }
+      ]
+    },
+    "stage1_inputs": {
+      "test_load_pattern_name": "PT_EQ_STAGE1_TEST",
+      "dummy_uniform_load_kn_m2_upward": 0.1,
+      "dummy_load_target_slab_areas": "ALL_SLAB_AREAS"
+    },
+    "source_values": {
+      "strand_12_7_bonded": {
+        "System_Name": "XF10-12.7mm Bonded",
+        "Tendon_Type": "Bonded",
+        "Strand_Dia_mm": 12.7,
+        "Aps_mm2": 98.7,
+        "Eps_N_mm2": 195000,
+        "fpy_N_mm2": 1680,
+        "fpu_N_mm2": 1860,
+        "GUTS_kN": 184,
+        "Jacking_Stress_N_mm2": 1450,
+        "Jacking_Force_kN": 146,
+        "fse_N_mm2": 1100,
+        "Long_Term_Loss_N_mm2": 110,
+        "Min_Radius_m": 1.5,
+        "Source": "RAM Concept Materials table + narrative"
+      },
+      "duct_bonded": {
+        "Duct_Name": "XF10-12.7mm Bonded",
+        "Type": "bonded",
+        "Shape": "Oval",
+        "Material": "Corrugated Steel",
+        "Height_mm": 20,
+        "Width_mm": 45,
+        "Max_Strands_Per_Duct": 3,
+        "Wobble_K_1_per_m": 0.0017,
+        "Angular_Friction_mu": 0.2,
+        "Source": "RAM Concept Materials table / CCL losses section"
+      },
+      "anchor": {
+        "Anchor_Name": "XF10-12.7mm Bonded",
+        "Type": "Monostrand",
+        "Jacking_Stress_N_mm2": 1450,
+        "Anchor_Friction": 0.02,
+        "Seating_Distance_mm": 6,
+        "Wedge_Draw_In_mm": 6,
+        "Source": "RAM Concept Materials table and losses section"
+      },
+      "long_term_loss": 110,
+      "wobble_k": 0.0017,
+      "angular_friction_mu": 0.2,
+      "anchor_friction": 0.02,
+      "wedge_draw_in_mm": 6,
+      "slab_cover_top_mm": 30,
+      "slab_cover_bottom_mm": 30,
+      "beam_cover_top_mm": 40,
+      "beam_cover_bottom_mm": 40,
+      "opening_clearance_mm": 100,
+      "project_fy_rows": [
+        {
+          "Material_Type": "Rebar",
+          "Name": "Project reinforcement",
+          "Parameter": "Yield strength per narrative",
+          "Value": 500,
+          "Unit": "N/mm2",
+          "Source / Comment": "Narrative Section 5.1 states 500 N/mm2",
+          "Use_in_Stage1": "Later"
+        }
+      ],
+      "fy_420_reference_rows": [
+        {
+          "Material_Type": "Rebar",
+          "Name": "RAM T-bars",
+          "Parameter": "Fy in RAM material table",
+          "Value": 420,
+          "Unit": "N/mm2",
+          "Source / Comment": "RAM Concept table lists T8 to T32 Fy=420. Verify conflict with narrative 500 MPa.",
+          "Use_in_Stage1": "Later"
+        }
+      ],
+      "safe_model_files": [
+        {
+          "Input_File_ID": "SAFE_MODEL_01",
+          "File_Name_or_Path": "1e4b2d81-b342-435d-8327-102432174725.FDB",
+          "File_Type": "SAFE native .FDB",
+          "Use_for_Stage1": "Yes",
+          "Comment": "Uploaded by user. Open this in SAFE before running Codex script if this is the target model."
+        },
+        {
+          "Input_File_ID": "SAFE_MODEL_02",
+          "File_Name_or_Path": "7d2c0347-313a-490e-a5f9-1b19429b1cc4.FDB",
+          "File_Type": "SAFE native .FDB",
+          "Use_for_Stage1": "Optional",
+          "Comment": "Second uploaded SAFE file. Use only if confirmed as the target model."
+        },
+        {
+          "Input_File_ID": "PT_SAMPLE",
+          "File_Name_or_Path": "Appendix V - PT Calculation Rev. C(2).pdf",
+          "File_Type": "PDF",
+          "Use_for_Stage1": "Reference only",
+          "Comment": "Used to populate PT system and sample design criteria."
+        }
+      ]
+    }
+  },
+  "stage1_test_load": {
+    "pattern_name": "PT_EQ_STAGE1_TEST",
+    "dummy_upward_kn_m2": 0.1,
+    "safe_action": "Only Stage 1 test data named PT_EQ_STAGE1_TEST was targeted.",
+    "test_only": true,
+    "created_or_reused_pattern": true,
+    "deleted_existing_pattern": false,
+    "cleared_existing_stage1_loads": true,
+    "target_selection_mode": "all slab areas",
+    "target_area_count": 2,
+    "target_areas": [
+      "A1",
+      "A2"
+    ],
+    "applied_load_count": 2,
+    "applied_loads": [
+      {
+        "ok": true,
+        "area": "A1",
+        "pattern": "PT_EQ_STAGE1_TEST",
+        "value": -0.1,
+        "unit": "kN/m2 expected from project input",
+        "direction_note": "Gravity, negative value intended upward",
+        "signature": "SetLoadUniform(Name, LoadPat, Value, Dir=10, Replace=True, CSys=Global, ItemType=0)",
+        "test_only": true
+      },
+      {
+        "ok": true,
+        "area": "A2",
+        "pattern": "PT_EQ_STAGE1_TEST",
+        "value": -0.1,
+        "unit": "kN/m2 expected from project input",
+        "direction_note": "Gravity, negative value intended upward",
+        "signature": "SetLoadUniform(Name, LoadPat, Value, Dir=10, Replace=True, CSys=Global, ItemType=0)",
+        "test_only": true
+      }
+    ],
+    "warnings": [],
+    "written_at_utc": "2026-05-19T10:19:09.235221+00:00"
+  },
+  "analysis": {
+    "started_at_utc": "2026-05-19T10:19:09.235221+00:00",
+    "finished_at_utc": "2026-05-19T10:19:09.235221+00:00",
+    "ok": true,
+    "return_code": 0,
+    "error": null,
+    "stage_note": "Stage 1 proof-of-concept only. No PT design has been performed."
+  },
+  "results_summary": {
+    "joint_displacement_rows": 2,
+    "support_reaction_rows": 1,
+    "slab_force_rows": 1
+  },
+  "qaqc_log": [
+    {
+      "Check_ID": "S1-08",
+      "Check_Description": "PT input workbook found",
+      "Status": "PASS",
+      "Severity": "FAIL",
+      "Detail": "Workbook path: D:\\16 Codex\\02 PT PROJECT\\AEB_PT_SLAB_PRELIMINARY_DESIGN_ASSISTANT\\input\\PT_INPUT_STAGE1_CCL_UPDATED.xlsx",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-09",
+      "Check_Description": "Required workbook sheets found",
+      "Status": "PASS",
+      "Severity": "FAIL",
+      "Detail": "All required sheets found.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-10",
+      "Check_Description": "Required input fields found",
+      "Status": "PASS",
+      "Severity": "FAIL",
+      "Detail": "All key Stage 1 input fields found.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-11",
+      "Check_Description": "CCL PT sample reference data read from workbook",
+      "Status": "PASS",
+      "Severity": "FAIL",
+      "Detail": "CCL bonded 12.7 mm strand, friction, loss, cover and clearance data read.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-12",
+      "Check_Description": "Reinforcement Fy set to 500 MPa",
+      "Status": "PASS",
+      "Severity": "FAIL",
+      "Detail": "Project-controlled AEB/Qatar reinforcement Fy = 500 MPa is governing.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-13",
+      "Check_Description": "420 MPa sample reference flagged as non-governing discrepancy",
+      "Status": "WARN",
+      "Severity": "WARN",
+      "Detail": "RAM Concept sample table includes 420 MPa rebar reference; flagged as non-governing. The governing value remains 500 MPa.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-01",
+      "Check_Description": "SAFE model connection successful",
+      "Status": "PASS",
+      "Severity": "FAIL",
+      "Detail": "Connected to running SAFE model.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-02",
+      "Check_Description": "SAFE model file name detected",
+      "Status": "PASS",
+      "Severity": "FAIL",
+      "Detail": "Model filename: D:\\16 Codex\\02 PT PROJECT\\1565-25 MICBP Tower -TYPICAL ULS.FDB",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-03",
+      "Check_Description": "Units detected",
+      "Status": "PASS",
+      "Severity": "WARN",
+      "Detail": "Present units: [6, 0]",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-04",
+      "Check_Description": "Materials detected",
+      "Status": "PASS",
+      "Severity": "FAIL",
+      "Detail": "Materials detected: 2",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-05",
+      "Check_Description": "Slab / area objects detected",
+      "Status": "PASS",
+      "Severity": "FAIL",
+      "Detail": "Area objects detected: 2",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-06",
+      "Check_Description": "Load patterns detected",
+      "Status": "PASS",
+      "Severity": "FAIL",
+      "Detail": "Load patterns detected: 2",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-07",
+      "Check_Description": "Load combinations detected",
+      "Status": "PASS",
+      "Severity": "WARN",
+      "Detail": "Load combinations detected: 1",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-COMPAT",
+      "Check_Description": "S1-COMPAT",
+      "Status": "WARN",
+      "Severity": "WARN",
+      "Detail": "Live SAFE model name 1565-25 MICBP Tower -TYPICAL ULS.FDB is not listed exactly in workbook SAFE_MODEL_FILES. Stage 1 will continue because the running SAFE model is the source of truth.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-14",
+      "Check_Description": "PT_EQ_STAGE1_TEST load pattern created",
+      "Status": "PASS",
+      "Severity": "FAIL",
+      "Detail": "Pattern PT_EQ_STAGE1_TEST created or reused. Warnings: []",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-15",
+      "Check_Description": "Dummy test load applied",
+      "Status": "PASS",
+      "Severity": "FAIL",
+      "Detail": "Dummy test loads applied: 2. Target mode: all slab areas",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-20",
+      "Check_Description": "No real project data overwritten",
+      "Status": "PASS",
+      "Severity": "FAIL",
+      "Detail": "Only Stage 1 test data named PT_EQ_STAGE1_TEST was targeted.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-16",
+      "Check_Description": "SAFE analysis run completed",
+      "Status": "PASS",
+      "Severity": "FAIL",
+      "Detail": "SAFE analysis run completed.",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    },
+    {
+      "Check_ID": "S1-17",
+      "Check_Description": "Basic results extracted",
+      "Status": "PASS",
+      "Severity": "WARN",
+      "Detail": "Basic result rows extracted: 4. Warnings: []",
+      "Source": "Stage 1 automation",
+      "Timestamp_UTC": "2026-05-19T10:19:09.235221+00:00"
+    }
+  ]
+}

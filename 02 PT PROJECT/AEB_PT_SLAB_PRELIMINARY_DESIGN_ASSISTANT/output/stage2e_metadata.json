@@ -1,0 +1,27 @@
+{
+  "stage_id": "Stage 2E",
+  "supersedes": "Stage 2D",
+  "stage_note": "Stage 2E automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed. Wall-mesh footprints are merged into single support lines per PTI DC80.3 section 4.5 and ACI 318M-19 section 8.4.1.5.",
+  "generated_at_utc": "2026-05-21T04:50:44.477549+00:00",
+  "input_workbook": "input\\PT_INPUT_STAGE1_CCL_UPDATED.xlsx",
+  "safe_model_filename": "D:\\01 STR. LIBIRARY\\00 AI FOLDER\\05 ETABS AUTOMATION\\01 PT Design\\01 Reference Doc\\01 SAFE MODEL RUN\\1565-25 MICBP Tower -TYPICAL ULS.FDB",
+  "safe_oapi_used": true,
+  "safe_oapi_mode": "READ_ONLY",
+  "safe_fdb_modified": false,
+  "pt_eq_stage2_applied": false,
+  "pt_design_acceptance_performed": false,
+  "support_line_count": 12,
+  "support_lines_merged_count": 6,
+  "span_count": 10,
+  "auto_zone_count": 10,
+  "auto_profile_count": 10,
+  "equivalent_load_row_count": 10,
+  "qaqc_status_counts": {
+    "PASS": 24,
+    "WARN": 1,
+    "FAIL": 1,
+    "Pending": 0
+  },
+  "ready_for_engineer_review": false,
+  "ready_for_safe_write": false
+}

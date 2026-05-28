@@ -1,0 +1,24 @@
+{
+  "stage_note": "Stage 2D automatic tendon zoning proposal only. SAFE read-only. No PT load applied and no PT design acceptance performed.",
+  "generated_at_utc": "2026-05-21T07:26:17.231533+00:00",
+  "input_workbook": "D:\\16 Codex\\02 PT PROJECT\\AEB_PT_SLAB_PRELIMINARY_DESIGN_ASSISTANT\\input\\PT_INPUT_STAGE1_CCL_UPDATED.xlsx",
+  "safe_model_filename": "D:\\16 Codex\\02 PT PROJECT\\1565-25 MICBP Tower -TYPICAL ULS.FDB",
+  "safe_oapi_used": false,
+  "safe_oapi_mode": "MOCK_READ_ONLY",
+  "safe_fdb_modified": false,
+  "pt_eq_stage2_applied": false,
+  "pt_design_acceptance_performed": false,
+  "support_line_count": 6,
+  "span_count": 4,
+  "auto_zone_count": 4,
+  "auto_profile_count": 4,
+  "equivalent_load_row_count": 4,
+  "qaqc_status_counts": {
+    "PASS": 23,
+    "WARN": 1,
+    "FAIL": 0,
+    "Pending": 0
+  },
+  "ready_for_engineer_review": true,
+  "ready_for_safe_write": false
+}
