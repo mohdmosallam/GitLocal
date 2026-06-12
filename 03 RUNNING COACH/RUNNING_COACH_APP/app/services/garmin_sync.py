@@ -385,17 +385,24 @@ def run_sync(trigger: str = "manual") -> dict:
                 _log_sync(conn, trigger, "SYNC_FAILED", 0, f"Login failed: {err_str}")
             return _get_state(conn)
 
-        # Determine date window: last_sync − 3 days overlap → today
+        # Determine date window. last_sync_utc alone is unreliable for the
+        # first run (the CLI login stamps it), so backfill whenever there are
+        # no Garmin activities stored yet; otherwise last_sync − 3 days → today.
         state = _get_state(conn)
-        if state.get("last_sync_utc"):
+        garmin_rows = conn.execute(
+            "SELECT COUNT(*) FROM activities WHERE source = 'garmin'"
+        ).fetchone()[0]
+        if garmin_rows and state.get("last_sync_utc"):
             try:
                 last_dt = datetime.fromisoformat(state["last_sync_utc"].replace("Z", "+00:00"))
                 start_date = (last_dt - timedelta(days=3)).strftime("%Y-%m-%d")
             except Exception:
                 start_date = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%d")
         else:
-            # First sync: go back 90 days
-            start_date = (datetime.now(timezone.utc) - timedelta(days=90)).strftime("%Y-%m-%d")
+            # First sync: backfill history (SYNC_BACKFILL_DAYS, default 365)
+            start_date = (
+                datetime.now(timezone.utc) - timedelta(days=config.sync_backfill_days())
+            ).strftime("%Y-%m-%d")
 
         end_date = _today_local()
 

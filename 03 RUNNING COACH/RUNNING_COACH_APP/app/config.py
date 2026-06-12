@@ -54,6 +54,14 @@ GOAL_STRETCH_SEC: int = 11700  # 3:15:00
 HALF_GOAL_LINE_SEC: int = 5897
 
 
+def sync_backfill_days() -> int:
+    """How far the first Garmin sync reaches back (days). Env-overridable."""
+    try:
+        return max(1, int(os.environ.get("SYNC_BACKFILL_DAYS", "365")))
+    except ValueError:
+        return 365
+
+
 def ensure_data_dir() -> None:
     """Create DATA_DIR and GARTH_DIR if they don't exist."""
     DATA_DIR.mkdir(parents=True, exist_ok=True)

@@ -217,9 +217,9 @@
 // Allows x-axis type:'time' with ISO date strings to work offline without external adapter.
 (function() {
   if (typeof Chart === 'undefined') return;
-  // Chart.js 4 expects _adapters.date. Provide minimal impl via built-in.
-  // If Chart.js already has an adapter registered, skip.
-  if (Chart._adapters && Chart._adapters._date && Chart._adapters._date.prototype.format) return;
+  // Chart.js 4 ships a stub date adapter whose methods throw "not implemented";
+  // we must override it unconditionally with a native-Date implementation.
+  if (!Chart._adapters || !Chart._adapters._date) return;
 
   const FORMATS = {
     datetime: 'yyyy-MM-dd HH:mm:ss',
@@ -253,14 +253,8 @@
       .replace('SSS', pad(ms,3));
   }
 
-  Chart.register({
-    id: 'minimalDateAdapter',
-    beforeInit() {}
-  });
-
-  if (Chart._adapters && Chart._adapters._date) {
-    const proto = Chart._adapters._date.prototype;
-    proto.formats = () => FORMATS;
+  const proto = {};
+  proto.formats = () => FORMATS;
     proto.parse = function(v) {
       if (v == null) return null;
       if (v instanceof Date) return v.getTime();
@@ -329,7 +323,12 @@
       }
       return d.getTime();
     };
-  }
+
+    if (typeof Chart._adapters._date.override === 'function') {
+      Chart._adapters._date.override(proto);
+    } else {
+      Object.assign(Chart._adapters._date.prototype, proto);
+    }
 })();
 </script>
 <script src="js/api.js"></script>

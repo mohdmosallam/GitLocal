@@ -79,3 +79,4 @@ Data persists in `./data/` (SQLite DB + garth OAuth tokens).
 | `PORT` | `8765` | Bind port |
 | `DATA_DIR` | `./data` | SQLite DB + garth tokens directory |
 | `TZ` | `Asia/Qatar` | Athlete timezone |
+| `SYNC_BACKFILL_DAYS` | `365` | How far the first Garmin sync reaches back |
