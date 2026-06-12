@@ -129,6 +129,51 @@ def get_activity(activity_id: int):
         }
 
 
+@router.post("/activities/reclassify")
+def reclassify_all():
+    """Re-run classification + heat rules on every non-overridden activity.
+
+    Used after classification-rule changes; overridden activities are
+    untouched per spec.
+    """
+    changed = []
+    with get_db() as conn:
+        rows = conn.execute(
+            "SELECT * FROM activities WHERE type_overridden=0"
+        ).fetchall()
+        for row in rows:
+            act = dict(row)
+            laps = [dict(l) for l in conn.execute(
+                "SELECT * FROM laps WHERE activity_id=? ORDER BY lap_index",
+                (act["id"],),
+            ).fetchall()]
+            new_type, is_quality = classify(act, laps)
+            act["activity_type"] = new_type
+            act["is_quality"] = is_quality
+            heat_viol = check_heat(act)
+            if (new_type != row["activity_type"]
+                    or is_quality != row["is_quality"]
+                    or heat_viol != row["heat_violation"]):
+                conn.execute(
+                    "UPDATE activities SET activity_type=?, is_quality=?, heat_violation=? WHERE id=?",
+                    (new_type, is_quality, heat_viol, act["id"]),
+                )
+                if new_type != row["activity_type"]:
+                    changed.append({
+                        "id": act["id"],
+                        "date": act["start_date_local"],
+                        "from": row["activity_type"],
+                        "to": new_type,
+                    })
+        counts = {
+            r["activity_type"]: r["n"]
+            for r in conn.execute(
+                "SELECT activity_type, COUNT(*) AS n FROM activities GROUP BY activity_type"
+            ).fetchall()
+        }
+    return {"reclassified": len(changed), "changes": changed, "type_counts": counts}
+
+
 @router.put("/activities/{activity_id}/override")
 def override_activity_type(activity_id: int, body: dict):
     new_type = body.get("activity_type")

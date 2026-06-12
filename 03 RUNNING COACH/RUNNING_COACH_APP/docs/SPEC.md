@@ -501,8 +501,11 @@ Helpers:
 Steps:
 1. **race** if title matches the race keyword regex (case-insensitive) `\b(race|marathon|half[\s-]?marathon|10k|5k|parkrun|ooredoo|championship|grand\s?prix|時|competition)\b` **OR** `near_max_sustained` is true AND `distance_km ≥ 5`.
 2. **interval** if structured AND there exists ≥1 lap with `step_type='Run'` AND ≥1 lap with `step_type='Rest'`. (Unstructured fallback: ≥3 laps alternating high/low where ≥3 laps have `avg_hr ≥ 166` separated by laps with `avg_hr < 150`.)
-3. **tempo** if there is a **sustained 15–30 min segment in HR 166–178** (computed in 5.1).
-4. **long** if `distance_km ≥ 20.0`.
+3. **long** if `distance_km ≥ 20.0`. (Distance wins over an embedded tempo
+   segment: HR drift in heat makes 15–30 min in the tempo band common during
+   genuinely easy-paced long runs. Revised 2026-06-12 from the original
+   tempo-before-long ordering after real data over-classified tempo.)
+4. **tempo** if there is a **sustained 15–30 min segment in HR 166–178** (computed in 5.1).
 5. **easy** otherwise.
 
 After type set: `is_quality = 1` iff type ∈ {interval, tempo, race}; else 0.

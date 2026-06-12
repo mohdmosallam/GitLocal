@@ -127,13 +127,15 @@ def classify(activity: dict, laps: list[dict]) -> tuple[str, int]:
         if _unstructured_interval(laps):
             return "interval", 1
 
-    # Step 3: tempo
-    if _sustained_tempo_segment(activity, laps):
-        return "tempo", 1
-
-    # Step 4: long
+    # Step 3: long — distance wins over an embedded tempo segment: a 20 km+
+    # run with 15–30 min in the tempo HR band is still a long run (HR drift
+    # in heat makes such segments common in genuinely easy-paced long runs).
     if dist >= 20.0:
         return "long", 0
+
+    # Step 4: tempo
+    if _sustained_tempo_segment(activity, laps):
+        return "tempo", 1
 
     # Step 5: easy
     return "easy", 0
