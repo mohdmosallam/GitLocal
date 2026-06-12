@@ -30,6 +30,13 @@ bash run.sh
 
 App starts at http://localhost:8765.
 
+### Windows (no WSL needed)
+
+Double-click `run.bat` (or run it from a terminal). It creates the
+virtual environment, installs dependencies, creates `.env` on first run,
+starts the server, and opens http://localhost:8765 in your browser.
+Keep the window open while using the app. `run.sh` is for Linux/Mac only.
+
 ### First-time Garmin MFA (required once per device)
 
 ```bash
