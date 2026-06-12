@@ -2,13 +2,16 @@
 setlocal
 cd /d "%~dp0"
 
-rem ---- find Python ----
-set "PY=py"
-where py >nul 2>nul || set "PY=python"
-where %PY% >nul 2>nul
-if errorlevel 1 (
-    echo [ERROR] Python not found. Install Python 3.11+ from python.org
-    echo         and tick "Add python.exe to PATH" during installation.
+rem ---- find Python (the Microsoft Store stub fails --version, so test by running it) ----
+set "PY="
+py --version >nul 2>nul && set "PY=py"
+if not defined PY python --version >nul 2>nul && set "PY=python"
+if not defined PY (
+    echo [ERROR] Python is not installed on this PC.
+    echo         Install Python 3.11+ from python.org and tick
+    echo         "Add python.exe to PATH" during installation,
+    echo         or install Python from the Microsoft Store.
+    echo         Then double-click run.bat again.
     pause
     exit /b 1
 )
