@@ -40,7 +40,7 @@ _GLIDE_PATH = [
 
 
 def run(conn: sqlite3.Connection) -> None:
-    """Seed all reference data. Safe to call multiple times."""
+    """Seed all reference data. Safe to call multiple times (idempotent)."""
 
     # ── settings (single row, id=1) ────────────────────────────────────────────
     conn.execute(
@@ -59,17 +59,19 @@ def run(conn: sqlite3.Connection) -> None:
         "INSERT OR IGNORE INTO sync_state (id, state) VALUES (1, 'NO_CREDS')"
     )
 
-    # ── plan_phases ────────────────────────────────────────────────────────────
-    for phase in _PLAN_PHASES:
-        conn.execute(
-            """
-            INSERT OR IGNORE INTO plan_phases
-                (name, start_date, end_date, weekly_min_km, weekly_max_km,
-                 long_run_max_km, notes, sort_order)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-            """,
-            phase,
-        )
+    # ── plan_phases (seed only if table is empty) ──────────────────────────────
+    existing_count = conn.execute("SELECT COUNT(*) FROM plan_phases").fetchone()[0]
+    if existing_count == 0:
+        for phase in _PLAN_PHASES:
+            conn.execute(
+                """
+                INSERT INTO plan_phases
+                    (name, start_date, end_date, weekly_min_km, weekly_max_km,
+                     long_run_max_km, notes, sort_order)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                phase,
+            )
 
     # ── weight_targets ─────────────────────────────────────────────────────────
     for target_date, target_kg in _WEIGHT_TARGETS:

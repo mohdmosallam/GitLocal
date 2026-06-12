@@ -21,7 +21,13 @@ PORT: int = int(os.environ.get("PORT", "8080"))
 
 # ── paths ──────────────────────────────────────────────────────────────────────
 _APP_ROOT = Path(__file__).parent.parent  # RUNNING_COACH_APP/
-DATA_DIR: Path = Path(os.environ.get("DATA_DIR", str(_APP_ROOT / "data"))).resolve()
+
+
+def _resolve_data_dir() -> Path:
+    return Path(os.environ.get("DATA_DIR", str(_APP_ROOT / "data"))).resolve()
+
+
+DATA_DIR: Path = _resolve_data_dir()
 DB_PATH: Path = DATA_DIR / "running_coach.db"
 GARTH_DIR: Path = DATA_DIR / "garth"
 
