@@ -27,12 +27,19 @@ if not exist .venv (
 call .venv\Scripts\activate.bat
 
 echo Installing/updating dependencies...
-pip install -q -r requirements.txt
+python -m pip install -q --upgrade pip >nul 2>nul
+pip install -q --no-cache-dir -r requirements.txt
 if errorlevel 1 (
-    echo [ERROR] Dependency installation failed. Check your internet connection
-    echo         and the messages above.
-    pause
-    exit /b 1
+    echo Retrying with a purged download cache...
+    pip cache purge >nul 2>nul
+    pip install --no-cache-dir -r requirements.txt
+    if errorlevel 1 (
+        echo [ERROR] Dependency installation failed. Check your internet connection
+        echo         and the messages above. If a hash-mismatch error repeats, an
+        echo         antivirus or proxy may be intercepting downloads.
+        pause
+        exit /b 1
+    )
 )
 
 rem ---- first-run config ----
