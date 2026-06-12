@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Running Coach</title>
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<div id="app-root">
+
+  <!-- Header -->
+  <header class="app-header">
+    <h1>🏃 AI Running Coach</h1>
+  </header>
+
+  <!-- Tab bar -->
+  <nav class="tab-bar" role="tablist">
+    <button class="tab-btn" id="tab-dashboard" role="tab">Dashboard</button>
+    <button class="tab-btn" id="tab-sessions"  role="tab">Sessions</button>
+    <button class="tab-btn" id="tab-plan"      role="tab">Plan</button>
+    <button class="tab-btn" id="tab-weight"    role="tab">Weight</button>
+    <button class="tab-btn" id="tab-sync"      role="tab">Sync</button>
+  </nav>
+
+  <!-- ===== DASHBOARD PANEL ===== -->
+  <section class="tab-panel hidden" id="panel-dashboard" role="tabpanel">
+
+    <!-- Projection chart (full width) -->
+    <div class="dashboard-grid">
+      <div class="chart-card chart-full">
+        <h3>Marathon Projection</h3>
+        <div class="controls-row">
+          <label for="race-toggle">Race:
+            <select id="race-toggle">
+              <option value="marathon">Marathon</option>
+              <option value="half">Half Marathon</option>
+            </select>
+          </label>
+          <span class="muted" style="font-size:0.78rem;">Click a pink glide anchor to edit it.</span>
+        </div>
+        <div class="chart-container">
+          <canvas id="chart-projection"></canvas>
+        </div>
+      </div>
+
+      <!-- Weekly volume -->
+      <div class="chart-card">
+        <h3>Weekly Volume</h3>
+        <div class="chart-container">
+          <canvas id="chart-weekly"></canvas>
+        </div>
+      </div>
+
+      <!-- Efficiency -->
+      <div class="chart-card">
+        <h3>Aerobic Efficiency (pace at HR 150–160)</h3>
+        <div class="chart-container">
+          <canvas id="chart-efficiency"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ===== SESSIONS PANEL ===== -->
+  <section class="tab-panel hidden" id="panel-sessions" role="tabpanel">
+
+    <div class="controls-row">
+      <label for="sessions-type-filter">Filter by type:
+        <select id="sessions-type-filter">
+          <option value="">All</option>
+          <option value="easy">Easy</option>
+          <option value="long">Long</option>
+          <option value="tempo">Tempo</option>
+          <option value="interval">Interval</option>
+          <option value="race">Race</option>
+        </select>
+      </label>
+      <span id="sessions-count" class="muted"></span>
+    </div>
+
+    <div class="table-wrap">
+      <table id="sessions-table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Distance</th>
+            <th>Pace</th>
+            <th>Avg HR</th>
+            <th>Temp</th>
+            <th>Heat</th>
+            <th>Quality</th>
+          </tr>
+        </thead>
+        <tbody id="sessions-tbody">
+          <tr><td colspan="9" class="muted center">Loading…</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:14px; text-align:center;">
+      <button class="btn" id="sessions-load-more">Load more</button>
+    </div>
+
+  </section>
+
+  <!-- ===== PLAN PANEL ===== -->
+  <section class="tab-panel hidden" id="panel-plan" role="tabpanel">
+
+    <div id="plan-container">
+      <p class="muted">Loading…</p>
+    </div>
+
+    <div id="plan-add-area" style="margin-top:16px;"></div>
+
+  </section>
+
+  <!-- ===== WEIGHT PANEL ===== -->
+  <section class="tab-panel hidden" id="panel-weight" role="tabpanel">
+
+    <!-- Entry form -->
+    <form id="weight-form" class="weight-form-card" novalidate>
+      <label>Date
+        <input type="date" name="log_date" required>
+      </label>
+      <label>Weight (kg)
+        <input type="number" name="weight_kg" step="0.1" min="30" max="200" placeholder="85.0" required>
+      </label>
+      <label>Note (optional)
+        <input type="text" name="note" placeholder="e.g. post-race">
+      </label>
+      <button type="submit" class="btn btn-primary">Log weight</button>
+    </form>
+
+    <!-- Chart -->
+    <div class="chart-card" style="margin-bottom:20px;">
+      <h3>Weight over time</h3>
+      <div class="chart-container">
+        <canvas id="chart-weight"></canvas>
+      </div>
+    </div>
+
+    <!-- Entries list -->
+    <div id="weight-entries">
+      <p class="muted">Loading…</p>
+    </div>
+
+  </section>
+
+  <!-- ===== SYNC PANEL ===== -->
+  <section class="tab-panel hidden" id="panel-sync" role="tabpanel">
+
+    <!-- Status banner -->
+    <div id="sync-banner" class="sync-banner banner-warn">Loading sync status…</div>
+
+    <!-- Controls -->
+    <div class="sync-controls">
+      <button class="btn btn-primary" id="sync-now-btn">Sync now</button>
+      <span class="muted" style="font-size:0.82rem;">Activities in last run: <strong id="sync-activities-count">--</strong></span>
+    </div>
+
+    <!-- Recent sync log -->
+    <div class="sync-log-section">
+      <h3>Recent sync log</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Time (UTC)</th>
+              <th>Trigger</th>
+              <th>State</th>
+              <th>New activities</th>
+              <th>Message</th>
+            </tr>
+          </thead>
+          <tbody id="sync-log-tbody">
+            <tr><td colspan="5" class="muted center">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- File upload -->
+    <div class="upload-section">
+      <h3>Upload Garmin export (CSV or XLSX)</h3>
+      <form id="upload-form" novalidate>
+        <div class="upload-form-row">
+          <label>File
+            <input type="file" name="file" accept=".csv,.xlsx">
+          </label>
+          <label>Activity date (if not in file)
+            <input type="date" name="activity_date">
+          </label>
+          <button type="submit" class="btn">Upload</button>
+        </div>
+      </form>
+      <div id="upload-result"></div>
+    </div>
+
+  </section>
+
+</div><!-- /app-root -->
+
+<!-- Toast container -->
+<div id="toast-container" aria-live="polite"></div>
+
+<!-- Chart.js (local, offline) -->
+<script src="vendor/chart.umd.js"></script>
+<!-- Chart.js date adapter: using built-in time scale without adapter by using category scale fallback
+     or Chart.js 4 built-in. For full date parsing in the time scale we use chartjs-adapter-date-fns;
+     however since we are fully offline, we include a minimal inline adapter below. -->
+<script>
+// Minimal time adapter for Chart.js 4 date scale using native Date
+// Allows x-axis type:'time' with ISO date strings to work offline without external adapter.
+(function() {
+  if (typeof Chart === 'undefined') return;
+  // Chart.js 4 expects _adapters.date. Provide minimal impl via built-in.
+  // If Chart.js already has an adapter registered, skip.
+  if (Chart._adapters && Chart._adapters._date && Chart._adapters._date.prototype.format) return;
+
+  const FORMATS = {
+    datetime: 'yyyy-MM-dd HH:mm:ss',
+    millisecond: 'HH:mm:ss.SSS',
+    second: 'HH:mm:ss',
+    minute: 'HH:mm',
+    hour: 'HH',
+    day: 'MMM d',
+    week: 'PP',
+    month: 'MMM yyyy',
+    quarter: 'qqq - yyyy',
+    year: 'yyyy'
+  };
+
+  function pad(n, len) { return String(n).padStart(len || 2, '0'); }
+
+  function fmtDate(d, fmt) {
+    if (!d || isNaN(d.getTime())) return '';
+    const y = d.getFullYear(), mo = d.getMonth(), da = d.getDate();
+    const h = d.getHours(), mi = d.getMinutes(), s = d.getSeconds(), ms = d.getMilliseconds();
+    const monthNames = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    return fmt
+      .replace('yyyy', y)
+      .replace('MMM', monthNames[mo])
+      .replace('MM', pad(mo+1))
+      .replace('dd', pad(da))
+      .replace('d', da)
+      .replace('HH', pad(h))
+      .replace('mm', pad(mi))
+      .replace('ss', pad(s))
+      .replace('SSS', pad(ms,3));
+  }
+
+  Chart.register({
+    id: 'minimalDateAdapter',
+    beforeInit() {}
+  });
+
+  if (Chart._adapters && Chart._adapters._date) {
+    const proto = Chart._adapters._date.prototype;
+    proto.formats = () => FORMATS;
+    proto.parse = function(v) {
+      if (v == null) return null;
+      if (v instanceof Date) return v.getTime();
+      const d = new Date(v);
+      return isNaN(d.getTime()) ? null : d.getTime();
+    };
+    proto.format = function(ts, fmt) {
+      return fmtDate(new Date(ts), FORMATS[fmt] || fmt || 'yyyy-MM-dd');
+    };
+    proto.add = function(ts, amount, unit) {
+      const d = new Date(ts);
+      switch (unit) {
+        case 'millisecond': d.setMilliseconds(d.getMilliseconds() + amount); break;
+        case 'second':      d.setSeconds(d.getSeconds() + amount); break;
+        case 'minute':      d.setMinutes(d.getMinutes() + amount); break;
+        case 'hour':        d.setHours(d.getHours() + amount); break;
+        case 'day':         d.setDate(d.getDate() + amount); break;
+        case 'week':        d.setDate(d.getDate() + amount * 7); break;
+        case 'month':       d.setMonth(d.getMonth() + amount); break;
+        case 'quarter':     d.setMonth(d.getMonth() + amount * 3); break;
+        case 'year':        d.setFullYear(d.getFullYear() + amount); break;
+      }
+      return d.getTime();
+    };
+    proto.diff = function(a, b, unit) {
+      const ms = a - b;
+      switch (unit) {
+        case 'millisecond': return ms;
+        case 'second':  return ms / 1e3;
+        case 'minute':  return ms / 6e4;
+        case 'hour':    return ms / 3.6e6;
+        case 'day':     return ms / 8.64e7;
+        case 'week':    return ms / (8.64e7 * 7);
+        case 'month':   return ms / (8.64e7 * 30.44);
+        case 'quarter': return ms / (8.64e7 * 91.31);
+        case 'year':    return ms / (8.64e7 * 365.25);
+      }
+      return ms;
+    };
+    proto.startOf = function(ts, unit, weekday) {
+      const d = new Date(ts);
+      switch (unit) {
+        case 'second':  d.setMilliseconds(0); break;
+        case 'minute':  d.setSeconds(0,0); break;
+        case 'hour':    d.setMinutes(0,0,0); break;
+        case 'day':     d.setHours(0,0,0,0); break;
+        case 'week':    d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); d.setHours(0,0,0,0); break;
+        case 'isoWeek': d.setDate(d.getDate() - ((d.getDay() + 6) % 7)); d.setHours(0,0,0,0); break;
+        case 'month':   d.setDate(1); d.setHours(0,0,0,0); break;
+        case 'quarter': d.setMonth(Math.floor(d.getMonth()/3)*3,1); d.setHours(0,0,0,0); break;
+        case 'year':    d.setMonth(0,1); d.setHours(0,0,0,0); break;
+      }
+      return d.getTime();
+    };
+    proto.endOf = function(ts, unit) {
+      const d = new Date(ts);
+      switch (unit) {
+        case 'second':  d.setMilliseconds(999); break;
+        case 'minute':  d.setSeconds(59,999); break;
+        case 'hour':    d.setMinutes(59,59,999); break;
+        case 'day':     d.setHours(23,59,59,999); break;
+        case 'week':    d.setDate(d.getDate() + (7 - ((d.getDay()+6)%7)) % 7 || 6); d.setHours(23,59,59,999); break;
+        case 'month':   d.setMonth(d.getMonth()+1,0); d.setHours(23,59,59,999); break;
+        case 'quarter': d.setMonth(Math.floor(d.getMonth()/3)*3+3,0); d.setHours(23,59,59,999); break;
+        case 'year':    d.setMonth(11,31); d.setHours(23,59,59,999); break;
+      }
+      return d.getTime();
+    };
+  }
+})();
+</script>
+<script src="js/api.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
