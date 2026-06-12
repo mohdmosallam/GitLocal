@@ -143,3 +143,47 @@ class TestOverride:
         laps = []
         atype, _ = classify(act, laps)
         assert atype == "race"
+
+
+class TestPaceAlternatingInterval:
+    """Synced Garmin intervals: no step types, HR recovery stays high in heat."""
+
+    @staticmethod
+    def _lap(i, pace, dur=300, hr=170):
+        return {"lap_index": i, "pace_sec_per_km": pace, "duration_sec": dur,
+                "avg_hr": hr, "distance_km": dur / pace}
+
+    def _interval_laps(self):
+        # warmup, then 4 x (work 4:30/km, recovery 6:50/km), HR never below 158
+        laps = [self._lap(1, 390, 600, 145)]
+        idx = 2
+        for _ in range(4):
+            laps.append(self._lap(idx, 270, 240, 175)); idx += 1
+            laps.append(self._lap(idx, 410, 120, 160)); idx += 1
+        return laps
+
+    def test_sunday_intervals_detected(self):
+        from app.services.classify import classify
+        laps = self._interval_laps()
+        act = {"distance_km": 9.5, "duration_sec": sum(l["duration_sec"] for l in laps),
+               "avg_hr": 165, "title": "Doha Sunday Workout", "type_overridden": 0}
+        assert classify(act, laps) == ("interval", 1)
+
+    def test_steady_run_not_interval(self):
+        from app.services.classify import classify
+        laps = [self._lap(i, 330 + (i % 2) * 10, 300, 155) for i in range(1, 11)]
+        act = {"distance_km": 9.0, "duration_sec": 3000, "avg_hr": 155,
+               "title": "Easy", "type_overridden": 0}
+        atype, _ = classify(act, laps)
+        assert atype != "interval"
+
+    def test_long_run_with_surges_stays_long(self):
+        from app.services.classify import classify
+        laps = [self._lap(1, 390, 1800, 150)]
+        idx = 2
+        for _ in range(3):
+            laps.append(self._lap(idx, 300, 240, 168)); idx += 1
+            laps.append(self._lap(idx, 400, 600, 152)); idx += 1
+        act = {"distance_km": 24.0, "duration_sec": sum(l["duration_sec"] for l in laps),
+               "avg_hr": 156, "title": "Friday Long", "type_overridden": 0}
+        assert classify(act, laps) == ("long", 0)

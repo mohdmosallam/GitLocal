@@ -71,6 +71,26 @@ def _unstructured_interval(laps: list[dict]) -> bool:
     return high_count >= 3
 
 
+def _pace_alternating_interval(laps: list[dict]) -> bool:
+    """Pace-based fallback for synced Garmin data: splits carry no step types,
+    and HR-based recovery detection fails in heat (HR rarely drops below 150
+    during short recoveries). Detects ≥3 work laps each adjacent to a recovery
+    lap at least 60 s/km slower."""
+    paced = [
+        l for l in laps
+        if (l.get("pace_sec_per_km") or 0) > 0 and (l.get("duration_sec") or 0) >= 30
+    ]
+    if len(paced) < 5:  # at least 3 work + 2 recovery laps
+        return False
+    paces = [l["pace_sec_per_km"] for l in paced]
+    work = 0
+    for i, p in enumerate(paces):
+        neighbors = [paces[j] for j in (i - 1, i + 1) if 0 <= j < len(paces)]
+        if neighbors and any(n - p >= 60 for n in neighbors):
+            work += 1
+    return work >= 3
+
+
 def _sustained_tempo_segment(activity: dict, laps: list[dict]) -> bool:
     """
     True if there is a contiguous block of laps where avg_hr ∈ [166,178]
@@ -125,6 +145,10 @@ def classify(activity: dict, laps: list[dict]) -> tuple[str, int]:
         if _has_structured_interval(laps):
             return "interval", 1
         if _unstructured_interval(laps):
+            return "interval", 1
+        # Pace alternation only below long-run distance, so a 20 km+ run
+        # with a few surges stays a long run.
+        if dist < 20.0 and _pace_alternating_interval(laps):
             return "interval", 1
 
     # Step 3: long — distance wins over an embedded tempo segment: a 20 km+
