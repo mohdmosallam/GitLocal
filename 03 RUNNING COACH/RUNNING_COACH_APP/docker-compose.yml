@@ -1,0 +1,11 @@
+version: "3.9"
+
+services:
+  running-coach:
+    build: .
+    ports:
+      - "${PORT:-8765}:8765"
+    volumes:
+      - ./data:/app/data
+    env_file: .env
+    restart: unless-stopped
