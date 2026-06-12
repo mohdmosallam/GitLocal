@@ -17,7 +17,7 @@ GARMIN_PASSWORD: str = os.environ.get("GARMIN_PASSWORD", "").strip()
 
 # ── server ─────────────────────────────────────────────────────────────────────
 HOST: str = os.environ.get("HOST", "0.0.0.0")
-PORT: int = int(os.environ.get("PORT", "8080"))
+PORT: int = int(os.environ.get("PORT", "8765"))
 
 # ── paths ──────────────────────────────────────────────────────────────────────
 _APP_ROOT = Path(__file__).parent.parent  # RUNNING_COACH_APP/

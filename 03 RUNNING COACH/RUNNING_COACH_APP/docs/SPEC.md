@@ -729,7 +729,7 @@ Chart.js global defaults: `Chart.defaults.color = '#e6edf3'; Chart.defaults.bord
 |---|---|---|
 | `GARMIN_EMAIL` | (empty) | empty → state NO_CREDS |
 | `GARMIN_PASSWORD` | (empty) | empty → NO_CREDS |
-| `PORT` | `8080` | uvicorn bind port |
+| `PORT` | `8765` | uvicorn bind port |
 | `HOST` | `0.0.0.0` | VPS-ready bind |
 | `DATA_DIR` | `./data` | SQLite + garth tokens; docker volume mount |
 | `TZ` | `Asia/Qatar` | scheduler + local-date math |
@@ -739,7 +739,7 @@ Derived: `DB_PATH = {DATA_DIR}/running_coach.db`, `GARTH_DIR = {DATA_DIR}/garth`
 `.env.example` ships with PORT/HOST/DATA_DIR/TZ filled and Garmin creds blank.
 
 `run.sh`: create venv, `pip install -r requirements.txt`, ensure `DATA_DIR`, run `uvicorn app.main:app --host $HOST --port $PORT`.
-`docker-compose.yml`: one service, `build: .`, `ports: "${PORT}:8080"`, `volumes: ./data:/app/data`, `env_file: .env`, `restart: unless-stopped`.
+`docker-compose.yml`: one service, `build: .`, `ports: "${PORT}:8765"`, `volumes: ./data:/app/data`, `env_file: .env`, `restart: unless-stopped`.
 
 ---
 

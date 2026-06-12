@@ -29,7 +29,7 @@ DATA_DIR="${DATA_DIR:-./data}"
 mkdir -p "$DATA_DIR"
 
 HOST="${HOST:-0.0.0.0}"
-PORT="${PORT:-8080}"
+PORT="${PORT:-8765}"
 
 echo "[run.sh] Starting AI Running Coach on ${HOST}:${PORT} (DATA_DIR=${DATA_DIR})"
 exec uvicorn app.main:app --host "$HOST" --port "$PORT"

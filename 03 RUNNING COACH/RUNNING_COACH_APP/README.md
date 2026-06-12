@@ -28,7 +28,7 @@ cp .env.example .env
 bash run.sh
 ```
 
-App starts at http://localhost:8080.
+App starts at http://localhost:8765.
 
 ### First-time Garmin MFA (required once per device)
 
@@ -56,7 +56,7 @@ Data persists in `./data/` (SQLite DB + garth OAuth tokens).
 
 ## VPS deployment
 
-- Expose port 8080 (or set `PORT=` in `.env`) behind a reverse proxy (nginx/Caddy).
+- Expose port 8765 (or set `PORT=` in `.env`) behind a reverse proxy (nginx/Caddy).
 - Bind `HOST=0.0.0.0` (default).
 - Mount `./data` as a named volume for persistence across image rebuilds.
 - Run `python -m app.cli.garmin_login` once on the VPS after first deploy (or copy your
@@ -69,6 +69,6 @@ Data persists in `./data/` (SQLite DB + garth OAuth tokens).
 | `GARMIN_EMAIL` | (empty) | Garmin Connect email |
 | `GARMIN_PASSWORD` | (empty) | Garmin Connect password |
 | `HOST` | `0.0.0.0` | Bind address |
-| `PORT` | `8080` | Bind port |
+| `PORT` | `8765` | Bind port |
 | `DATA_DIR` | `./data` | SQLite DB + garth tokens directory |
 | `TZ` | `Asia/Qatar` | Athlete timezone |
