@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marathon Training Plan Builder</title>
+<!-- SheetJS is loaded lazily (only when an .xlsx/.xls file is dropped). CSV works fully offline. -->
+<style>
+  :root{
+    --bg:#0f1720; --panel:#182430; --panel2:#1f2f3d; --line:#2b3d4d;
+    --txt:#e6edf3; --muted:#9fb2c2; --accent:#f2683c; --accent2:#39b8a0;
+    --good:#3ecf8e; --warn:#f2c14e; --bad:#f2683c; --chip:#243746;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--txt);line-height:1.5;font-size:15px}
+  header{padding:20px 24px;background:linear-gradient(120deg,#182430,#12202b);
+    border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  header h1{margin:0;font-size:20px;font-weight:650}
+  header .tag{font-size:12px;color:var(--muted);background:var(--chip);padding:3px 9px;border-radius:20px}
+  .wrap{max-width:1100px;margin:0 auto;padding:20px}
+  .steps{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .step-pill{font-size:12.5px;padding:6px 12px;border-radius:20px;background:var(--chip);
+    color:var(--muted);border:1px solid transparent;display:flex;align-items:center;gap:6px}
+  .step-pill.active{border-color:var(--accent);color:var(--txt)}
+  .step-pill.done{color:var(--good)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:18px}
+  .card.locked{opacity:.5;pointer-events:none;filter:grayscale(.4)}
+  .card h2{margin:0 0 4px;font-size:17px;display:flex;align-items:center;gap:8px}
+  .card .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+    border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:700}
+  .drop{border:2px dashed var(--line);border-radius:10px;padding:28px;text-align:center;
+    color:var(--muted);cursor:pointer;transition:.15s;background:var(--panel2)}
+  .drop.hover{border-color:var(--accent);color:var(--txt);background:#22323f}
+  .drop strong{color:var(--accent)}
+  .grid{display:grid;gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  @media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px}
+  input,select{width:100%;padding:9px 11px;background:var(--panel2);border:1px solid var(--line);
+    border-radius:8px;color:var(--txt);font-size:14px;font-family:inherit}
+  input[type=checkbox]{width:auto}
+  button{background:var(--accent);color:#fff;border:none;padding:10px 18px;border-radius:8px;
+    font-size:14px;font-weight:600;cursor:pointer;font-family:inherit}
+  button.ghost{background:var(--chip);color:var(--txt)}
+  button.small{padding:6px 12px;font-size:13px}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .stat{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .stat .k{font-size:12px;color:var(--muted)}
+  .stat .v{font-size:22px;font-weight:700;margin-top:2px}
+  .stat .v small{font-size:13px;font-weight:500;color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 9px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+  .badge{font-size:11px;padding:2px 8px;border-radius:20px;font-weight:600;white-space:nowrap}
+  .b-easy{background:#22323f;color:#9fd0e8}
+  .b-long{background:#2a2140;color:#c3a6f0}
+  .b-tempo{background:#3a2a1a;color:#f2c14e}
+  .b-interval{background:#3a1f22;color:#f2887c}
+  .b-mp{background:#1e3630;color:#5fd3b0}
+  .b-rest{background:#26313a;color:#9fb2c2}
+  .b-xt{background:#1c3341;color:#7fc4d8}
+  .b-race{background:var(--accent);color:#fff}
+  .status{font-size:11px;padding:2px 7px;border-radius:20px;font-weight:600}
+  .s-done{background:#173a2b;color:var(--good)}
+  .s-missed{background:#3a1c1c;color:var(--bad)}
+  .s-extra{background:#2b2f17;color:var(--warn)}
+  .s-planned{background:#26313a;color:var(--muted)}
+  .weekblock{border:1px solid var(--line);border-radius:10px;margin-bottom:12px;overflow:hidden}
+  .weekhead{background:var(--panel2);padding:10px 14px;display:flex;justify-content:space-between;
+    align-items:center;flex-wrap:wrap;gap:8px;cursor:pointer}
+  .weekhead .phase{font-size:11px;padding:2px 9px;border-radius:20px;background:var(--chip);color:var(--muted)}
+  .weekhead.cutback .phase{color:var(--warn)}
+  .adh{font-size:12px;color:var(--muted)}
+  .muted{color:var(--muted)}
+  .notice{background:#22323f;border:1px solid var(--line);border-radius:8px;padding:10px 12px;
+    font-size:13px;color:var(--muted);margin-bottom:12px}
+  .notice.warn{border-color:#5a4620;color:var(--warn);background:#2a2416}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .daychk{display:inline-flex;align-items:center;gap:5px;background:var(--panel2);
+    border:1px solid var(--line);padding:6px 10px;border-radius:8px;font-size:13px;color:var(--txt)}
+  .blackout-item{display:flex;gap:8px;align-items:center;background:var(--panel2);
+    border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px;font-size:13px}
+  .adjusted{color:var(--warn);font-size:11px;font-style:italic}
+  svg text{fill:var(--muted);font-size:11px}
+  .legend{display:flex;gap:14px;font-size:12px;color:var(--muted);flex-wrap:wrap;margin-top:6px}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .dot{width:10px;height:10px;border-radius:2px;display:inline-block}
+  hr{border:none;border-top:1px solid var(--line);margin:14px 0}
+  a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏃 Marathon Training Plan Builder</h1>
+  <span class="tag">Garmin-driven · adaptive · offline-ready</span>
+  <span style="flex:1"></span>
+  <button class="ghost small" id="exportBtn">Export data</button>
+  <button class="ghost small" id="importBtn">Import data</button>
+  <button class="ghost small" id="resetBtn">Reset</button>
+  <input type="file" id="jsonFile" accept="application/json" hidden>
+</header>
+
+<div class="wrap">
+  <div class="steps" id="steps"></div>
+
+  <!-- STEP 1: IMPORT HISTORY -->
+  <div class="card" id="card-import">
+    <h2><span class="num">1</span> Import your Garmin running history</h2>
+    <div class="sub">Required first step. Export your activities from Garmin Connect (Activities → all filters → Export CSV),
+      or an .xlsx/.xls. Your plan is built from this real data.</div>
+    <div class="drop" id="drop">
+      <div style="font-size:32px">📂</div>
+      <div>Drop your <strong>Garmin CSV / XLSX</strong> here, or <strong>click to browse</strong></div>
+      <div style="font-size:12px;margin-top:6px">.csv works fully offline · .xlsx loads a parser from the web on first use</div>
+    </div>
+    <input type="file" id="dataFile" accept=".csv,.xlsx,.xls" hidden>
+    <div id="importMsg"></div>
+    <div id="importSummary"></div>
+  </div>
+
+  <!-- STEP 2: FITNESS -->
+  <div class="card locked" id="card-fitness">
+    <h2><span class="num">2</span> Fitness assessment</h2>
+    <div class="sub">Estimated from your imported runs. This seeds the plan's starting volume and pace.</div>
+    <div id="fitnessBody"></div>
+  </div>
+
+  <!-- STEP 3: GOAL + CONSTRAINTS -->
+  <div class="card locked" id="card-goal">
+    <h2><span class="num">3</span> Goal &amp; constraints</h2>
+    <div class="sub">Set your target, then shape the plan around your real-life schedule.</div>
+
+    <div class="grid g4">
+      <div><label>Marathon date</label><input type="date" id="raceDate"></div>
+      <div><label>Goal finish (hh:mm)</label><input type="text" id="goalTime" placeholder="4:00" value="4:00"></div>
+      <div><label>Runs per week</label>
+        <select id="runsPerWeek"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></div>
+      <div><label>Units</label><select id="units"><option value="km" selected>km</option><option value="mi">miles</option></select></div>
+    </div>
+
+    <hr>
+    <label style="font-size:13px;color:var(--txt);margin-bottom:8px">Available run days &amp; rest</label>
+    <div class="row" id="dayPicker" style="margin-bottom:10px"></div>
+    <div class="grid g3">
+      <div><label>Preferred long-run day</label><select id="longDay"></select></div>
+      <div><label>Minimum rest days / week</label>
+        <select id="minRest"><option>1</option><option selected>2</option><option>3</option></select></div>
+      <div><label>Peak long run cap (km)</label><input type="number" id="longCap" value="32" min="18" max="38"></div>
+    </div>
+
+    <hr>
+    <label style="font-size:13px;color:var(--txt);margin-bottom:8px">Cross-training substitution</label>
+    <div class="sub" style="margin-bottom:8px">Days marked here get a low-impact bike/swim session instead of a run (weekly load preserved).</div>
+    <div class="row" id="xtPicker" style="margin-bottom:6px"></div>
+
+    <hr>
+    <label style="font-size:13px;color:var(--txt);margin-bottom:8px">Blackout dates (travel / vacation — no or limited running)</label>
+    <div id="blackoutList"></div>
+    <div class="row" style="margin-top:6px">
+      <input type="date" id="boStart" style="max-width:170px">
+      <span class="muted">to</span>
+      <input type="date" id="boEnd" style="max-width:170px">
+      <button class="ghost small" id="addBo">Add blackout</button>
+    </div>
+
+    <hr>
+    <button id="genBtn">Generate / update plan</button>
+    <span id="genMsg" class="muted" style="margin-left:10px"></span>
+  </div>
+
+  <!-- STEP 4: PLAN -->
+  <div class="card locked" id="card-plan">
+    <h2><span class="num">4</span> Your training plan</h2>
+    <div class="sub" id="planSub"></div>
+    <div id="planBody"></div>
+  </div>
+
+  <!-- STEP 5: TRACKING / DASHBOARD -->
+  <div class="card locked" id="card-dash">
+    <h2><span class="num">5</span> Tracking &amp; dashboard</h2>
+    <div class="sub">Re-import your Garmin data any time — executed runs are matched to planned workouts and the plan adapts.</div>
+    <div id="dashBody"></div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ============================================================================
+   Marathon Training Plan Builder — single-file, dependency-free (except lazy
+   SheetJS for XLSX). All logic below: parse → assess → build → constrain →
+   track → adapt. State persisted to localStorage.
+   ========================================================================== */
+
+const DAYS = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]; // index 0..6, JS getDay Mon-first
+const LS_KEY = "marathon_trainer_v1";
+const DAY_MS = 86400000;
+
+/* ---------- state ---------- */
+let state = {
+  activities: [],          // normalized imported runs
+  fitness: null,           // assessment
+  config: null,            // goal + constraints
+  plan: null,              // array of weeks
+  lastImport: null
+};
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const pad = n => String(n).padStart(2,"0");
+function fmtDur(sec){ sec=Math.round(sec); const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;
+  return h>0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`; }
+function fmtPace(secPerKm, units){
+  if(!secPerKm||!isFinite(secPerKm)) return "—";
+  let s = units==="mi" ? secPerKm*1.60934 : secPerKm;
+  const m=Math.floor(s/60), r=Math.round(s%60);
+  return `${m}:${pad(r)}/${units}`;
+}
+function toDist(km, units){ return units==="mi" ? km/1.60934 : km; }
+function distLabel(km, units){ return `${toDist(km,units).toFixed(1)} ${units}`; }
+function parseClock(str){ // "H:MM:SS" or "MM:SS" or "M:SS" -> seconds
+  if(str==null) return null;
+  str=String(str).trim(); if(!str) return null;
+  const p=str.split(":").map(Number); if(p.some(isNaN)) return null;
+  if(p.length===3) return p[0]*3600+p[1]*60+p[2];
+  if(p.length===2) return p[0]*60+p[1];
+  if(p.length===1) return p[0];
+  return null;
+}
+function parseGoal(str){ const s=parseClock(str); return s; }
+function dayIdx(date){ const d=date.getDay(); return d===0?6:d-1; } // Mon=0..Sun=6
+function fmtDate(d){ return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function shortDate(d){ return `${DAYS[dayIdx(d)]} ${pad(d.getDate())}/${pad(d.getMonth()+1)}`; }
+function today(){ const d=new Date(); d.setHours(0,0,0,0); return d; }
+function addDays(d,n){ const x=new Date(d); x.setDate(x.getDate()+n); x.setHours(0,0,0,0); return x; }
+
+/* ============================================================================
+   1) PARSING  (CSV built-in, XLSX via lazy SheetJS)
+   ========================================================================== */
+function parseCSVText(text){
+  // RFC-ish CSV: handles quotes, commas, escaped quotes, CRLF
+  const rows=[]; let row=[], field="", i=0, inQ=false;
+  while(i<text.length){
+    const c=text[i];
+    if(inQ){
+      if(c==='"'){ if(text[i+1]==='"'){field+='"';i+=2;continue;} inQ=false;i++;continue; }
+      field+=c;i++;continue;
+    }
+    if(c==='"'){inQ=true;i++;continue;}
+    if(c===','){row.push(field);field="";i++;continue;}
+    if(c==='\n'||c==='\r'){
+      if(c==='\r'&&text[i+1]==='\n')i++;
+      row.push(field);field="";rows.push(row);row=[];i++;continue;
+    }
+    field+=c;i++;
+  }
+  if(field.length||row.length){row.push(field);rows.push(row);}
+  return rows.filter(r=>r.length>1||(r.length===1&&r[0].trim()!==""));
+}
+
+function normalizeRows(rows){
+  if(!rows.length) throw new Error("No rows found in file.");
+  const header = rows[0].map(h=>String(h).trim().toLowerCase());
+  const find = (...names)=>{ for(const n of names){ const i=header.indexOf(n); if(i>=0) return i; }
+    // fuzzy contains
+    for(let i=0;i<header.length;i++){ for(const n of names){ if(header[i].includes(n)) return i; } }
+    return -1; };
+  const ci = {
+    type: find("activity type","activity"),
+    date: find("date"),
+    title: find("title"),
+    dist: find("distance"),
+    time: find("time","moving time","elapsed time"),
+    hr:   find("avg hr","average hr"),
+    pace: find("avg pace","average pace")
+  };
+  if(ci.date<0 || ci.dist<0) throw new Error("Couldn't find Date and Distance columns. Is this a Garmin activities export?");
+  const out=[];
+  for(let r=1;r<rows.length;r++){
+    const row=rows[r]; if(!row||!row.length) continue;
+    const rawType = ci.type>=0 ? String(row[ci.type]||"") : "Running";
+    // keep running-type only
+    if(!/run/i.test(rawType) && ci.type>=0) continue;
+    const rawDate = String(row[ci.date]||"").trim();
+    const dObj = new Date(rawDate.replace(" ","T"));
+    if(isNaN(dObj)) continue;
+    dObj.setHours(0,0,0,0);
+    const distKm = parseFloat(String(row[ci.dist]||"").replace(/[^0-9.]/g,""));
+    if(!isFinite(distKm)||distKm<=0) continue;
+    const durSec = ci.time>=0 ? parseClock(row[ci.time]) : null;
+    let paceSec = ci.pace>=0 ? parseClock(row[ci.pace]) : null;
+    if((!paceSec||!isFinite(paceSec)) && durSec && distKm) paceSec = durSec/distKm;
+    out.push({
+      date: fmtDate(dObj),
+      ts: dObj.getTime(),
+      type: rawType.trim()||"Running",
+      title: ci.title>=0 ? String(row[ci.title]||"").trim() : "",
+      distKm, durSec: durSec||null,
+      paceSec: (paceSec&&isFinite(paceSec))?paceSec:null,
+      hr: ci.hr>=0 ? (parseInt(row[ci.hr])||null) : null
+    });
+  }
+  if(!out.length) throw new Error("No running activities found in the file.");
+  out.sort((a,b)=>a.ts-b.ts);
+  return out;
+}
+
+function handleFile(file){
+  const name=(file.name||"").toLowerCase();
+  const msg=$("#importMsg");
+  msg.innerHTML='<div class="notice">Reading '+file.name+'…</div>';
+  if(name.endsWith(".csv")){
+    const rd=new FileReader();
+    rd.onload=()=>{ try{ ingest(normalizeRows(parseCSVText(rd.result))); }
+      catch(e){ msg.innerHTML='<div class="notice warn">'+e.message+'</div>'; } };
+    rd.onerror=()=>msg.innerHTML='<div class="notice warn">Could not read file.</div>';
+    rd.readAsText(file);
+  } else if(name.endsWith(".xlsx")||name.endsWith(".xls")){
+    loadSheetJS().then(XLSX=>{
+      const rd=new FileReader();
+      rd.onload=()=>{ try{
+        const wb=XLSX.read(new Uint8Array(rd.result),{type:"array"});
+        const ws=wb.Sheets[wb.SheetNames[0]];
+        const rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:""});
+        ingest(normalizeRows(rows));
+      }catch(e){ msg.innerHTML='<div class="notice warn">'+e.message+'</div>'; } };
+      rd.readAsArrayBuffer(file);
+    }).catch(()=>{ msg.innerHTML='<div class="notice warn">Couldn\'t load the XLSX parser (needs internet). Export as CSV for offline use.</div>'; });
+  } else {
+    msg.innerHTML='<div class="notice warn">Unsupported file type. Use .csv, .xlsx or .xls.</div>';
+  }
+}
+
+let _sheetjs=null;
+function loadSheetJS(){
+  if(_sheetjs) return Promise.resolve(_sheetjs);
+  if(window.XLSX){ _sheetjs=window.XLSX; return Promise.resolve(_sheetjs); }
+  return new Promise((res,rej)=>{
+    const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+    s.onload=()=>{ _sheetjs=window.XLSX; res(_sheetjs); };
+    s.onerror=rej;
+    document.head.appendChild(s);
+  });
+}
+
+function ingest(activities){
+  // merge with existing by date+distance signature to avoid duplicates
+  const sig=a=>a.date+"|"+a.distKm.toFixed(2)+"|"+(a.durSec||0);
+  const seen=new Set(state.activities.map(sig));
+  let added=0;
+  for(const a of activities){ if(!seen.has(sig(a))){ state.activities.push(a); seen.add(sig(a)); added++; } }
+  state.activities.sort((x,y)=>x.ts-y.ts);
+  state.lastImport=new Date().toISOString();
+  state.fitness=assessFitness(state.activities);
+  save();
+  $("#importMsg").innerHTML='<div class="notice">Imported '+activities.length+' runs ('+added+' new). Total on record: '+state.activities.length+'.</div>';
+  renderAll();
+  if(state.plan){ matchAndAdapt(); save(); renderAll(); }
+}
+
+/* ============================================================================
+   2) FITNESS ASSESSMENT  (Riegel race prediction)
+   ========================================================================== */
+function riegelPredict(distKm, timeSec, targetKm){
+  return timeSec * Math.pow(targetKm/distKm, 1.06);
+}
+function assessFitness(acts){
+  if(!acts.length) return null;
+  const now = acts[acts.length-1].ts;
+  const recent = acts.filter(a=>a.ts >= now - 42*DAY_MS); // last 6 weeks
+  const pool = recent.length? recent : acts;
+  // weekly volume
+  const spanDays = Math.max(7,(pool[pool.length-1].ts - pool[0].ts)/DAY_MS + 1);
+  const totalKm = pool.reduce((s,a)=>s+a.distKm,0);
+  const weeklyKm = totalKm/(spanDays/7);
+  const longest = pool.reduce((m,a)=>Math.max(m,a.distKm),0);
+  // representative easy pace = median pace of runs with pace
+  const paces = pool.filter(a=>a.paceSec).map(a=>a.paceSec).sort((a,b)=>a-b);
+  const medianPace = paces.length? paces[Math.floor(paces.length/2)] : null;
+  // best recent effort for prediction: pick run maximizing (dist) with decent pace, >=5km
+  let best=null;
+  for(const a of pool){ if(a.distKm>=5 && a.durSec){ if(!best || riegelPredict(a.distKm,a.durSec,42.195) < best.pred) best={...a, pred:riegelPredict(a.distKm,a.durSec,42.195)}; } }
+  const predictedMarathon = best? best.pred : (medianPace? medianPace*42.195*1.06 : null);
+  return {
+    weeklyKm, longest, medianPace, predictedMarathon,
+    basedOn: best? `${best.distKm.toFixed(1)}km in ${fmtDur(best.durSec)}` : "recent average pace",
+    runCount: pool.length, spanWeeks: (spanDays/7)
+  };
+}
+
+/* ============================================================================
+   3) TRAINING PACES from goal
+   ========================================================================== */
+function derivePaces(goalSec){
+  const mp = goalSec/42.195;                 // marathon pace sec/km
+  return {
+    marathon: mp,
+    easy: mp + 65,                            // ~+60-70s/km
+    long: mp + 55,
+    threshold: mp - 18,                       // tempo a bit faster than MP
+    interval: mp - 40,                        // 5k-ish effort
+    recovery: mp + 90
+  };
+}
+
+/* ============================================================================
+   4) BUILD PLAN  (periodization) then APPLY CONSTRAINTS
+   ========================================================================== */
+function buildPlan(cfg, fit){
+  const start = today();
+  const race = new Date(cfg.raceDate+"T00:00:00");
+  race.setHours(0,0,0,0);
+  const totalDays = Math.round((race-start)/DAY_MS);
+  const totalWeeks = Math.max(1, Math.floor(totalDays/7));
+  const goalSec = parseGoal(cfg.goalTime);
+  const paces = derivePaces(goalSec);
+
+  // Long-run progression: from current longest -> cap, with cutbacks + taper
+  const taperWeeks = totalWeeks>=12?3 : totalWeeks>=8?2 : 1;
+  const buildWeeks = Math.max(1, totalWeeks - taperWeeks);
+  const startLong = Math.max(8, Math.min(fit? fit.longest : 10, cfg.longCap-2));
+  const peakLong  = cfg.longCap;
+  const startWeekly = Math.max(15, fit? fit.weeklyKm : 25);
+
+  const weeks=[];
+  // find the Monday on/after start
+  let wkStart = start;
+  for(let w=0; w<totalWeeks; w++){
+    const weeksToRace = totalWeeks - w;
+    const isTaper = weeksToRace <= taperWeeks;
+    const isRaceWeek = weeksToRace===1;
+    const cutback = !isTaper && w>0 && (w%4===3); // every 4th week easier
+    // phase label
+    let phase;
+    const frac = w/Math.max(1,buildWeeks);
+    if(isTaper) phase="Taper";
+    else if(frac<0.33) phase="Base";
+    else if(frac<0.72) phase="Build";
+    else phase="Peak";
+
+    // progression factor 0..1 across build
+    const prog = Math.min(1, w/Math.max(1,buildWeeks-1));
+    let longKm = startLong + (peakLong-startLong)*Math.pow(prog,0.85);
+    if(cutback) longKm *= 0.75;
+    if(isTaper){ const t=(taperWeeks-weeksToRace+1)/taperWeeks; longKm = peakLong*(1-0.55*t); }
+    if(isRaceWeek) longKm = 0;
+    longKm = Math.round(Math.min(longKm, peakLong));
+
+    let weeklyKm = startWeekly + (startWeekly*0.55)*prog;
+    if(cutback) weeklyKm *= 0.78;
+    if(isTaper) weeklyKm *= (weeksToRace===1?0.4: weeksToRace===2?0.65:0.8);
+    weeklyKm = Math.round(weeklyKm);
+
+    weeks.push(buildWeekWorkouts({
+      index:w, startDate:new Date(wkStart), phase, cutback, isTaper, isRaceWeek,
+      longKm, weeklyKm, paces, cfg, race
+    }));
+    wkStart = addDays(wkStart,7);
+  }
+  // ensure final race-day workout lands on race date
+  return applyConstraints({weeks, race, paces, goalSec, totalWeeks}, cfg);
+}
+
+function buildWeekWorkouts(o){
+  const {index,startDate,phase,cutback,isTaper,isRaceWeek,longKm,weeklyKm,paces,cfg}=o;
+  const runs=parseInt(cfg.runsPerWeek);
+  const workouts=[];
+  // Distribute: 1 long, then quality (tempo/interval) depending on phase, rest easy
+  const easyKm = Math.max(4, Math.round((weeklyKm-longKm)/(runs-1)));
+  const types=[];
+  types.push({type:"Long", km:longKm, pace:paces.long});
+  if(runs>=4 && !isRaceWeek){
+    if(phase==="Base") types.push({type:"Tempo", km:Math.max(5,Math.round(weeklyKm*0.18)), pace:paces.threshold});
+    else { types.push({type:"Interval", km:Math.max(5,Math.round(weeklyKm*0.16)), pace:paces.interval}); }
+  }
+  if(runs>=5 && !isRaceWeek && !cutback){
+    types.push({type:"MP", km:Math.max(5,Math.round(weeklyKm*0.16)), pace:paces.marathon});
+  }
+  while(types.length<runs){ types.push({type:"Easy", km:easyKm, pace:paces.easy}); }
+  if(isRaceWeek){
+    // race week: shakeouts + race
+    return { index, startDate:fmtDate(startDate), phase, cutback, isTaper, isRaceWeek,
+      targetKm:42.195, workouts: raceWeekWorkouts(startDate, cfg, paces) };
+  }
+  return { index, startDate:fmtDate(startDate), phase, cutback, isTaper, isRaceWeek,
+    targetKm:weeklyKm, workouts: types.map((t,i)=>({...t, id:index+"-"+i})) };
+}
+
+function raceWeekWorkouts(startDate, cfg, paces){
+  return [
+    {type:"Easy", km:5, pace:paces.easy, id:"race-1"},
+    {type:"Easy", km:4, pace:paces.easy, id:"race-2"},
+    {type:"Rest", km:0, id:"race-3"},
+    {type:"Race", km:42.195, pace:paces.marathon, id:"race-goal", isRace:true}
+  ];
+}
+
+/* Assign each workout to a concrete calendar day honoring available days,
+   rest, preferred long day, cross-training, and blackout windows. */
+function applyConstraints(plan, cfg){
+  const avail = cfg.availDays;                  // array of day indices 0..6 (Mon..Sun)
+  const xt = cfg.xtDays||[];                     // cross-training day indices
+  const longDay = parseInt(cfg.longDay);
+  const blackout = (cfg.blackouts||[]).map(b=>({s:new Date(b.start+"T00:00:00").setHours(0,0,0,0),
+                                                e:new Date(b.end+"T00:00:00").setHours(0,0,0,0)}));
+  const inBlackout = ts => blackout.some(b=>ts>=b.s && ts<=b.e);
+
+  for(const wk of plan.weeks){
+    const monday = new Date(wk.startDate+"T00:00:00"); monday.setHours(0,0,0,0);
+    // order workouts: Long first (goes to longDay), quality spaced, easy fill
+    const ws=[...wk.workouts];
+    // choose days: available days for this week
+    let dayOrder = avail.slice();
+    // put preferred long day first if available
+    if(dayOrder.includes(longDay)) dayOrder = [longDay, ...dayOrder.filter(d=>d!==longDay)];
+    // assign
+    const used=new Set();
+    // 1) long / race to preferred day
+    const longW = ws.find(w=>w.type==="Long"||w.type==="Race");
+    const assign=(w,di)=>{ const d=addDays(monday,di); w.date=fmtDate(d); w.dayIdx=di; used.add(di); };
+    if(longW){
+      let d = dayOrder.includes(longDay)?longDay:dayOrder[dayOrder.length-1];
+      if(wk.isRaceWeek && longW.isRace){ /* race lands on actual race date, handled below */ }
+      assign(longW, d);
+    }
+    // 2) spread the rest across remaining available days, skipping to keep spacing
+    const rest = ws.filter(w=>w!==longW);
+    const remaining = dayOrder.filter(d=>!used.has(d));
+    // interleave to avoid back-to-back hard days
+    let ri=0;
+    for(const w of rest){
+      const di = remaining[ri % remaining.length]; ri++;
+      assign(w, di);
+    }
+    // 3) apply cross-training + blackout transforms
+    for(const w of wk.workouts){
+      const ts = addDays(monday, w.dayIdx||0).getTime();
+      w.adjusted=false;
+      if(inBlackout(ts) && !w.isRace){
+        if(w.type!=="Rest"){ w.origType=w.type; w.type="XT"; w.km=0; w.note="Blackout — cross-train/rest"; w.adjusted=true; }
+      } else if(xt.includes(w.dayIdx) && w.type!=="Long" && w.type!=="Race" && w.type!=="Rest"){
+        w.origType=w.type; w.type="XT"; w.note="Cross-train (bike/swim)"; w.adjusted=true;
+      }
+    }
+    // 4) fill remaining available run-days as Rest markers? We keep only scheduled workouts.
+    wk.workouts.sort((a,b)=>(a.dayIdx||0)-(b.dayIdx||0));
+  }
+  // Force the race onto the real race date
+  const lastWk = plan.weeks[plan.weeks.length-1];
+  const raceW = lastWk.workouts.find(w=>w.isRace);
+  if(raceW){ const r=plan.race; raceW.date=fmtDate(r); raceW.dayIdx=dayIdx(r); }
+  return plan;
+}
+
+/* ============================================================================
+   5) MATCH executed activities to plan + ADAPT
+   ========================================================================== */
+function matchAndAdapt(){
+  if(!state.plan) return;
+  const acts=state.activities;
+  const byDate={}; for(const a of acts){ (byDate[a.date]=byDate[a.date]||[]).push(a); }
+  const t=today();
+  for(const wk of state.plan.weeks){
+    let planned=0, done=0;
+    for(const w of wk.workouts){
+      const wd=new Date(w.date+"T00:00:00"); wd.setHours(0,0,0,0);
+      w.actual=null; w.status="planned";
+      if(w.type==="Rest"||w.type==="XT"){ w.status = wd<t? "done":"planned"; continue; }
+      planned++;
+      const match=(byDate[w.date]||[])[0];
+      if(match){ w.actual=match; w.status="done"; done++; }
+      else if(wd < t){ w.status="missed"; }
+    }
+    wk.planned=planned; wk.completed=done;
+    wk.adherence = planned? done/planned : 1;
+  }
+  // find extra runs not matched to any workout
+  const plannedDates=new Set();
+  state.plan.weeks.forEach(wk=>wk.workouts.forEach(w=>{ if(w.actual) plannedDates.add(w.date); }));
+  // adaptive: look at last 3 completed weeks adherence
+  const pastWeeks=state.plan.weeks.filter(wk=>{
+    const end=addDays(new Date(wk.startDate+"T00:00:00"),6); return end<t;
+  });
+  const recentAdh = pastWeeks.slice(-3);
+  const avgAdh = recentAdh.length? recentAdh.reduce((s,w)=>s+(w.adherence||0),0)/recentAdh.length : 1;
+  // apply gentle scaling to FUTURE weeks' long runs based on adherence
+  const futureWeeks=state.plan.weeks.filter(wk=>{
+    const s=new Date(wk.startDate+"T00:00:00"); return s>=t && !wk.isRaceWeek;
+  });
+  for(const wk of futureWeeks){
+    const longW=wk.workouts.find(w=>w.type==="Long");
+    if(!longW) continue;
+    if(!longW._baseKm) longW._baseKm=longW.km;
+    if(avgAdh < 0.6){ longW.km=Math.round(longW._baseKm*0.85); longW.adaptNote="↓ eased (low recent adherence)"; }
+    else if(avgAdh >= 0.95){ longW.km=Math.round(Math.min(state.config.longCap, longW._baseKm*1.03)); longW.adaptNote=avgAdh>=0.99?"↑ on track":null; }
+    else { longW.km=longW._baseKm; longW.adaptNote=null; }
+  }
+  state.plan._avgAdh=avgAdh;
+  // recompute projected finish from latest data
+  state.fitness=assessFitness(state.activities);
+}
+
+/* ============================================================================
+   PERSISTENCE
+   ========================================================================== */
+function save(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+function load(){ try{ const s=localStorage.getItem(LS_KEY); if(s){ state=JSON.parse(s); } }catch(e){} }
+
+/* ============================================================================
+   RENDERING
+   ========================================================================== */
+function badge(type){
+  const map={Easy:"b-easy",Long:"b-long",Tempo:"b-tempo",Interval:"b-interval",
+    MP:"b-mp",Rest:"b-rest",XT:"b-xt",Race:"b-race",Recovery:"b-easy"};
+  const label={MP:"Marathon-pace",XT:"Cross-train",Race:"🏁 RACE"};
+  return `<span class="badge ${map[type]||'b-easy'}">${label[type]||type}</span>`;
+}
+function statusBadge(s){
+  const m={done:["s-done","✓ done"],missed:["s-missed","✗ missed"],extra:["s-extra","+ extra"],planned:["s-planned","planned"]};
+  const x=m[s]||m.planned; return `<span class="status ${x[0]}">${x[1]}</span>`;
+}
+
+function renderSteps(){
+  const steps=[["Import","card-import"],["Fitness","card-fitness"],["Goal","card-goal"],["Plan","card-plan"],["Track","card-dash"]];
+  const hasData=state.activities.length>0, hasPlan=!!state.plan;
+  const done=[hasData,hasData,hasPlan,hasPlan,hasPlan];
+  $("#steps").innerHTML=steps.map((s,i)=>
+    `<div class="step-pill ${done[i]?'done':''}">${done[i]?'✓':(i+1)} ${s[0]}</div>`).join("");
+}
+
+function lockCards(){
+  const hasData=state.activities.length>0, hasPlan=!!state.plan;
+  $("#card-fitness").classList.toggle("locked",!hasData);
+  $("#card-goal").classList.toggle("locked",!hasData);
+  $("#card-plan").classList.toggle("locked",!hasPlan);
+  $("#card-dash").classList.toggle("locked",!hasPlan);
+}
+
+function renderImportSummary(){
+  const el=$("#importSummary");
+  if(!state.activities.length){ el.innerHTML=""; return; }
+  const a=state.activities;
+  const total=a.reduce((s,x)=>s+x.distKm,0);
+  el.innerHTML=`
+    <div class="grid g4" style="margin-top:14px">
+      <div class="stat"><div class="k">Runs on record</div><div class="v">${a.length}</div></div>
+      <div class="stat"><div class="k">Date range</div><div class="v" style="font-size:15px">${a[0].date}<br>→ ${a[a.length-1].date}</div></div>
+      <div class="stat"><div class="k">Total distance</div><div class="v">${total.toFixed(0)}<small> km</small></div></div>
+      <div class="stat"><div class="k">Last import</div><div class="v" style="font-size:14px">${state.lastImport?new Date(state.lastImport).toLocaleString():'—'}</div></div>
+    </div>
+    <details style="margin-top:12px"><summary class="muted" style="cursor:pointer">Preview last 8 runs</summary>
+    <table style="margin-top:8px"><thead><tr><th>Date</th><th>Title</th><th>Dist</th><th>Time</th><th>Pace</th><th>HR</th></tr></thead><tbody>
+    ${a.slice(-8).reverse().map(x=>`<tr><td>${x.date}</td><td>${x.title||x.type}</td>
+      <td>${x.distKm.toFixed(1)}</td><td>${x.durSec?fmtDur(x.durSec):'—'}</td>
+      <td>${x.paceSec?fmtPace(x.paceSec,'km'):'—'}</td><td>${x.hr||'—'}</td></tr>`).join("")}
+    </tbody></table></details>`;
+}
+
+function renderFitness(){
+  const el=$("#fitnessBody");
+  const f=state.fitness;
+  if(!f){ el.innerHTML='<div class="notice">Import runs to see your assessment.</div>'; return; }
+  const goalSec = state.config? parseGoal(state.config.goalTime) : null;
+  let verdict="", vcls="";
+  if(goalSec && f.predictedMarathon){
+    const diff=(goalSec-f.predictedMarathon)/f.predictedMarathon;
+    if(diff>0.05){ verdict="Conservative — your goal is easier than current fitness predicts. 👍"; vcls=""; }
+    else if(diff>-0.06){ verdict="Realistic — goal is close to current fitness. 🎯"; vcls=""; }
+    else { verdict="Ambitious — goal is faster than current fitness predicts; the plan will build you toward it. 🔥"; vcls="warn"; }
+  }
+  el.innerHTML=`
+    <div class="grid g4">
+      <div class="stat"><div class="k">Weekly volume (recent)</div><div class="v">${f.weeklyKm.toFixed(0)}<small> km/wk</small></div></div>
+      <div class="stat"><div class="k">Longest recent run</div><div class="v">${f.longest.toFixed(1)}<small> km</small></div></div>
+      <div class="stat"><div class="k">Typical pace</div><div class="v" style="font-size:18px">${f.medianPace?fmtPace(f.medianPace,'km'):'—'}</div></div>
+      <div class="stat"><div class="k">Predicted marathon</div><div class="v" style="font-size:18px">${f.predictedMarathon?fmtDur(f.predictedMarathon):'—'}</div></div>
+    </div>
+    <div class="muted" style="font-size:12px;margin-top:8px">Prediction based on ${f.basedOn} (Riegel), from ${f.runCount} runs over ~${f.spanWeeks.toFixed(0)} weeks.</div>
+    ${verdict?`<div class="notice ${vcls}" style="margin-top:12px">${verdict}</div>`:""}`;
+}
+
+function renderGoalControls(){
+  // day pickers
+  const cfg=state.config||{};
+  const avail=cfg.availDays||[0,2,4,5]; // Mon,Wed,Fri,Sat default
+  const xt=cfg.xtDays||[];
+  $("#dayPicker").innerHTML=DAYS.map((d,i)=>
+    `<label class="daychk"><input type="checkbox" class="availchk" data-i="${i}" ${avail.includes(i)?'checked':''}> ${d}</label>`).join("");
+  $("#xtPicker").innerHTML=DAYS.map((d,i)=>
+    `<label class="daychk"><input type="checkbox" class="xtchk" data-i="${i}" ${xt.includes(i)?'checked':''}> ${d}</label>`).join("");
+  const ld=$("#longDay"); ld.innerHTML=DAYS.map((d,i)=>`<option value="${i}">${d}</option>`).join("");
+  ld.value = cfg.longDay!=null?cfg.longDay:5; // Sat
+  if(cfg.raceDate) $("#raceDate").value=cfg.raceDate;
+  if(cfg.goalTime) $("#goalTime").value=cfg.goalTime;
+  if(cfg.runsPerWeek) $("#runsPerWeek").value=cfg.runsPerWeek;
+  if(cfg.units) $("#units").value=cfg.units;
+  if(cfg.minRest) $("#minRest").value=cfg.minRest;
+  if(cfg.longCap) $("#longCap").value=cfg.longCap;
+  renderBlackouts();
+}
+function renderBlackouts(){
+  const cfg=state.config||{}; const list=cfg.blackouts||[];
+  $("#blackoutList").innerHTML = list.length? list.map((b,i)=>
+    `<div class="blackout-item"><span>🚫 ${b.start} → ${b.end}</span>
+     <button class="ghost small" data-rm="${i}">remove</button></div>`).join("")
+    : '<div class="muted" style="font-size:13px">No blackout dates.</div>';
+  $("#blackoutList").querySelectorAll("[data-rm]").forEach(btn=>btn.onclick=()=>{
+    state.config.blackouts.splice(+btn.dataset.rm,1); save(); renderBlackouts();
+  });
+}
+
+function collectConfig(){
+  const avail=[...document.querySelectorAll(".availchk:checked")].map(c=>+c.dataset.i).sort((a,b)=>a-b);
+  const xt=[...document.querySelectorAll(".xtchk:checked")].map(c=>+c.dataset.i);
+  return {
+    raceDate:$("#raceDate").value,
+    goalTime:$("#goalTime").value.trim(),
+    runsPerWeek:$("#runsPerWeek").value,
+    units:$("#units").value,
+    availDays:avail.length?avail:[0,2,4,5],
+    xtDays:xt,
+    longDay:$("#longDay").value,
+    minRest:$("#minRest").value,
+    longCap:parseFloat($("#longCap").value)||32,
+    blackouts:(state.config&&state.config.blackouts)||[]
+  };
+}
+
+function renderPlan(){
+  const el=$("#planBody"); const plan=state.plan;
+  if(!plan){ el.innerHTML=""; return; }
+  const u=state.config.units;
+  const sub=$("#planSub");
+  const race=new Date(plan.race); const daysLeft=Math.round((race-today())/DAY_MS);
+  sub.innerHTML=`${plan.weeks.length} weeks · race ${fmtDate(race)} · <strong>${daysLeft} days to go</strong> ·
+     goal ${state.config.goalTime} (MP ${fmtPace(plan.paces.marathon,u)})`;
+  let html="";
+  const t=today();
+  for(const wk of plan.weeks){
+    const ws=new Date(wk.startDate+"T00:00:00");
+    const isCurrent = t>=ws && t<addDays(ws,7);
+    const adh = wk.adherence!=null && wk.planned? ` · <span class="adh">${Math.round(wk.adherence*100)}% done (${wk.completed}/${wk.planned})</span>`:"";
+    html+=`<div class="weekblock">
+      <div class="weekhead ${wk.cutback?'cutback':''}" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display==='none'?'block':'none'">
+        <div><strong>Week ${wk.index+1}</strong> <span class="phase">${wk.phase}${wk.cutback?' · cutback':''}${wk.isRaceWeek?' · 🏁':''}</span>
+          ${isCurrent?'<span class="phase" style="color:var(--accent2)">◀ this week</span>':''}</div>
+        <div class="muted" style="font-size:12px">${shortDate(ws)} · target ${wk.targetKm?distLabel(wk.targetKm,u):'—'}${adh}</div>
+      </div>
+      <div style="display:${isCurrent?'block':'none'}">
+      <table><tbody>
+      ${wk.workouts.map(w=>{
+        const wd=new Date(w.date+"T00:00:00");
+        return `<tr>
+          <td style="white-space:nowrap">${shortDate(wd)}</td>
+          <td>${badge(w.type)} ${w.adjusted?'<span class="adjusted">adj</span>':''}</td>
+          <td>${w.km?distLabel(w.km,u):(w.type==='Rest'?'rest':'—')}</td>
+          <td class="muted">${w.pace&&w.km?'@ '+fmtPace(w.pace,u):(w.note||'')}</td>
+          <td>${w.actual?`<span class="muted">${w.actual.distKm.toFixed(1)}${u==='mi'?'mi':'km'} @ ${fmtPace(w.actual.paceSec,u)}</span>`:''} ${statusBadge(w.status||'planned')}</td>
+          <td class="muted" style="font-size:11px">${w.adaptNote||''}</td>
+        </tr>`;
+      }).join("")}
+      </tbody></table></div></div>`;
+  }
+  el.innerHTML=html;
+}
+
+function renderDash(){
+  const el=$("#dashBody"); if(!state.plan){ el.innerHTML=""; return; }
+  const u=state.config.units;
+  const f=state.fitness;
+  const goalSec=parseGoal(state.config.goalTime);
+  const race=new Date(state.plan.race); const daysLeft=Math.round((race-today())/DAY_MS);
+  const overallPlanned=state.plan.weeks.reduce((s,w)=>s+(w.planned||0),0);
+  const overallDone=state.plan.weeks.reduce((s,w)=>s+(w.completed||0),0);
+  const adhPct=overallPlanned?Math.round(overallDone/overallPlanned*100):0;
+  const proj=f&&f.predictedMarathon?f.predictedMarathon:null;
+  const onTrack = proj&&goalSec? (proj<=goalSec*1.02) : null;
+
+  el.innerHTML=`
+    <div class="grid g4" style="margin-bottom:16px">
+      <div class="stat"><div class="k">Days to marathon</div><div class="v">${daysLeft}</div></div>
+      <div class="stat"><div class="k">Overall adherence</div><div class="v">${adhPct}<small>%</small></div></div>
+      <div class="stat"><div class="k">Projected finish</div><div class="v" style="font-size:18px">${proj?fmtDur(proj):'—'}</div></div>
+      <div class="stat"><div class="k">Readiness</div><div class="v" style="font-size:16px;color:${onTrack===null?'var(--muted)':onTrack?'var(--good)':'var(--warn)'}">${onTrack===null?'—':onTrack?'On track ✓':'Behind goal'}</div></div>
+    </div>
+    ${state.plan._avgAdh!=null?`<div class="notice">Recent adherence ${Math.round(state.plan._avgAdh*100)}% — future long runs auto-${state.plan._avgAdh<0.6?'eased':state.plan._avgAdh>=0.95?'progressed':'held steady'}.</div>`:""}
+    <h3 style="font-size:14px;margin:14px 0 4px">Planned vs actual weekly volume (${u})</h3>
+    ${barChart()}
+    <h3 style="font-size:14px;margin:18px 0 4px">Long-run progression (${u})</h3>
+    ${longRunChart()}
+  `;
+}
+
+function barChart(){
+  const plan=state.plan, u=state.config.units;
+  const W=Math.max(560, plan.weeks.length*46), H=170, pad=26;
+  const maxKm=Math.max(...plan.weeks.map(w=>w.targetKm||0),10);
+  const bw=(W-pad*2)/plan.weeks.length;
+  const y=v=>H-pad-(v/maxKm)*(H-pad*2);
+  let bars="";
+  const t=today();
+  plan.weeks.forEach((wk,i)=>{
+    const x=pad+i*bw;
+    const plKm=toDist(wk.targetKm||0,u);
+    const actKm=toDist((wk.workouts.reduce((s,w)=>s+(w.actual?w.actual.distKm:0),0)),u);
+    const maxU=toDist(maxKm,u);
+    const yy=v=>H-pad-(v/maxU)*(H-pad*2);
+    bars+=`<rect x="${x+bw*0.15}" y="${yy(plKm)}" width="${bw*0.32}" height="${H-pad-yy(plKm)}" fill="#3a5566" rx="2"/>`;
+    if(actKm>0) bars+=`<rect x="${x+bw*0.5}" y="${yy(actKm)}" width="${bw*0.32}" height="${H-pad-yy(actKm)}" fill="var(--accent)" rx="2"/>`;
+    if((i+1)%2===0||plan.weeks.length<=14) bars+=`<text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${i+1}</text>`;
+  });
+  return `<div style="overflow-x:auto"><svg width="${W}" height="${H}" style="max-width:100%">
+    <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="var(--line)"/>
+    ${bars}</svg></div>
+    <div class="legend"><span><span class="dot" style="background:#3a5566"></span>planned</span>
+    <span><span class="dot" style="background:var(--accent)"></span>actual</span></div>`;
+}
+
+function longRunChart(){
+  const plan=state.plan, u=state.config.units;
+  const W=Math.max(560, plan.weeks.length*46), H=170, pad=26;
+  const longs=plan.weeks.map(w=>{ const l=w.workouts.find(x=>x.type==="Long"||x.isRace); return l?l.km:0; });
+  const maxKm=Math.max(...longs,10);
+  const maxU=toDist(maxKm,u);
+  const bw=(W-pad*2)/plan.weeks.length;
+  const y=v=>H-pad-(toDist(v,u)/maxU)*(H-pad*2);
+  let pts=longs.map((v,i)=>`${pad+i*bw+bw/2},${y(v)}`).join(" ");
+  let dots=longs.map((v,i)=>`<circle cx="${pad+i*bw+bw/2}" cy="${y(v)}" r="3" fill="var(--accent2)"/>`).join("");
+  let labels=plan.weeks.map((w,i)=>((i+1)%2===0||plan.weeks.length<=14)?`<text x="${pad+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${i+1}</text>`:"").join("");
+  return `<div style="overflow-x:auto"><svg width="${W}" height="${H}" style="max-width:100%">
+    <line x1="${pad}" y1="${H-pad}" x2="${W-pad}" y2="${H-pad}" stroke="var(--line)"/>
+    <polyline points="${pts}" fill="none" stroke="var(--accent2)" stroke-width="2"/>
+    ${dots}${labels}</svg></div>`;
+}
+
+function renderAll(){
+  renderSteps(); lockCards(); renderImportSummary(); renderFitness();
+  renderGoalControls(); renderPlan(); renderDash();
+}
+
+/* ============================================================================
+   WIRING
+   ========================================================================== */
+function wire(){
+  // drag & drop
+  const drop=$("#drop"), df=$("#dataFile");
+  drop.onclick=()=>df.click();
+  df.onchange=e=>{ if(e.target.files[0]) handleFile(e.target.files[0]); df.value=""; };
+  ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("hover");}));
+  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("hover");}));
+  drop.addEventListener("drop",e=>{ if(e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
+
+  // default race date = 16 weeks out
+  if(!$("#raceDate").value){ $("#raceDate").value=fmtDate(addDays(today(),16*7)); }
+
+  $("#addBo").onclick=()=>{
+    const s=$("#boStart").value, e=$("#boEnd").value;
+    if(!s||!e){ return; }
+    state.config=state.config||collectConfig();
+    state.config.blackouts=state.config.blackouts||[];
+    state.config.blackouts.push({start:s,end:e<s?s:e});
+    save(); renderBlackouts();
+  };
+
+  $("#genBtn").onclick=()=>{
+    const cfg=collectConfig();
+    if(!cfg.raceDate){ $("#genMsg").textContent="Set a marathon date first."; return; }
+    if(!parseGoal(cfg.goalTime)){ $("#genMsg").textContent="Enter goal time as h:mm (e.g. 4:00)."; return; }
+    const race=new Date(cfg.raceDate+"T00:00:00");
+    if(race<=today()){ $("#genMsg").textContent="Marathon date must be in the future."; return; }
+    const weeksOut=Math.floor((race-today())/(DAY_MS*7));
+    if(weeksOut<8){ $("#genMsg").innerHTML='<span style="color:var(--warn)">Only '+weeksOut+' weeks — a compressed plan will be built.</span>'; }
+    else { $("#genMsg").textContent=""; }
+    state.config=cfg;
+    state.plan=buildPlan(cfg, state.fitness);
+    matchAndAdapt();
+    save(); renderAll();
+    $("#card-plan").scrollIntoView({behavior:"smooth"});
+  };
+
+  // export / import / reset
+  $("#exportBtn").onclick=()=>{
+    const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+    a.download="marathon-plan-backup.json"; a.click();
+  };
+  $("#importBtn").onclick=()=>$("#jsonFile").click();
+  $("#jsonFile").onchange=e=>{ const f=e.target.files[0]; if(!f)return;
+    const rd=new FileReader(); rd.onload=()=>{ try{ state=JSON.parse(rd.result); save(); renderAll();
+      }catch(err){ alert("Invalid backup file."); } }; rd.readAsText(f); e.target.value=""; };
+  $("#resetBtn").onclick=()=>{ if(confirm("Erase all data and start over?")){ localStorage.removeItem(LS_KEY);
+    state={activities:[],fitness:null,config:null,plan:null,lastImport:null}; renderAll(); } };
+}
+
+/* ---------- init ---------- */
+load();
+wire();
+if(state.plan) matchAndAdapt();
+renderAll();
+</script>
+</body>
+</html>
